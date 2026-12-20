@@ -1,0 +1,4688 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+J1
+FOOTPRINT
+HDR-TH_20P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x20P
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+HDR-TH_20P-P2.54-V-F
+Designator
+J1
+Add into BOM
+yes
+Supplier Part
+C50984
+Supplier Footprint
+插件
+3D Model Title
+HDR-F-2.54_1x20
+Description
+
+Name
+IO / DEBUG
+Value
+IO / DEBUG
+Unique ID
+a3e8adeaa82975aa
+Group ID
+
+Reuse Block
+
+Channel ID
+$3I2
+Device
+HDR-F_2.54_1x20P
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW14
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+2 / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW14
+Pin Type
+IN
+Add into BOM
+yes
+Name
+2
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+2
+Unique ID
+f26d651304ad561b
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I37
+Device
+2 / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW8
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
++ / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW8
+Pin Type
+IN
+Add into BOM
+yes
+Name
++
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
++
+Unique ID
+35f27f901f1ec812
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I31
+Device
++ / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW11
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+6 / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW11
+Pin Type
+IN
+Add into BOM
+yes
+Name
+6
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+6
+Unique ID
+a79fe7e62d7175e0
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I28
+Device
+6 / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW1
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+Num / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW1
+Pin Type
+IN
+Add into BOM
+yes
+Name
+Num
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+Num
+Unique ID
+45906e42f0f4999f
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I1
+Device
+Num / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW10
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+5 / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW10
+Pin Type
+IN
+Add into BOM
+yes
+Name
+5
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+5
+Unique ID
+ede6971c26d6f874
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I25
+Device
+5 / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW17
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+. / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW17
+Pin Type
+IN
+Add into BOM
+yes
+Name
+.
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+.
+Unique ID
+28bd0a00ded89965
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I46
+Device
+. / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW7
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+9 / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW7
+Pin Type
+IN
+Add into BOM
+yes
+Name
+9
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+9
+Unique ID
+c6ff3bbc7b13e05f
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I19
+Device
+9 / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW6
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+8 / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW6
+Pin Type
+IN
+Add into BOM
+yes
+Name
+8
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+8
+Unique ID
+e55c11b62906c6d4
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I16
+Device
+8 / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW2
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+/ / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW2
+Pin Type
+IN
+Add into BOM
+yes
+Name
+/
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+/
+Unique ID
+ff715fd701cbab52
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I4
+Device
+/ / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW3
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+* / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW3
+Pin Type
+IN
+Add into BOM
+yes
+Name
+*
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+*
+Unique ID
+44dd167c8fbd1bdd
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I7
+Device
+* / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW13
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+1 / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW13
+Pin Type
+IN
+Add into BOM
+yes
+Name
+1
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+1
+Unique ID
+56f36b9d26e83b4f
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I34
+Device
+1 / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW16
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+0 / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW16
+Pin Type
+IN
+Add into BOM
+yes
+Name
+0
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+0
+Unique ID
+2448e67cbc569123
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I43
+Device
+0 / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW12
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+3 / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW12
+Pin Type
+IN
+Add into BOM
+yes
+Name
+3
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+3
+Unique ID
+e9fcc4903a8287fe
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I40
+Device
+3 / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW15
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+Enter / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW15
+Pin Type
+IN
+Add into BOM
+yes
+Name
+Enter
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+Enter
+Unique ID
+d48431fdebbb2704
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I49
+Device
+Enter / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW4
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+- / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW4
+Pin Type
+IN
+Add into BOM
+yes
+Name
+-
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+-
+Unique ID
+0813f58f2a5091f9
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I10
+Device
+- / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW5
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+7 / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW5
+Pin Type
+IN
+Add into BOM
+yes
+Name
+7
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+7
+Unique ID
+c35f730ccdb3bbd7
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I13
+Device
+7 / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW9
+FOOTPRINT
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+PARTTYPE
+4 / KeyLight
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+凯华轴座+2020正贴灯（R3非金属化轴孔）
+Designator
+SW9
+Pin Type
+IN
+Add into BOM
+yes
+Name
+4
+Description
+
+3D Model Title
+凯华热插拔轴座
+Value
+4
+Unique ID
+56bf16955ee9e8bd
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I22
+Device
+4 / KeyLight
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+Y1
+FOOTPRINT
+OSC-SMD_4P-L3.2-W2.5-BL
+PARTTYPE
+3225-8.00-10-10-10/A
+DESCRIPTION
+晶振类型:贴片无源晶振;频率:8MHz;频率公差:±10ppm;负载电容:10pF;工作温度:-;
+Component Kind
+Standard
+Footprint
+OSC-SMD_4P-L3.2-W2.5-BL
+Designator
+Y1
+LCSC Part Name
+8MHz ±10ppm 10pF
+Supplier Part
+C518154
+Manufacturer
+LIMING(利明)
+Manufacturer Part
+3225-8.00-10-10-10/A
+Supplier Footprint
+SMD3225-4P
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20200603/C518143_C28693AFC6B5677A46756E3C75F63174.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+OSC-SMD_4P-L3.2-W2.5-H1.0
+Crystal Type
+贴片无源晶振
+Value
+8 MHz
+Frequency Tolerance
+±10ppm
+Load Capacitance
+10pF
+Operating Temperature
+-
+Name
+8 MHz
+Description
+晶振类型:贴片无源晶振;频率:8MHz;频率公差:±10ppm;负载电容:10pF;工作温度:-;
+Unique ID
+c732889c1aa29296
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I2
+Device
+3225-8.00-10-10-10/A
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J3
+FOOTPRINT
+USB-C-SMD_TYPE-C16PIN
+PARTTYPE
+TYPE-C16PIN
+DESCRIPTION
+连接器类型:Type-C;标准:-;公母:母座;触点数量:16;端口数量:1;安装方式:卧贴;额定电流 - 电源:3A;工作温度范围:-40℃~+85℃;
+Component Kind
+Standard
+Footprint
+USB-C-SMD_TYPE-C16PIN
+Designator
+J3
+LCSC Part Name
+Type-C 母座 卧贴 快充闪充 停产
+Supplier Part
+C393939
+Manufacturer
+SHOU HAN(首韩)
+Manufacturer Part
+TYPE-C16PIN
+Supplier Footprint
+SMD
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20190521/C393939_7B9043D4CF1026AF443AB60D91FBCD5C.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+USB-C-SMD_TYPE-C16PIN
+Connector Type
+Type-C
+Standard
+-
+Gender
+母座
+Number of Contacts
+16
+Number of Ports
+1
+Mounting Style
+卧贴
+Current Rating - Power (Max)
+3A
+Operating Temperature Range
+-40℃~+85℃
+Description
+连接器类型:Type-C;标准:-;公母:母座;触点数量:16;端口数量:1;安装方式:卧贴;额定电流 - 电源:3A;工作温度范围:-40℃~+85℃;
+Name
+USB-C 16P
+Value
+USB-C 16P
+Unique ID
+f407a8078a185734
+Group ID
+
+Reuse Block
+
+Channel ID
+$3I3
+Device
+TYPE-C16PIN
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+SW18
+FOOTPRINT
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+触点电流:50mA;额定电压(DC):12V;绝缘电阻:100mΩ;电路结构:单刀单掷;安装方式:立贴;按钮形状:圆形按钮;按钮/盖帽颜色:金色;带灯:无;作用力:160gf;机械寿命:100000;工作温度:-30℃~+85℃;开关长度:5.1mm;开关宽度:5.1mm;开关高度:1.5mm;带支架:否;
+Component Kind
+Standard
+Footprint
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2
+Designator
+SW18
+LCSC Part Name
+5.1*5.1*1.5 防水金属头160gf
+Supplier Part
+C318884
+Manufacturer
+XKB Connectivity(中国星坤)
+Manufacturer Part
+TS-1187A-B-A-B
+Supplier Footprint
+SMD
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20200227/C318884_1F20165719E1C4CAA3E10C4C359C6E26.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SW-SMD_4P-L5.2-W5.2-H1.5-LS6.4-P3.70
+Contact Current
+50mA
+Voltage Rating (DC)
+12V
+Insulation Resistance
+100mΩ
+Circuit
+单刀单掷
+Mounting Style
+立贴
+Actuator Style
+圆形按钮
+Actuator/Cap Color
+金色
+With Lamp
+无
+Operating Force
+160gf
+Mechanical Life
+100000
+Operating Temperature
+-30℃~+85℃
+Switch Length
+5.1mm
+Switch Width
+5.1mm
+Switch Height
+1.5mm
+Strike Gundam
+否
+Description
+触点电流:50mA;额定电压(DC):12V;绝缘电阻:100mΩ;电路结构:单刀单掷;安装方式:立贴;按钮形状:圆形按钮;按钮/盖帽颜色:金色;带灯:无;作用力:160gf;机械寿命:100000;工作温度:-30℃~+85℃;开关长度:5.1mm;开关宽度:5.1mm;开关高度:1.5mm;带支架:否;
+Name
+TS-1187A-B-A-B
+Value
+TS-1187A-B-A-B
+Unique ID
+fe3533a4801d7ed2
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I9
+Device
+TS-1187A-B-A-B
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+J2
+FOOTPRINT
+HDR-TH_20P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x20P
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+HDR-TH_20P-P2.54-V-F
+Designator
+J2
+Add into BOM
+yes
+Supplier Part
+C50984
+Supplier Footprint
+插件
+3D Model Title
+HDR-F-2.54_1x20
+Description
+
+Name
+TFT / DEBUG
+Value
+TFT / DEBUG
+Unique ID
+d9bf47404cbd87b3
+Group ID
+
+Reuse Block
+
+Channel ID
+$3I1
+Device
+HDR-F_2.54_1x20P
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C1
+FOOTPRINT
+C0603
+PARTTYPE
+2.2uF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C1
+Name
+2.2uF
+Value
+2.2uF
+Add into BOM
+yes
+Unique ID
+8f842cb58e4d0c6b
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$3I8
+Device
+2.2uF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C10
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C10
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+799c2b05a4b6515b
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I8
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C11
+FOOTPRINT
+C0402-R2
+PARTTYPE
+100nF / C0402
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0402-R2
+Designator
+C11
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+8a5edc5562c04810
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I10
+Device
+100nF / C0402
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C12
+FOOTPRINT
+C0402-R2
+PARTTYPE
+100nF / C0402
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0402-R2
+Designator
+C12
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+e73711a3d1a298a7
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I11
+Device
+100nF / C0402
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C13
+FOOTPRINT
+C0402-R2
+PARTTYPE
+100nF / C0402
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0402-R2
+Designator
+C13
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+907ec9066e94ccbb
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I12
+Device
+100nF / C0402
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C14
+FOOTPRINT
+C0603
+PARTTYPE
+4.7uF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C14
+Name
+4.7uF
+Value
+4.7uF
+Add into BOM
+yes
+Unique ID
+140610e2d4c6ec37
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I13
+Device
+4.7uF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C15
+FOOTPRINT
+C0603
+PARTTYPE
+4.7uF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C15
+Name
+4.7uF
+Value
+4.7uF
+Add into BOM
+yes
+Unique ID
+de6e3800181e139b
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I14
+Device
+4.7uF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C16
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C16
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+40727785c82f403c
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$3I12
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C17
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C17
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+d0ea4878b7dccf66
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I3
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C18
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C18
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+ad244337aea7bc26
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I6
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C19
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C19
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+259e0c99c22c15fc
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I9
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C2
+FOOTPRINT
+C0603
+PARTTYPE
+1uF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C2
+Name
+1uF
+Value
+1uF
+Add into BOM
+yes
+Unique ID
+70581c6dba45e7f5
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$3I9
+Device
+1uF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C20
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C20
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+b5321665fe624002
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I12
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C21
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C21
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+f8041c8e3a5d1232
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I15
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C22
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C22
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+895bf94585f73797
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I18
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C23
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C23
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+42842e14431158f2
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I21
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C24
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C24
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+307b790e86bbf2d5
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I33
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C25
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C25
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+93696a064bc0a5e7
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I24
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C26
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C26
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+731ec8d88f6eba29
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I27
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C27
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C27
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+e8ef9c16882c0dc4
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I30
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C28
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C28
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+eb334be84b102f59
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I42
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C29
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C29
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+231a34933677aeaf
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I36
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C3
+FOOTPRINT
+C0603
+PARTTYPE
+1uF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C3
+Name
+1uF
+Value
+1uF
+Add into BOM
+yes
+Unique ID
+3cb0e3fcb073a812
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$3I10
+Device
+1uF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C30
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C30
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+a6c0abf74532b040
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I39
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C31
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C31
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+5e4fc35d0838816e
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I51
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C32
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C32
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+6a2073ebf0673afc
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I45
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C33
+FOOTPRINT
+C0603
+PARTTYPE
+100nF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C33
+Name
+100nF
+Value
+100nF
+Add into BOM
+yes
+Unique ID
+3c0cbe9f02b4a8b1
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I48
+Device
+100nF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C34
+FOOTPRINT
+C0603
+PARTTYPE
+1uF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C34
+Name
+1uF
+Value
+1uF
+Add into BOM
+yes
+Unique ID
+c9ed4ab02cf131eb
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I15
+Device
+1uF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C35
+FOOTPRINT
+C0402-R2
+PARTTYPE
+10nF / C0402
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0402-R2
+Designator
+C35
+Name
+10nF
+Value
+10nF
+Add into BOM
+yes
+Unique ID
+576e65e63576ba8b
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I16
+Device
+10nF / C0402
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C8
+FOOTPRINT
+C0603
+PARTTYPE
+15pF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C8
+Name
+15pF
+Value
+15pF
+Add into BOM
+yes
+Unique ID
+d96a58019922b4ae
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I3
+Device
+15pF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C9
+FOOTPRINT
+C0603
+PARTTYPE
+15pF / C0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C9
+Name
+15pF
+Value
+15pF
+Add into BOM
+yes
+Unique ID
+daaa7fb8a29259e0
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I4
+Device
+15pF / C0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D1
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D1
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+a2bf09c97bc4788e
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I2
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D10
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D10
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+7b837588e7c68d0b
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I26
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D11
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D11
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+c732fb837d7d6e52
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I29
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D12
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D12
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+2d37e35e7b30a6a4
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I41
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D13
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D13
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+75f533d28360d60e
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I35
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D14
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D14
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+c72d346c81197ed1
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I38
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D15
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D15
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+05a7baa6a45754be
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I50
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D16
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D16
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+284cdc00e8f80e69
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I44
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D17
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D17
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+e5afdde9c6d8d9cb
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I47
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D2
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D2
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+01d5ce4215046dc4
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I5
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D3
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D3
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+c07addb35313d687
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I8
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D4
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D4
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+2bebd47f5d542a45
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I11
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D5
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D5
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+4e72fcc09ce40fed
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I20
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D6
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D6
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+ed337f2e88767480
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I14
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D7
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D7
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+b1c96c58ff98783a
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I17
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D8
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D8
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+6bef2dd5d66d2f56
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I32
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+D9
+FOOTPRINT
+SOD-123_L2.8-W1.8-LS3.7-RD
+PARTTYPE
+1N4148W_C1884539
+DESCRIPTION
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Component Kind
+Standard
+Footprint
+SOD-123_L2.8-W1.8-LS3.7-RD
+Designator
+D9
+LCSC Part Name
+100V 200mA 4ns
+Supplier Part
+C1884539
+Manufacturer
+YFW(佑风微)
+Manufacturer Part
+1N4148W
+Supplier Footprint
+SOD-123
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20210111/C1884539_0D6C0E1728D7884E72D3C262B362CA4E.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOD-123_L2.8-W1.8-LS3.7-RD
+Diode Configuration
+独立式
+Power Dissipation
+400mW
+Reverse Voltage (Vr)
+100V
+Average Rectified Current (Io)
+200mA
+Forward Voltage (Vf@If)
+1.25V@150mA
+Reverse Leakage Current
+1uA@75V
+Reverse Recovery Time (trr)
+4ns
+Operating Temperature
+-55℃~+150℃@(Tj)
+Name
+1N4148W
+Description
+二极管配置:独立式;功率:400mW;直流反向耐压(Vr):100V;平均整流电流(Io):200mA;正向压降(Vf):1.25V@150mA;反向电流(Ir):1uA@75V;反向恢复时间(trr):4ns;工作温度:-55℃~+150℃@(Tj);
+Value
+1N4148W
+Unique ID
+b5a9efb729abf52c
+Group ID
+
+Reuse Block
+
+Channel ID
+$2I23
+Device
+1N4148W_C1884539
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+R0603
+PARTTYPE
+5.1k / R0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+R0603
+Designator
+R1
+Name
+5.1k
+Value
+5.1k
+Add into BOM
+yes
+Unique ID
+573ceac0ba403087
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$3I5
+Device
+5.1k / R0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+R0603
+PARTTYPE
+5.1k / R0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+R0603
+Designator
+R2
+Name
+5.1k
+Value
+5.1k
+Add into BOM
+yes
+Unique ID
+e061f51622c4da37
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$3I6
+Device
+5.1k / R0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R3
+FOOTPRINT
+R0603
+PARTTYPE
+1.5k DNP / R0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+R0603
+Designator
+R3
+Name
+1.5k DNP
+Value
+1.5k DNP
+Add into BOM
+no
+Unique ID
+15db95b2c56e6789
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$3I7
+Device
+1.5k DNP / R0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R4
+FOOTPRINT
+R0603
+PARTTYPE
+10k / R0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+R0603
+Designator
+R4
+Name
+10k
+Value
+10k
+Add into BOM
+yes
+Unique ID
+f9d526a141f0447d
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I5
+Device
+10k / R0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R5
+FOOTPRINT
+R0603
+PARTTYPE
+10k / R0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+R0603
+Designator
+R5
+Name
+10k
+Value
+10k
+Add into BOM
+yes
+Unique ID
+afadb6e08952bbd6
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I6
+Device
+10k / R0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R6
+FOOTPRINT
+R0603
+PARTTYPE
+10k / R0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+R0603
+Designator
+R6
+Name
+10k
+Value
+10k
+Add into BOM
+yes
+Unique ID
+5a98cc99a2b51596
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I7
+Device
+10k / R0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R7
+FOOTPRINT
+R0603
+PARTTYPE
+4.7k / R0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+R0603
+Designator
+R7
+Name
+4.7k
+Value
+4.7k
+Add into BOM
+yes
+Unique ID
+6eac80eb9b946952
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$3I13
+Device
+4.7k / R0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R8
+FOOTPRINT
+R0603
+PARTTYPE
+4.7k / R0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+R0603
+Designator
+R8
+Name
+4.7k
+Value
+4.7k
+Add into BOM
+yes
+Unique ID
+a18dba8e27587d3f
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$3I14
+Device
+4.7k / R0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R9
+FOOTPRINT
+R0603
+PARTTYPE
+47k / R0603
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+R0603
+Designator
+R9
+Name
+47k
+Value
+47k
+Add into BOM
+yes
+Unique ID
+a0810a2b2ea4d62a
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$3I15
+Device
+47k / R0603
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+U1
+FOOTPRINT
+UFQFPN-48_L7.0-W7.0-P0.50-BL-EP
+PARTTYPE
+STM32F411CEU6
+DESCRIPTION
+CPU内核:ARM Cortex-M4;CPU最大主频:100MHz;CPU位数:32 Bit;
+Component Kind
+Standard
+Footprint
+UFQFPN-48_L7.0-W7.0-P0.50-BL-EP
+Designator
+U1
+LCSC Part Name
+带DSP和FPU的高性能基本型系列ARM Cortex-M4 MCU，具有512 KB Flash、100 MHz CPU和ART加速器
+Supplier Part
+C60420
+Manufacturer
+ST(意法半导体)
+Manufacturer Part
+STM32F411CEU6
+Supplier Footprint
+UFQFPN-48(7x7)
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/STM32F411CEU6/61472.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+UFQFPN-48_L7.0-W7.0-H0.6-P0.50
+CPU Core
+ARM Cortex-M4
+CPU Maximum Speed
+100MHz
+Core Size
+32 Bit
+Program Storage Size
+512KB
+Program Memory Type
+FLASH
+RAM Size
+128KB
+EEPROM
+-
+Number of I/O
+36
+ADC (Bit)
+12bit
+Oscillator Type
+内置
+Voltage - Supply
+1.7V~3.6V
+Operating Temperature
+-40℃~+85℃
+Name
+STM32F411CEU6
+Description
+CPU内核:ARM Cortex-M4;CPU最大主频:100MHz;CPU位数:32 Bit;
+Value
+STM32F411CEU6
+Unique ID
+6cdc0ef166c56f84
+Group ID
+
+Reuse Block
+
+Channel ID
+$1I1
+Device
+STM32F411CEU6
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+U2
+FOOTPRINT
+SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR
+PARTTYPE
+ME6215C33M5G
+DESCRIPTION
+输出类型:固定;输出极性:正;输出通道数:1;最大输入电压:18V;输出电压:3.3V;压差:320mV@(200mA);输出电流:350mA;电源纹波抑制比(PRSS):-;
+Component Kind
+Standard
+Footprint
+SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR
+Designator
+U2
+LCSC Part Name
+Vin=18V Vout=3.3V 350mA
+Supplier Part
+C84119
+Manufacturer
+MICRONE(南京微盟)
+Manufacturer Part
+ME6215C33M5G
+Supplier Footprint
+SOT-23-5
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20161013/1476322246618.pdf
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOT-23-5_L2.9-W1.6-H1.1-LS2.8-P0.95
+Output Type
+固定
+Output Polarity
+正
+Number of Outputs
+1
+Maximum Input Voltage
+18V
+Output Voltage
+3.3V
+Dropout Voltage
+320mV@(200mA)
+Output Current
+350mA
+Power Supply Rejection Ratio (PRSS)
+-
+Name
+ME6215C33M5G
+Description
+输出类型:固定;输出极性:正;输出通道数:1;最大输入电压:18V;输出电压:3.3V;压差:320mV@(200mA);输出电流:350mA;电源纹波抑制比(PRSS):-;
+Value
+ME6215C33M5G
+Unique ID
+b1bd1862f25319a0
+Group ID
+
+Reuse Block
+
+Channel ID
+$3I4
+Device
+ME6215C33M5G
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+U3
+FOOTPRINT
+SC-74A-R2
+PARTTYPE
+74AHCT1G125GV
+DESCRIPTION
+undefined
+Component Kind
+Standard
+Footprint
+SC-74A-R2
+Designator
+U3
+Name
+74AHCT1G125GV
+Value
+74AHCT1G125GV
+Add into BOM
+yes
+Unique ID
+aed80416e2e1f222
+3D Model Title
+undefined
+Group ID
+
+Reuse Block
+
+Channel ID
+$3I11
+Device
+74AHCT1G125GV
+PCB Layer
+BottomLayer
+Convert to PCB
+yes
+
+*
+]
+(
+GND 
+J1-1 HDR-F_2.54_1x20P-1 Passive 
+J1-6 HDR-F_2.54_1x20P-6 Passive 
+J1-16 HDR-F_2.54_1x20P-16 Passive 
+J1-18 HDR-F_2.54_1x20P-18 Passive 
+J1-20 HDR-F_2.54_1x20P-20 Passive 
+SW14-3 2 / KeyLight-3 Passive 
+SW8-3 + / KeyLight-3 Passive 
+SW11-3 6 / KeyLight-3 Passive 
+SW1-3 Num / KeyLight-3 Passive 
+SW10-3 5 / KeyLight-3 Passive 
+SW17-3 . / KeyLight-3 Passive 
+SW7-3 9 / KeyLight-3 Passive 
+SW6-3 8 / KeyLight-3 Passive 
+SW2-3 / / KeyLight-3 Passive 
+SW3-3 * / KeyLight-3 Passive 
+SW13-3 1 / KeyLight-3 Passive 
+SW16-3 0 / KeyLight-3 Passive 
+SW12-3 3 / KeyLight-3 Passive 
+SW15-3 Enter / KeyLight-3 Passive 
+SW4-3 - / KeyLight-3 Passive 
+SW5-3 7 / KeyLight-3 Passive 
+SW9-3 4 / KeyLight-3 Passive 
+Y1-2 3225-8.00-10-10-10/A-2 Passive 
+Y1-4 3225-8.00-10-10-10/A-4 Passive 
+J3-1 TYPE-C16PIN-1 Passive 
+J3-2 TYPE-C16PIN-2 Passive 
+J3-3 TYPE-C16PIN-3 Passive 
+J3-4 TYPE-C16PIN-4 Passive 
+J3-A1B12 TYPE-C16PIN-A1B12 Passive 
+J3-B1A12 TYPE-C16PIN-B1A12 Passive 
+SW18-3 TS-1187A-B-A-B-3 Passive 
+J2-2 HDR-F_2.54_1x20P-2 Passive 
+J2-15 HDR-F_2.54_1x20P-15 Passive 
+J2-20 HDR-F_2.54_1x20P-20 Passive 
+C1-2 2.2uF / C0603-2 Passive 
+C10-2 100nF / C0603-2 Passive 
+C11-2 100nF / C0402-2 Passive 
+C12-2 100nF / C0402-2 Passive 
+C13-1 100nF / C0402-1 Passive 
+C14-1 4.7uF / C0603-1 Passive 
+C15-2 4.7uF / C0603-2 Passive 
+C16-2 100nF / C0603-2 Passive 
+C17-2 100nF / C0603-2 Passive 
+C18-2 100nF / C0603-2 Passive 
+C19-2 100nF / C0603-2 Passive 
+C2-1 1uF / C0603-1 Passive 
+C20-2 100nF / C0603-2 Passive 
+C21-2 100nF / C0603-2 Passive 
+C22-2 100nF / C0603-2 Passive 
+C23-2 100nF / C0603-2 Passive 
+C24-2 100nF / C0603-2 Passive 
+C25-2 100nF / C0603-2 Passive 
+C26-2 100nF / C0603-2 Passive 
+C27-2 100nF / C0603-2 Passive 
+C28-2 100nF / C0603-2 Passive 
+C29-2 100nF / C0603-2 Passive 
+C3-1 1uF / C0603-1 Passive 
+C30-2 100nF / C0603-2 Passive 
+C31-2 100nF / C0603-2 Passive 
+C32-2 100nF / C0603-2 Passive 
+C33-2 100nF / C0603-2 Passive 
+C34-2 1uF / C0603-2 Passive 
+C35-2 10nF / C0402-2 Passive 
+C8-2 15pF / C0603-2 Passive 
+C9-1 15pF / C0603-1 Passive 
+R1-1 5.1k / R0603-1 Passive 
+R2-1 5.1k / R0603-1 Passive 
+R4-2 10k / R0603-2 Passive 
+R5-2 10k / R0603-2 Passive 
+R9-2 47k / R0603-2 Passive 
+U1-8 STM32F411CEU6-8 Passive 
+U1-23 STM32F411CEU6-23 Passive 
+U1-35 STM32F411CEU6-35 Passive 
+U1-47 STM32F411CEU6-47 Passive 
+U1-49 STM32F411CEU6-49 Passive 
+U2-2 ME6215C33M5G-2 Passive 
+U3-1 74AHCT1G125GV-1 Passive 
+U3-3 74AHCT1G125GV-3 Passive 
+)
+(
+SWDIO 
+J1-2 HDR-F_2.54_1x20P-2 Passive 
+U1-34 STM32F411CEU6-34 Passive 
+)
+(
+SWCLK 
+J1-3 HDR-F_2.54_1x20P-3 Passive 
+U1-37 STM32F411CEU6-37 Passive 
+)
+(
+RST 
+J1-4 HDR-F_2.54_1x20P-4 Passive 
+SW18-2 TS-1187A-B-A-B-2 Passive 
+C10-1 100nF / C0603-1 Passive 
+R6-1 10k / R0603-1 Passive 
+U1-7 STM32F411CEU6-7 Passive 
+)
+(
++3.3V 
+J1-7 HDR-F_2.54_1x20P-7 Passive 
+J1-17 HDR-F_2.54_1x20P-17 Passive 
+J1-19 HDR-F_2.54_1x20P-19 Passive 
+J2-1 HDR-F_2.54_1x20P-1 Passive 
+J2-8 HDR-F_2.54_1x20P-8 Passive 
+C11-1 100nF / C0402-1 Passive 
+C12-1 100nF / C0402-1 Passive 
+C13-2 100nF / C0402-2 Passive 
+C15-1 4.7uF / C0603-1 Passive 
+C3-2 1uF / C0603-2 Passive 
+C34-1 1uF / C0603-1 Passive 
+C35-1 10nF / C0402-1 Passive 
+R3-2 1.5k DNP / R0603-2 Passive 
+R6-2 10k / R0603-2 Passive 
+R7-2 4.7k / R0603-2 Passive 
+R8-2 4.7k / R0603-2 Passive 
+U1-1 STM32F411CEU6-1 Passive 
+U1-9 STM32F411CEU6-9 Passive 
+U1-24 STM32F411CEU6-24 Passive 
+U1-36 STM32F411CEU6-36 Passive 
+U1-48 STM32F411CEU6-48 Passive 
+U2-5 ME6215C33M5G-5 Passive 
+)
+(
+SCL 
+J1-8 HDR-F_2.54_1x20P-8 Passive 
+R7-1 4.7k / R0603-1 Passive 
+U1-42 STM32F411CEU6-42 Passive 
+)
+(
+SDA 
+J1-9 HDR-F_2.54_1x20P-9 Passive 
+R8-1 4.7k / R0603-1 Passive 
+U1-43 STM32F411CEU6-43 Passive 
+)
+(
+PB10 
+J1-10 HDR-F_2.54_1x20P-10 Passive 
+U1-21 STM32F411CEU6-21 Passive 
+)
+(
+PB2 
+J1-11 HDR-F_2.54_1x20P-11 Passive 
+R5-1 10k / R0603-1 Passive 
+U1-20 STM32F411CEU6-20 Passive 
+)
+(
+PC13 
+J1-12 HDR-F_2.54_1x20P-12 Passive 
+U1-2 STM32F411CEU6-2 Passive 
+)
+(
+PC14 
+J1-13 HDR-F_2.54_1x20P-13 Passive 
+U1-3 STM32F411CEU6-3 Passive 
+)
+(
+PC15 
+J1-14 HDR-F_2.54_1x20P-14 Passive 
+U1-4 STM32F411CEU6-4 Passive 
+)
+(
+PA15 
+J1-15 HDR-F_2.54_1x20P-15 Passive 
+U1-38 STM32F411CEU6-38 Passive 
+)
+(
+LED_FROM_SW13 
+SW14-1 2 / KeyLight-1 Passive 
+SW13-4 1 / KeyLight-4 Passive 
+)
+(
++5V 
+SW14-2 2 / KeyLight-2 Passive 
+SW8-2 + / KeyLight-2 Passive 
+SW11-2 6 / KeyLight-2 Passive 
+SW1-2 Num / KeyLight-2 Passive 
+SW10-2 5 / KeyLight-2 Passive 
+SW17-2 . / KeyLight-2 Passive 
+SW7-2 9 / KeyLight-2 Passive 
+SW6-2 8 / KeyLight-2 Passive 
+SW2-2 / / KeyLight-2 Passive 
+SW3-2 * / KeyLight-2 Passive 
+SW13-2 1 / KeyLight-2 Passive 
+SW16-2 0 / KeyLight-2 Passive 
+SW12-2 3 / KeyLight-2 Passive 
+SW15-2 Enter / KeyLight-2 Passive 
+SW4-2 - / KeyLight-2 Passive 
+SW5-2 7 / KeyLight-2 Passive 
+SW9-2 4 / KeyLight-2 Passive 
+J3-A4B9 TYPE-C16PIN-A4B9 Passive 
+J3-B4A9 TYPE-C16PIN-B4A9 Passive 
+C1-1 2.2uF / C0603-1 Passive 
+C16-1 100nF / C0603-1 Passive 
+C17-1 100nF / C0603-1 Passive 
+C18-1 100nF / C0603-1 Passive 
+C19-1 100nF / C0603-1 Passive 
+C2-2 1uF / C0603-2 Passive 
+C20-1 100nF / C0603-1 Passive 
+C21-1 100nF / C0603-1 Passive 
+C22-1 100nF / C0603-1 Passive 
+C23-1 100nF / C0603-1 Passive 
+C24-1 100nF / C0603-1 Passive 
+C25-1 100nF / C0603-1 Passive 
+C26-1 100nF / C0603-1 Passive 
+C27-1 100nF / C0603-1 Passive 
+C28-1 100nF / C0603-1 Passive 
+C29-1 100nF / C0603-1 Passive 
+C30-1 100nF / C0603-1 Passive 
+C31-1 100nF / C0603-1 Passive 
+C32-1 100nF / C0603-1 Passive 
+C33-1 100nF / C0603-1 Passive 
+U2-1 ME6215C33M5G-1 Passive 
+U2-3 ME6215C33M5G-3 Passive 
+U3-5 74AHCT1G125GV-5 Passive 
+)
+(
+LED_FROM_SW14 
+SW14-4 2 / KeyLight-4 Passive 
+SW12-1 3 / KeyLight-1 Passive 
+)
+(
+ROW4 
+SW14-5 2 / KeyLight-5 Passive 
+SW13-5 1 / KeyLight-5 Passive 
+SW12-5 3 / KeyLight-5 Passive 
+U1-14 STM32F411CEU6-14 Passive 
+)
+(
+KEY_14 
+SW14-6 2 / KeyLight-6 Passive 
+D14-2 1N4148W_C1884539-2 Passive 
+)
+(
+LED_FROM_SW11 
+SW8-1 + / KeyLight-1 Passive 
+SW11-4 6 / KeyLight-4 Passive 
+)
+(
+RGB3 
+SW8-4 + / KeyLight-4 Passive 
+SW13-1 1 / KeyLight-1 Passive 
+)
+(
+ROW3 
+SW8-5 + / KeyLight-5 Passive 
+SW11-5 6 / KeyLight-5 Passive 
+SW10-5 5 / KeyLight-5 Passive 
+SW9-5 4 / KeyLight-5 Passive 
+U1-29 STM32F411CEU6-29 Passive 
+)
+(
+KEY_8 
+SW8-6 + / KeyLight-6 Passive 
+D8-2 1N4148W_C1884539-2 Passive 
+)
+(
+LED_FROM_SW10 
+SW11-1 6 / KeyLight-1 Passive 
+SW10-4 5 / KeyLight-4 Passive 
+)
+(
+KEY_11 
+SW11-6 6 / KeyLight-6 Passive 
+D11-2 1N4148W_C1884539-2 Passive 
+)
+(
+RGB 
+SW1-1 Num / KeyLight-1 Passive 
+U3-4 74AHCT1G125GV-4 Passive 
+)
+(
+LED_FROM_SW1 
+SW1-4 Num / KeyLight-4 Passive 
+SW2-1 / / KeyLight-1 Passive 
+)
+(
+ROW1 
+SW1-5 Num / KeyLight-5 Passive 
+SW2-5 / / KeyLight-5 Passive 
+SW3-5 * / KeyLight-5 Passive 
+SW4-5 - / KeyLight-5 Passive 
+U1-27 STM32F411CEU6-27 Passive 
+)
+(
+KEY_1 
+SW1-6 Num / KeyLight-6 Passive 
+D1-2 1N4148W_C1884539-2 Passive 
+)
+(
+LED_FROM_SW9 
+SW10-1 5 / KeyLight-1 Passive 
+SW9-4 4 / KeyLight-4 Passive 
+)
+(
+KEY_10 
+SW10-6 5 / KeyLight-6 Passive 
+D10-2 1N4148W_C1884539-2 Passive 
+)
+(
+LED_FROM_SW16 
+SW17-1 . / KeyLight-1 Passive 
+SW16-4 0 / KeyLight-4 Passive 
+)
+(
+LED_FROM_SW17 
+SW17-4 . / KeyLight-4 Passive 
+SW15-1 Enter / KeyLight-1 Passive 
+)
+(
+ROW5 
+SW17-5 . / KeyLight-5 Passive 
+SW16-5 0 / KeyLight-5 Passive 
+SW15-5 Enter / KeyLight-5 Passive 
+U1-13 STM32F411CEU6-13 Passive 
+)
+(
+KEY_17 
+SW17-6 . / KeyLight-6 Passive 
+D17-2 1N4148W_C1884539-2 Passive 
+)
+(
+LED_FROM_SW6 
+SW7-1 9 / KeyLight-1 Passive 
+SW6-4 8 / KeyLight-4 Passive 
+)
+(
+RGB2 
+SW7-4 9 / KeyLight-4 Passive 
+SW9-1 4 / KeyLight-1 Passive 
+)
+(
+ROW2 
+SW7-5 9 / KeyLight-5 Passive 
+SW6-5 8 / KeyLight-5 Passive 
+SW5-5 7 / KeyLight-5 Passive 
+U1-25 STM32F411CEU6-25 Passive 
+)
+(
+KEY_5 
+SW7-6 9 / KeyLight-6 Passive 
+D5-2 1N4148W_C1884539-2 Passive 
+)
+(
+LED_FROM_SW5 
+SW6-1 8 / KeyLight-1 Passive 
+SW5-4 7 / KeyLight-4 Passive 
+)
+(
+KEY_7 
+SW6-6 8 / KeyLight-6 Passive 
+D7-2 1N4148W_C1884539-2 Passive 
+)
+(
+LED_FROM_SW2 
+SW2-4 / / KeyLight-4 Passive 
+SW3-1 * / KeyLight-1 Passive 
+)
+(
+KEY_2 
+SW2-6 / / KeyLight-6 Passive 
+D2-2 1N4148W_C1884539-2 Passive 
+)
+(
+LED_FROM_SW3 
+SW3-4 * / KeyLight-4 Passive 
+SW4-1 - / KeyLight-1 Passive 
+)
+(
+KEY_3 
+SW3-6 * / KeyLight-6 Passive 
+D3-2 1N4148W_C1884539-2 Passive 
+)
+(
+KEY_13 
+SW13-6 1 / KeyLight-6 Passive 
+D13-2 1N4148W_C1884539-2 Passive 
+)
+(
+RGB4 
+SW16-1 0 / KeyLight-1 Passive 
+SW12-4 3 / KeyLight-4 Passive 
+)
+(
+KEY_16 
+SW16-6 0 / KeyLight-6 Passive 
+D16-2 1N4148W_C1884539-2 Passive 
+)
+(
+KEY_12 
+SW12-6 3 / KeyLight-6 Passive 
+D12-2 1N4148W_C1884539-2 Passive 
+)
+(
+KEY_15 
+SW15-6 Enter / KeyLight-6 Passive 
+D15-2 1N4148W_C1884539-2 Passive 
+)
+(
+RGB1 
+SW4-4 - / KeyLight-4 Passive 
+SW5-1 7 / KeyLight-1 Passive 
+)
+(
+KEY_4 
+SW4-6 - / KeyLight-6 Passive 
+D4-2 1N4148W_C1884539-2 Passive 
+)
+(
+KEY_6 
+SW5-6 7 / KeyLight-6 Passive 
+D6-2 1N4148W_C1884539-2 Passive 
+)
+(
+KEY_9 
+SW9-6 4 / KeyLight-6 Passive 
+D9-2 1N4148W_C1884539-2 Passive 
+)
+(
+XI 
+Y1-1 3225-8.00-10-10-10/A-1 Passive 
+C9-2 15pF / C0603-2 Passive 
+U1-5 STM32F411CEU6-5 Passive 
+)
+(
+XO 
+Y1-3 3225-8.00-10-10-10/A-3 Passive 
+C8-1 15pF / C0603-1 Passive 
+U1-6 STM32F411CEU6-6 Passive 
+)
+(
+CC2 
+J3-B5 TYPE-C16PIN-B5 Passive 
+R2-2 5.1k / R0603-2 Passive 
+)
+(
+D+ 
+J3-B6 TYPE-C16PIN-B6 Passive 
+J3-A6 TYPE-C16PIN-A6 Passive 
+R3-1 1.5k DNP / R0603-1 Passive 
+U1-33 STM32F411CEU6-33 Passive 
+)
+(
+D- 
+J3-A7 TYPE-C16PIN-A7 Passive 
+J3-B7 TYPE-C16PIN-B7 Passive 
+U1-32 STM32F411CEU6-32 Passive 
+)
+(
+CC1 
+J3-A5 TYPE-C16PIN-A5 Passive 
+R1-2 5.1k / R0603-2 Passive 
+)
+(
+TFT_CS 
+J2-3 HDR-F_2.54_1x20P-3 Passive 
+U1-19 STM32F411CEU6-19 Passive 
+)
+(
+TFT_RESET 
+J2-4 HDR-F_2.54_1x20P-4 Passive 
+U1-46 STM32F411CEU6-46 Passive 
+)
+(
+TFT_DC 
+J2-5 HDR-F_2.54_1x20P-5 Passive 
+U1-45 STM32F411CEU6-45 Passive 
+)
+(
+TFT_SDI 
+J2-6 HDR-F_2.54_1x20P-6 Passive 
+J2-12 HDR-F_2.54_1x20P-12 Passive 
+U1-41 STM32F411CEU6-41 Passive 
+)
+(
+TFT_SCK 
+J2-7 HDR-F_2.54_1x20P-7 Passive 
+J2-10 HDR-F_2.54_1x20P-10 Passive 
+U1-15 STM32F411CEU6-15 Passive 
+)
+(
+TFT_SDO 
+J2-9 HDR-F_2.54_1x20P-9 Passive 
+U1-40 STM32F411CEU6-40 Passive 
+)
+(
+T_CS 
+J2-11 HDR-F_2.54_1x20P-11 Passive 
+U1-12 STM32F411CEU6-12 Passive 
+)
+(
+T_DO 
+J2-13 HDR-F_2.54_1x20P-13 Passive 
+U1-11 STM32F411CEU6-11 Passive 
+)
+(
+T_IRQ 
+J2-14 HDR-F_2.54_1x20P-14 Passive 
+U1-10 STM32F411CEU6-10 Passive 
+)
+(
+SWO 
+J2-17 HDR-F_2.54_1x20P-17 Passive 
+U1-39 STM32F411CEU6-39 Passive 
+)
+(
+USART1_RX 
+J2-18 HDR-F_2.54_1x20P-18 Passive 
+U1-31 STM32F411CEU6-31 Passive 
+)
+(
+USART1_TX 
+J2-19 HDR-F_2.54_1x20P-19 Passive 
+U1-30 STM32F411CEU6-30 Passive 
+)
+(
+VCAP1 
+C14-2 4.7uF / C0603-2 Passive 
+U1-22 STM32F411CEU6-22 Passive 
+)
+(
+COL1 
+D1-1 1N4148W_C1884539-1 Passive 
+D13-1 1N4148W_C1884539-1 Passive 
+D16-1 1N4148W_C1884539-1 Passive 
+D6-1 1N4148W_C1884539-1 Passive 
+D9-1 1N4148W_C1884539-1 Passive 
+U1-16 STM32F411CEU6-16 Passive 
+)
+(
+COL2 
+D10-1 1N4148W_C1884539-1 Passive 
+D14-1 1N4148W_C1884539-1 Passive 
+D2-1 1N4148W_C1884539-1 Passive 
+D7-1 1N4148W_C1884539-1 Passive 
+U1-18 STM32F411CEU6-18 Passive 
+)
+(
+COL3 
+D11-1 1N4148W_C1884539-1 Passive 
+D12-1 1N4148W_C1884539-1 Passive 
+D17-1 1N4148W_C1884539-1 Passive 
+D3-1 1N4148W_C1884539-1 Passive 
+D5-1 1N4148W_C1884539-1 Passive 
+U1-17 STM32F411CEU6-17 Passive 
+)
+(
+COL4 
+D15-1 1N4148W_C1884539-1 Passive 
+D4-1 1N4148W_C1884539-1 Passive 
+D8-1 1N4148W_C1884539-1 Passive 
+U1-28 STM32F411CEU6-28 Passive 
+)
+(
+BOOT0 
+R4-1 10k / R0603-1 Passive 
+U1-44 STM32F411CEU6-44 Passive 
+)
+(
+RGB_3V3 
+R9-1 47k / R0603-1 Passive 
+U1-26 STM32F411CEU6-26 Passive 
+U3-2 74AHCT1G125GV-2 Passive 
+)

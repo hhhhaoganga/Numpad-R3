@@ -1,0 +1,14 @@
+{
+  "printWidth": 106,
+  "singleQuote": true,
+  "htmlWhitespaceSensitivity": "ignore",
+  "trailingComma": "es5",
+  "overrides": [
+    {
+      "files": "*.html",
+      "options": {
+        "parser": "vue"
+      }
+    }
+  ]
+}

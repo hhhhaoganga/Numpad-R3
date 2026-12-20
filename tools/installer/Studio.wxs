@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="NUMPAD Studio" Version="$(var.Version)" Language="2052" Codepage="936"
+           Manufacturer="Numpad R3 contributors" UpgradeCode="D0E831CC-7323-4193-9766-D32C76E7FACD">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" SummaryCodepage="936" />
+    <MajorUpgrade DowngradeErrorMessage="已安装更高版本的 NUMPAD Studio。" />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="StudioIcon.exe" SourceFile="payload\NUMPAD Studio.exe" />
+    <Property Id="ARPPRODUCTICON" Value="StudioIcon.exe" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/hhhhaoganga/Numpad-R3" />
+    <Property Id="MSIRESTARTMANAGERCONTROL" Value="DisableShutdown" />
+    <UIRef Id="WixUI_Minimal" />
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLDIR" Name="NUMPAD Studio">
+          <Directory Id="WebAssets" Name="ui" />
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder" />
+    </Directory>
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="Application" Guid="0D08FCFC-8D1D-4FC9-8EC2-ADFAD1082325" Win64="yes">
+        <File Id="StudioExe" Name="NUMPAD Studio.exe" Source="payload\NUMPAD Studio.exe" />
+        <Shortcut Directory="ProgramMenuFolder" Id="StudioShortcut" Name="NUMPAD Studio" Advertise="no" Target="[#StudioExe]"
+                  WorkingDirectory="INSTALLDIR" Icon="StudioIcon.exe" />
+        <RemoveFolder Id="CleanUI" Directory="WebAssets" On="uninstall" />
+        <RemoveFolder Id="CleanStudio" Directory="INSTALLDIR" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\NumpadR3\Installer" Name="Shortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+    <Feature Id="Complete" Title="NUMPAD Studio" Level="1">
+      <ComponentRef Id="Application" />
+      <ComponentGroupRef Id="StudioFiles" />
+    </Feature>
+  </Product>
+</Wix>

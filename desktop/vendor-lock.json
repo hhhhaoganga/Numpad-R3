@@ -1,0 +1,12 @@
+{
+  "desktop/frontend/public/three.js": "75ce3a7bcd6c9adebd03a1202c8f67038f3e566a6582981b1d1a8c7b0b1c3804",
+  "desktop/frontend/public/vue-license.txt": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175",
+  "desktop/frontend/public/vue.js": "dae9c178e86e09240e58721cdb46a81ac96ae1dc6a870d1b1bb9ffaee3c6d3fe",
+  "desktop/vendor/HidSharp-LICENSE.txt": "b065e07179f06490c96bf946e73f821086b2f29efde395f092aea69a907eae16",
+  "desktop/vendor/HidSharp.dll": "d86690efde30ea9179f669320f39148853793b743a98b531afeaf30598e22f54",
+  "desktop/vendor/Microsoft.Web.WebView2.Core.dll": "e6c517412c245c0f0d65fc494d4f7bf883eba3cfd7023c3f66cc1fe774ec0a22",
+  "desktop/vendor/Microsoft.Web.WebView2.Wpf.dll": "832a517556d57d6106b6752b7568088ff2b6df434365d74a923af24d9e69cb1e",
+  "desktop/vendor/R3Legacy.dll": "eb74359710fff3ed99c55ce5c41aab39bae4e11e0b44ee1dd6537aebddf3bb1a",
+  "desktop/vendor/WebView2-LICENSE.txt": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55",
+  "desktop/vendor/WebView2Loader.dll": "2f965e10aed3b356a408978a0e6d74eb86e3e722dd008fa9ad39f68884479e85"
+}

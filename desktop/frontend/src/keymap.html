@@ -1,0 +1,295 @@
+<template v-if="tab === 'mapping'">
+  <div class="headline">
+    <h2>按键映射</h2>
+    <button class="link" :disabled="writing" @click="openProfile('create')">
+      <ico id="plus"></ico>
+      新建配置
+    </button>
+  </div>
+  <div class="profile-tabs" role="group" aria-label="键位配置">
+    <button
+      v-for="p in profileTabs"
+      :key="p.id"
+      :disabled="writing"
+      :aria-label="p.name"
+      :title="p.name"
+      :aria-pressed="profileId === p.id"
+      :class="{ dirty: profileId === p.id && profileDirty }"
+      @click="chooseProfile(p.id)"
+    >
+      <span>{{ p.name }}</span>
+    </button>
+    <button
+      class="profile-more"
+      title="管理配置"
+      aria-label="管理配置"
+      @click="openProfile('manage')"
+      :disabled="writing"
+    >
+      <ico id="list"></ico>
+    </button>
+  </div>
+  <div class="maplegend">
+    <span>
+      {{ mapPicker ? '选择目标键' : '选择实体键' }}
+      <small v-if="!mapPicker">{{ assigned }} / 17 已改键</small>
+    </span>
+    <button v-if="mapPicker" class="link" @click="togglePicker">返回键盘</button>
+    <button v-else class="link" :disabled="!assigned || writing" @click="chooseProfile(0)">
+      <ico id="reset"></ico>
+      恢复默认
+    </button>
+  </div>
+  <div v-if="!mapPicker" class="keygrid mapgrid">
+    <button
+      v-for="(n, i) in names"
+      :key="i"
+      :aria-label="'实体键 ' + n"
+      :aria-pressed="i === source"
+      :disabled="writing"
+      :class="{
+        mapped: draft[i] !== defaults[i],
+        edited: draft[i] !== saved[i],
+        pressed: !!(held & (1 << i)),
+      }"
+      @click="selectSource(i)"
+    >
+      <small v-if="draft[i] !== defaults[i]">{{ n }}</small>
+      <b>{{ draft[i] === defaults[i] ? n : legend(draft[i]) }}</b>
+    </button>
+  </div>
+  <div v-else class="pickkeys">
+    <input
+      ref="searchKey"
+      type="search"
+      v-model="mapSearch"
+      placeholder="搜索按键，例如 F12、空格、Ctrl"
+      aria-label="搜索目标键"
+      @keydown.esc.stop.prevent="togglePicker"
+    />
+    <div class="mapcats">
+      <button
+        v-for="(cat, i) in categories"
+        :aria-pressed="!mapSearch && category === i"
+        @click="
+          category = i;
+          mapSearch = '';
+        "
+      >
+        {{ cat }}
+      </button>
+    </div>
+    <div class="choices" :key="category + mapSearch">
+      <button
+        v-for="k in mapChoices"
+        :key="k.id"
+        :aria-pressed="k.id === draft[source]"
+        @click="pickOutput(k.id)"
+      >
+        {{ k.label }}
+      </button>
+      <p v-if="!mapChoices.length">没有匹配的键位</p>
+    </div>
+  </div>
+  <div class="maproute">
+    <div>
+      <small>原始按键</small>
+      <b>{{ keyName(defaults[source]) }}</b>
+    </div>
+    <span>→</span>
+    <div>
+      <small>输出按键</small>
+      <b>{{ keyName(draft[source]) }}</b>
+    </div>
+  </div>
+  <div class="mapactions">
+    <button :disabled="writing" @click="togglePicker">{{ mapPicker ? '收起列表' : '选择按键' }}</button>
+    <button
+      :class="{ listen: recording }"
+      :disabled="writing"
+      @click="
+        mapPicker = false;
+        recording = !recording;
+        mapMessage = '';
+      "
+    >
+      {{ recording ? '取消录入' : '按键录入' }}
+    </button>
+    <button
+      :disabled="writing || draft[source] === defaults[source]"
+      @click="pickOutput(defaults[source])"
+    >
+      还原此键
+    </button>
+  </div>
+  <div class="mapstate" :class="{ alert: mapMessage && mapProblem, success: mapMessage && !mapProblem }">
+    <span v-if="recording">按一下目标键，或点击取消录入。</span>
+    <span v-else-if="mapMessage">{{ mapMessage }}</span>
+    <span v-else-if="libraryWarning">{{ libraryWarning }}</span>
+    <span v-else-if="!mapReady">{{ d ? '仅本机保存 · 写入需 V3.3' : '未连接 · 可保存到本机' }}</span>
+    <span v-else-if="changed">{{ changed }} 个键位与键盘不同</span>
+    <span v-else>与键盘一致</span>
+    <button
+      v-if="(changed || profileDirty) && !recording"
+      :disabled="writing"
+      class="link"
+      @click="undoProfile"
+    >
+      撤销修改
+    </button>
+  </div>
+  <div class="profile-actions">
+    <button class="primary save-profile" :disabled="writing || recording" @click="openProfile('save')">
+      <ico id="save"></ico>
+      保存配置
+    </button>
+    <button
+      class="primary save-map"
+      :disabled="!mapReady || !changed || writing || recording"
+      @click="writeKeys"
+    >
+      <ico id="remap"></ico>
+      {{ writing ? '正在写入…' : '写入键盘' }}
+    </button>
+  </div>
+  <div class="profile-live" v-if="mapReady">
+    <span>
+      键盘当前：
+      <b>{{ boardProfile.id === -1 ? '自定义键位' : boardProfile.name }}</b>
+    </span>
+    <button class="link" v-if="changed" :disabled="writing" @click="chooseProfile(boardProfile.id)">
+      查看键盘
+    </button>
+    <span v-else>断电保留</span>
+  </div>
+  <p v-else class="note">保存配置不会改动键盘。</p>
+  <dialog
+    class="profile-box"
+    ref="profileBox"
+    aria-labelledby="profile-title"
+    @cancel.prevent="closeProfile"
+    @click.self="closeProfile"
+  >
+    <div class="profile-sheet" v-if="profileDialog">
+      <div class="profile-head">
+        <h2 id="profile-title">{{ profileDialogTitle }}</h2>
+        <button aria-label="关闭" @click="closeProfile"><ico id="close"></ico></button>
+      </div>
+      <template v-if="profileDialog === 'manage' || profileDialog === 'save'">
+        <p class="profile-sub">
+          {{
+            profileDialog === 'save'
+              ? '选择本机保存位置。保存不会修改键盘。'
+              : '选择配置预览，点击「写入键盘」后生效。'
+          }}
+        </p>
+        <div class="profile-list" ref="profileList">
+          <div class="profile-entry" v-if="profileDialog === 'manage'">
+            <button class="profile-line" @click="chooseProfile(0)" :aria-pressed="profileId === 0">
+              <ico id="lock"></ico>
+              <strong>默认配置</strong>
+              <small>只读</small>
+            </button>
+          </div>
+          <div v-for="p in profiles" :key="p.id" class="profile-entry">
+            <button
+              class="profile-line"
+              :aria-label="p.name"
+              :aria-pressed="p.id === (profileDialog === 'manage' ? profileId : profileTarget)"
+              @click="profileDialog === 'save' ? (profileTarget = p.id) : chooseProfile(p.id)"
+            >
+              <span class="profile-dot"></span>
+              <strong>{{ p.name }}</strong>
+              <small>{{ mapReady && boardProfile.id === p.id ? '键盘当前' : profileSummary(p) }}</small>
+            </button>
+            <template v-if="profileDialog === 'manage'">
+              <button
+                class="profile-icon"
+                title="重命名"
+                :aria-label="'重命名 ' + p.name"
+                @click="openProfile('rename', p.id)"
+              >
+                <ico id="edit"></ico>
+              </button>
+              <button
+                class="profile-icon remove"
+                title="删除"
+                :aria-label="'删除 ' + p.name"
+                @click="openProfile('delete', p.id)"
+              >
+                <ico id="bin"></ico>
+              </button>
+            </template>
+          </div>
+        </div>
+        <div class="profile-footer">
+          <button class="link" @click="openProfile('create')">
+            <ico id="plus"></ico>
+            新建配置
+          </button>
+          <button class="profile-ok" v-if="profileDialog === 'save'" @click="commitProfile">
+            {{ targetProfile?.keys ? '确认覆盖' : '确认保存' }}
+          </button>
+          <button v-else class="profile-ok" @click="closeProfile">完成</button>
+        </div>
+      </template>
+      <form
+        v-else-if="profileDialog === 'create' || profileDialog === 'rename'"
+        @submit.prevent="commitProfile"
+      >
+        <label class="profile-label" for="layout-name">配置名称</label>
+        <input
+          ref="profileInput"
+          id="layout-name"
+          type="text"
+          v-model="profileName"
+          maxlength="20"
+          autocomplete="off"
+          placeholder="例如：办公、游戏、剪辑"
+          @input="profileError = ''"
+        />
+        <p class="profile-error" v-if="profileNameError">{{ profileNameError }}</p>
+        <template v-if="profileDialog === 'create'">
+          <div class="profile-label">初始键位</div>
+          <div class="profile-origin">
+            <button type="button" :aria-pressed="!profileBaseDefault" @click="profileBaseDefault = false">
+              当前编辑的键位
+            </button>
+            <button type="button" :aria-pressed="profileBaseDefault" @click="profileBaseDefault = true">
+              默认键位
+            </button>
+          </div>
+          <p class="profile-sub">
+            {{
+              profileBaseDefault && profileDirty
+                ? '切换到默认键位将放弃当前未保存的修改。'
+                : '仅保存在本机，不会修改键盘。'
+            }}
+          </p>
+        </template>
+        <div class="profile-footer">
+          <button type="button" class="link" @click="closeProfile">取消</button>
+          <button class="profile-ok" :disabled="!!profileNameError" type="submit">
+            {{ profileDialog === 'rename' ? '确认重命名' : '创建配置' }}
+          </button>
+        </div>
+      </form>
+      <template v-else-if="profileDialog === 'delete'">
+        <p class="profile-sub">从本机删除「{{ targetProfile?.name }}」？键盘上正在使用的键位不会改变。</p>
+        <div class="profile-footer">
+          <button class="link" @click="closeProfile">取消</button>
+          <button class="profile-ok danger" @click="commitProfile">确认删除</button>
+        </div>
+      </template>
+      <template v-else-if="profileDialog === 'switch'">
+        <p class="profile-sub">当前修改尚未保存。切换前要先保存到本机吗？</p>
+        <div class="profile-footer">
+          <button class="link" @click="closeProfile">取消</button>
+          <button class="link" @click="loadProfile(profileSwitch)">放弃并切换</button>
+          <button class="profile-ok" @click="openProfile('save')">先保存</button>
+        </div>
+      </template>
+      <p v-if="profileError" role="alert" class="profile-error">{{ profileError }}</p>
+    </div>
+  </dialog>
+</template>

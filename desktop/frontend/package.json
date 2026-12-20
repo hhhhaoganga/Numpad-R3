@@ -1,0 +1,12 @@
+{
+  "name":"numpad-studio-ui", "version":"3.4.0", "private":true,
+  "scripts":{
+    "typecheck":"tsc --noEmit",
+    "build":"npm run typecheck && node build.cjs",
+    "test":"node tests/test-map.cjs && node tests/test-twin.cjs",
+    "format":"prettier --write src tests build.cjs"
+  },
+  "devDependencies":{
+    "typescript":"5.9.3", "esbuild":"0.25.12", "playwright":"1.56.1", "prettier":"3.6.2"
+  }
+}

@@ -1,0 +1,60 @@
+.module-editor fieldset {
+  padding: 0;
+  margin: 12px 0;
+  border: none;
+  min-width: 0;
+}
+.module-editor legend {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 0 0 7px;
+}
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.module-grid button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  font-size: 13px;
+  border: 1.5px solid #d4d6dc;
+  background: #fff;
+  color: #606778;
+  font-weight: 650;
+  border-radius: 8px;
+}
+.module-grid button[aria-pressed='true'] {
+  background: #edf2ff;
+  border-color: #3060ec;
+  color: #224bc0;
+}
+.module-grid button span {
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+.module-grid button[aria-pressed='true'] span {
+  background: #305ef1;
+  color: white;
+}
+.module-grid button svg {
+  width: 14px;
+  height: 14px;
+}
+.module-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: flex-end;
+}
+.module-actions .primary {
+  width: auto;
+  flex: 1;
+  margin: 0;
+}

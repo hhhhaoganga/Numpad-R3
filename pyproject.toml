@@ -1,0 +1,9 @@
+[tool.ruff]
+line-length=108
+target-version="py311"
+exclude=["build", "shared/generated", ".local", "desktop/frontend/node_modules"]
+
+[tool.ruff.lint]
+select=["E4", "E7", "E9", "F"]
+[tool.ruff.format]
+line-ending="lf"

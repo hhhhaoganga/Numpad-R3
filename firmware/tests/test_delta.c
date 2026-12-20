@@ -1,0 +1,110 @@
+#include <stdio.h>
+#include <assert.h>
+#include "panel/inspector.h"
+extern uint32_t mock[256][8];
+#include "lcd_delta.h"
+static uint8_t simulatedLcd[320][480], strip[8][480], payload[8 * 480];
+
+static unsigned update(const char *label) {
+    unsigned total = 0;
+    int y;
+    Page p = {.rgb = 1};
+    while ((y = Pad_NextRow()) >= 0) {
+        Page_Render(&strip[0][0], y, &p);
+        uint32_t changes = Delta_Compare(y, &strip[0][0]);
+        while (changes) {
+            unsigned x, w = Delta_Span(&changes, &x);
+            assert(w && x + w <= 240);
+            Delta_Pack(payload, &strip[0][0], x, w);
+            total += w * 16 + 11;
+            for (unsigned j = 0; j < 8; ++j)
+                memcpy(&simulatedLcd[y + j][2 * x], payload + 2 * w * j, 2 * w);
+        }
+    }
+    for (int row = 0; row < 320; row += 8) {
+        Page_Render(&strip[0][0], row, &p);
+        assert(!memcmp(simulatedLcd[row], strip, sizeof strip));
+    }
+    printf("%s: %u bytes (including window commands)\n", label, total);
+    return total;
+}
+
+int main(void) {
+    memset(mock, 255, sizeof mock);
+    Pad_Init();
+    touch.cal = 3;
+    Delta_Reset();
+    update("Boot");
+    open_page(CALCULATOR);
+    update("Home -> calculator");
+    calc_key('7');
+    assert(update("0 -> 7") < 12000);
+    for (const char *ch = "2.5*7=+~31/0=C"; *ch; ch++) {
+        calc_key(*ch);
+        update("input");
+    }
+    for (const char *ch = "~999999999.999999/3="; *ch; ch++)
+        calc_key(*ch);
+    update("signed history");
+    open_page(PC);
+    update("PC idle");
+    uint8_t pc[] = {16, 4, 73, 23, 39};
+    assert(Studio_PC(pc, 200));
+    update("PC initial");
+    pc[0] = 17;
+    assert(Studio_PC(pc, 1200));
+    assert(update("CPU 16 -> 17") < 12000);
+    /* Equal incoming values still shift a rolling trace; a redraw without a
+       new sample must not send anything for this flat-colour frame. */
+    assert(Studio_PC(pc, 2200));
+    assert(update("same values, next history column") > 0);
+    dirty(40, 319);
+    assert(!update("unchanged history"));
+    pc[4] = 40;
+    assert(Studio_PC(pc, 3200));
+    update("minute");
+    pc[0] = 100;
+    pc[1] = 10;
+    pc[2] = 0;
+    assert(Studio_PC(pc, 3500));
+    update("variable-width percentages");
+    uint8_t packet[] = {71, 60, 39, 15, 29, 0, 26, 12, 20, 0x7f, 0x11, 0x23, 0};
+    for (unsigned k = 0; k < 62; k++) {
+        packet[0] = (k * 37) % 101;
+        packet[1] = (k * 23) % 101;
+        packet[5] = k % 60;
+        packet[9] = (k * 51) % 255;
+        packet[11] = (k * 71) % 255;
+        assert(Studio_Metrics(packet, 5000 + k * 1000));
+        assert(update("V2 history") < 87000);
+    }
+    Pad_Tick(73000);
+    update("PC expiry");
+    open_page(CREST);
+    update("emblem");
+    open_page(FX);
+    update("effects");
+    select_fx(RIPPLE);
+    update("ripple");
+    Pad_Keys(1u << 16);
+    update("ripple key");
+    Delta_Reset();
+    Pad_Refresh();
+    assert(update("reprobe") == 154040);
+    open_page(PET);
+    update("Pet full");
+    pet_action(8);
+    update("Pet portrait");
+    pet_action(5);
+    pet_action(3);
+    update("Pet pat");
+    for (int i = 1; i <= 12; i++) {
+        Pad_Tick(73000u + i * 160u);
+        update("Pet animation");
+    }
+    pet_action(1);
+    update("Pet feed");
+    pet_action(2);
+    update("Pet level");
+    puts("PASS: partial updates match full RGB565 renders");
+}

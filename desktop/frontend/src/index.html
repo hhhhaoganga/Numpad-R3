@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-eval'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <title>NUMPAD Studio</title>
+    <link rel="stylesheet" href="studio.css?v=__VERSION__" />
+  </head>
+  <body>
+    <div id="app" v-cloak>
+      <header>
+        <div class="brand">
+          <svg width="37" height="37" viewBox="0 0 36 36">
+            <rect width="36" height="36" rx="8" fill="#ffdc42" />
+            <path
+              d="M7 7h6v6H7zM15 7h6v6h-6zM23 7h6v6h-6zM7 15h6v6H7zM15 15h6v6h-6zM23 15h6v14h-6zM7 23h14v6H7z"
+              fill="#16213c"
+            />
+          </svg>
+          NUMPAD
+          <span>Studio</span>
+        </div>
+        <nav>
+          <button v-for="(t, i) in tabs" @click="go(i)" :class="{ active: tab === i }">
+            <ico :id="t[0]"></ico>
+            {{ t[1] }}
+          </button>
+        </nav>
+        <div class="headActions">
+          <button class="connection" @click="go('settings')">
+            <b :class="{ live: d }"></b>
+            {{
+              d?.serial === 'FIXTURE' ? '固件仿真数据' : d ? 'USB 已连接' : waiting ? '检测中' : '未连接'
+            }}
+            <ico id="chevron"></ico>
+          </button>
+          <button class="gear" aria-label="软件设置" title="软件设置" @click="go('settings')">
+            <ico id="gear"></ico>
+          </button>
+        </div>
+      </header>
+      <main :class="{ wide: wide }">
+        <section class="stage">
+          <div class="stage-head">
+            <div>
+              <h1>
+                NUMPAD
+                <mark>R3</mark>
+              </h1>
+              <div class="subtitle">
+                STM32F411
+                <i></i>
+                17 键机械小键盘
+              </div>
+            </div>
+            <button class="sqr" @click="expand" :title="wide ? '退出全景' : '全景查看'">
+              <ico :id="wide ? 'fold' : 'expand'"></ico>
+            </button>
+          </div>
+          <div class="viewport"><canvas id="twin"></canvas></div>
+          <div v-if="loading" class="loading">
+            <span v-if="!failure"></span>
+            {{ failure || '正在装配 R3 模型…' }}
+          </div>
+          <div class="stage-base">
+            <div class="axis">
+              <svg width="64" height="60" viewBox="0 0 64 60">
+                <path
+                  d="M29 35V10M29 35L7 46M29 35l23 11"
+                  stroke-width="1.8"
+                  stroke="currentColor"
+                  fill="none"
+                />
+                <circle cx="29" cy="35" r="3.5" fill="currentColor" />
+                <text x="26" y="9">Z</text>
+                <text x="0" y="55">Y</text>
+                <text x="51" y="56">X</text>
+              </svg>
+            </div>
+            <div class="tools">
+              <button
+                v-for="v in tab === 'display' ? [...views, ['lcd', '屏幕']] : views"
+                :class="{ chosen: pose === v[0] && !manual }"
+                @click="view(v[0])"
+              >
+                <ico :id="v[0]"></ico>
+                {{ v[1] }}
+              </button>
+              <div class="rule"></div>
+              <button
+                @click="view(tab === 'keys' ? 'top' : 'angle')"
+                aria-label="视角复位"
+                title="视角复位"
+              >
+                <ico id="reset"></ico>
+              </button>
+            </div>
+            <div class="gesture">
+              <ico id="mouse"></ico>
+              拖动旋转 · 滚轮缩放
+            </div>
+          </div>
+          <div v-if="toast" class="toast">{{ toast }}</div>
+        </section>
+        <aside v-show="!wide">
+          <div class="pane" :class="tab" :key="tab">
+            <template v-if="tab === 'overview'">
+              <div class="headline">
+                <h2>设备概览</h2>
+                <button class="sqr" @click="go('settings')" title="软件设置与设备详情">
+                  <ico id="info"></ico>
+                </button>
+              </div>
+              <div v-if="!d" class="warning">
+                <span>{{ waiting ? '正在读取 R3' : error }}</span>
+                <button @click="send('retry')">重试</button>
+              </div>
+              <div class="unit monitor">
+                <button class="lcd" @click="go('display')">
+                  <canvas ref="mini" width="240" height="320"></canvas>
+                </button>
+                <div class="lcdmeta">
+                  <span class="eyebrow">
+                    {{ d?.modern ? '当前屏幕' : d ? 'V1 页面预览' : '屏幕预览' }}
+                  </span>
+                  <strong>{{ pages[d?.view ?? 0] }}</strong>
+                  <button class="link" @click="go('display')">
+                    屏幕与同步
+                    <ico id="right"></ico>
+                  </button>
+                </div>
+              </div>
+              <div class="unit lightbox">
+                <div class="line">
+                  <h3>
+                    <ico id="lighting"></ico>
+                    RGB 背光
+                  </h3>
+                  <button
+                    class="toggle"
+                    role="switch"
+                    :aria-checked="!!d?.on"
+                    :disabled="!d || busy"
+                    @click="setFx(d.on ? 9 : d.fx)"
+                  ></button>
+                </div>
+                <button class="lightlink" @click="go('lighting')">
+                  <span class="swatch" :style="swatch(cur)"></span>
+                  {{ d ? effects[cur] : '灯效设置' }}
+                  <ico id="chevron"></ico>
+                </button>
+              </div>
+              <div class="sectionline statusHead">
+                <h3>
+                  <ico id="chart"></ico>
+                  电脑状态
+                </h3>
+                <span class="code">{{ time }}</span>
+              </div>
+              <div class="graphs">
+                <div v-for="(item, i) in labels" class="tile" :style="{ '--tone': colors[i] }">
+                  <div class="tiletop">
+                    <strong>{{ item }}</strong>
+                    <b v-if="i !== 3">{{ percent(i) }}</b>
+                    <span v-else>{{ metrics[9] < 0 ? '未连接' : '实时' }}</span>
+                  </div>
+                  <svg viewBox="0 0 120 42" preserveAspectRatio="none">
+                    <path :d="graph(i, true)" :fill="colors[i]" opacity=".15" />
+                    <path
+                      :d="graph(i, false)"
+                      :stroke="colors[i]"
+                      stroke-width="1.8"
+                      fill="none"
+                      vector-effect="non-scaling-stroke"
+                    />
+                    <path
+                      v-if="i === 3"
+                      :d="graph(4, false)"
+                      :stroke="colors[4]"
+                      stroke-width="1.6"
+                      fill="none"
+                      vector-effect="non-scaling-stroke"
+                    />
+                  </svg>
+                  <div v-if="i === 3" class="rates">
+                    <span>↓ {{ rateText(metrics[9]) }}</span>
+                    <span>↑ {{ rateText(metrics[10]) }}</span>
+                  </div>
+                  <div v-else class="scale">
+                    <span>60 秒</span>
+                    <span>0</span>
+                  </div>
+                </div>
+              </div>
+              <button
+                class="primary"
+                :class="{ synced: sync }"
+                :disabled="!d || !moduleOn(9) || (!sync && !available)"
+                @click="toggleSync"
+              >
+                <ico :id="sync ? 'pause' : 'sync'"></ico>
+                {{ sync ? '停止同步' : '同步到键盘屏幕' }}
+              </button>
+              <p class="note center" v-if="sync || !available">{{ syncText }}</p>
+            </template>
+            <template v-if="tab === 'lighting'">
+              <div class="headline">
+                <h2>灯光效果</h2>
+                <button
+                  class="toggle"
+                  role="switch"
+                  :aria-checked="!!d?.on"
+                  :disabled="!d || busy"
+                  @click="setFx(d.on ? 9 : d.fx)"
+                ></button>
+              </div>
+              <div class="detail">
+                <span>当前灯效</span>
+                <b>{{ d ? effects[cur] : '未连接' }}</b>
+              </div>
+              <div class="fxgrid">
+                <button
+                  v-for="(name, n) in effects.slice(0, 8)"
+                  v-show="moduleOn(n)"
+                  :key="name"
+                  @click="setFx(n)"
+                  :disabled="!d || busy"
+                  :class="{ on: cur === n && d }"
+                >
+                  <span class="swatch" :style="swatch(n)"></span>
+                  {{ name }}
+                  <ico v-if="cur === n && d" id="check"></ico>
+                </button>
+              </div>
+              <button class="primary" :disabled="!d || busy" @click="setFx(cur === 8 ? d.fx : 8)">
+                <ico :id="cur === 8 ? 'pause' : 'cycle'"></ico>
+                {{ cur === 8 ? '停止轮播' : '轮播已启用灯效' }}
+              </button>
+              <div class="tuning">
+                <div class="line">
+                  <h3>精细调节</h3>
+                  <button
+                    v-if="d?.modern"
+                    class="link"
+                    :disabled="!d.on || busy || !!pending[0] || tune[0] === 30"
+                    @click="
+                      adjust(0, 30);
+                      commit(0);
+                    "
+                  >
+                    最高亮度 100%
+                  </button>
+                  <small v-else>模型预览</small>
+                </div>
+                <label v-for="(label, k) in ['亮度', '速度']">
+                  <span>{{ label }}</span>
+                  <input
+                    type="range"
+                    :aria-valuetext="
+                      k ? (tune[k] / 100).toFixed(2) + '×' : Math.round((tune[k] * 100) / 30) + '%'
+                    "
+                    :min="k ? 25 : 1"
+                    :max="k ? 200 : 30"
+                    :step="k ? 5 : 1"
+                    :value="tune[k]"
+                    @input="adjust(k, +$event.target.value)"
+                    @change="commit(k)"
+                  />
+                  <b>
+                    {{ k ? (tune[k] / 100).toFixed(2) + '×' : Math.round((tune[k] * 100) / 30) + '%' }}
+                  </b>
+                </label>
+                <div class="pal">
+                  <span>主色</span>
+                  <button
+                    v-for="(hex, i) in palette"
+                    :style="{ background: hex }"
+                    :title="['红', '黄', '绿', '青', '蓝', '紫'][i]"
+                    :class="{ picked: tune[2] === i + 1 }"
+                    @click="
+                      adjust(2, i + 1);
+                      commit(2);
+                    "
+                  >
+                    <ico v-if="tune[2] === i + 1" id="check"></ico>
+                  </button>
+                </div>
+                <p class="note">
+                  {{
+                    d?.modern
+                      ? '移动滑块预览，松开后写入键盘。'
+                      : '当前固件仅支持切换灯效。升级至 V2 后可同步亮度、速度和主色。'
+                  }}
+                </p>
+              </div>
+            </template>
+            <template v-if="tab === 'display'">
+              <div class="headline">
+                <h2>屏幕与同步</h2>
+                <span class="code">240 × 320</span>
+              </div>
+              <div class="lcdstage"><canvas ref="mini" width="240" height="320"></canvas></div>
+              <div class="line pagecap">
+                <b>{{ pages[page] }}</b>
+                <button class="link" @click="choose(-1)" v-if="pageOverride >= 0">
+                  返回跟随
+                  <ico id="reset"></ico>
+                </button>
+                <span class="eyebrow" v-else>
+                  {{ d?.modern ? '双向同步' : d ? 'V1 页面预览' : '离线预览' }}
+                </span>
+              </div>
+              <div class="pages">
+                <button
+                  v-for="(label, i) in pages"
+                  v-show="i < 2 || moduleOn(i + 6)"
+                  :class="{ on: i === page }"
+                  :disabled="d?.modern && d.points < 3"
+                  @click="choose(i)"
+                >
+                  {{ label }}
+                </button>
+              </div>
+              <p class="note">
+                {{
+                  d?.modern
+                    ? '点击切换实机页面。触屏操作与屏幕内容会同步到模型。'
+                    : '点击按钮预览页面。双向切页和内容回读需要 V2 固件。'
+                }}
+              </p>
+              <div class="petbar" v-if="d?.hasPet && page === 4">
+                <div class="line">
+                  <b>桌宠外观</b>
+                  <button class="link" @click="care(8)">
+                    {{ d.petClose ? '查看全身' : '切换近景' }}
+                    <ico id="expand"></ico>
+                  </button>
+                </div>
+                <div class="skins">
+                  <button v-for="(name, i) in pets" :aria-pressed="d.petStyle === i" @click="care(i + 4)">
+                    {{ name }}
+                  </button>
+                </div>
+                <div class="care">
+                  <button v-for="(label, i) in ['喂食', '喂水', '摸摸']" @click="care(i + 1)">
+                    {{ label }}
+                  </button>
+                </div>
+                <p class="note">
+                  {{
+                    d.petDiskOk === false
+                      ? '存档暂时无法写入电脑，请检查目录权限。'
+                      : '四种外观共享一份成长记录，切换不会重置。'
+                  }}
+                </p>
+              </div>
+              <p class="note" v-if="d?.modern && !d.hasPet && page === 4">
+                当前键盘仍为拼图页，桌宠需要 Panel V3.2 固件。
+              </p>
+              <div class="sectionline statusHead">
+                <h3>
+                  <ico id="chart"></ico>
+                  电脑状态
+                </h3>
+                <span class="code">{{ time }}</span>
+              </div>
+              <div class="graphs">
+                <div v-for="(item, i) in labels" class="tile" :style="{ '--tone': colors[i] }">
+                  <div class="tiletop">
+                    <strong>{{ item }}</strong>
+                    <b v-if="i !== 3">{{ percent(i) }}</b>
+                    <span v-else>{{ metrics[9] < 0 ? '未连接' : '实时' }}</span>
+                  </div>
+                  <svg viewBox="0 0 120 42" preserveAspectRatio="none">
+                    <path :d="graph(i, true)" :fill="colors[i]" opacity=".15" />
+                    <path
+                      :d="graph(i, false)"
+                      :stroke="colors[i]"
+                      stroke-width="1.8"
+                      fill="none"
+                      vector-effect="non-scaling-stroke"
+                    />
+                    <path
+                      v-if="i === 3"
+                      :d="graph(4, false)"
+                      :stroke="colors[4]"
+                      stroke-width="1.6"
+                      fill="none"
+                      vector-effect="non-scaling-stroke"
+                    />
+                  </svg>
+                  <div v-if="i === 3" class="rates">
+                    <span>↓ {{ rateText(metrics[9]) }}</span>
+                    <span>↑ {{ rateText(metrics[10]) }}</span>
+                  </div>
+                  <div v-else class="scale">
+                    <span>60 秒</span>
+                    <span>0</span>
+                  </div>
+                </div>
+              </div>
+              <button
+                class="primary"
+                :disabled="!d || !moduleOn(9) || (!sync && !available)"
+                @click="toggleSync"
+              >
+                <ico :id="sync ? 'pause' : 'sync'"></ico>
+                {{ sync ? '停止同步' : '开始同步' }}
+              </button>
+              <p class="note center">{{ syncText }}</p>
+            </template>
+            <!-- KEYMAP -->
+
+            <template v-if="tab === 'keys'">
+              <div class="headline">
+                <h2>按键测试</h2>
+                <button
+                  v-if="d?.nkro && !d?.remapped && moduleOn(5)"
+                  class="compare-key"
+                  :disabled="busy && !trialLive"
+                  @click="startTrial"
+                >
+                  {{ trialLive ? '取消对照' : trial ? '再测一次' : '单拍对照' }}
+                </button>
+                <button class="link" @click="clearKeys">
+                  <ico id="reset"></ico>
+                  清空
+                </button>
+              </div>
+              <template v-if="trial">
+                <div
+                  class="trial-info"
+                  :class="[trial.phase, { diff: trial.phase === 'done' && trial.board !== trial.host }]"
+                >
+                  <span>单拍对照 · {{ trial.phase === 'done' ? '本次结果' : '板端与窗口' }}</span>
+                  <strong>{{ trialLabel }}</strong>
+                  <p>
+                    {{
+                      trialDiff ||
+                      (trial.phase === 'arm'
+                        ? '正在等待初始涟漪消失。'
+                        : trialLive
+                          ? '只拍一次，不要点击触屏或切换窗口。'
+                          : '')
+                    }}
+                  </p>
+                </div>
+                <div class="key-stats">
+                  <div>
+                    <span>板端触发</span>
+                    <b>{{ pop(trial.board) }}</b>
+                  </div>
+                  <div>
+                    <span>窗口收到</span>
+                    <b>{{ pop(trial.host) }}</b>
+                  </div>
+                  <div>
+                    <span>同时按住</span>
+                    <b>{{ trial.peak }}</b>
+                  </div>
+                </div>
+              </template>
+              <template v-else>
+                <div class="testhead">
+                  <div class="keycap">{{ picked < 0 ? '—' : names[picked] }}</div>
+                  <div>
+                    <span class="eyebrow">{{ lastSource }}</span>
+                    <strong>{{ picked < 0 ? '等待输入' : keyTitle }}</strong>
+                  </div>
+                </div>
+                <div class="detail">
+                  <span>矩阵位置</span>
+                  <b>{{ picked < 0 ? '—' : matrix }}</b>
+                </div>
+                <div class="detail">
+                  <span>HID 用法码</span>
+                  <b>{{ picked < 0 ? '—' : usage }}</b>
+                </div>
+                <div class="detail">
+                  <span>灯珠序号</span>
+                  <b>{{ picked < 0 ? '—' : '#' + (chain.indexOf(picked) + 1) }}</b>
+                </div>
+                <div class="key-stats">
+                  <div>
+                    <span>当前按下</span>
+                    <b>{{ heldCount }}</b>
+                  </div>
+                  <div>
+                    <span>最多同时</span>
+                    <b>{{ peakHeld }}</b>
+                  </div>
+                  <div>
+                    <span>已测键位</span>
+                    <b>
+                      {{ seen.length }}
+                      <small>/ 17</small>
+                    </b>
+                  </div>
+                </div>
+              </template>
+              <div class="keygrid">
+                <button
+                  v-for="(k, i) in names"
+                  :key="i"
+                  :class="
+                    trial
+                      ? {
+                          passed: !!(trial.board & trial.host & (1 << i)),
+                          onlyBoard: !!(trial.board & ~trial.host & (1 << i)),
+                          onlyHost: !!(trial.host & ~trial.board & (1 << i)),
+                        }
+                      : {
+                          passed: seen.includes(i),
+                          down: !!(held & (1 << i)),
+                          preview: !!(previewHeld & (1 << i)),
+                        }
+                  "
+                  :aria-pressed="!!(held & (1 << i))"
+                  @pointerdown="previewGrid($event, i)"
+                  @click="describeKey(i, false)"
+                >
+                  {{ k }}
+                </button>
+              </div>
+              <template v-if="trial">
+                <div class="key-legend trial-legend">
+                  <span>两端都有</span>
+                  <span>仅板端</span>
+                  <span>仅窗口</span>
+                </div>
+                <p class="note">
+                  板端按消抖后的涟漪触发记录统计，窗口按收到的数字区按键统计。两项都按键位去重；同时按住是窗口记录的峰值。
+                </p>
+                <button v-if="!trialLive" class="link trial-back" @click="trial = null">
+                  返回实时按键
+                </button>
+              </template>
+              <template v-else>
+                <div class="key-legend">
+                  <span>按住</span>
+                  <span>已测</span>
+                  <b v-if="d">{{ d.nkro ? '17 键无冲' : '6 键同时上报' }}</b>
+                </div>
+                <p class="note" v-if="d?.remapped">正在按实体键位置显示，恢复默认映射后可用单拍对照。</p>
+                <p class="note" v-else>
+                  在本窗口按住多个数字区按键，松开哪个，哪个回弹。鼠标预览不计入测试。
+                </p>
+                <p class="note" v-if="d?.view === 2">请退出计算器，恢复数字区输入。</p>
+              </template>
+            </template>
+            <template v-if="tab === 'performance'">
+              <div class="headline">
+                <h2>性能测试{{ d?.serial === 'FIXTURE' ? ' · 仿真' : '' }}</h2>
+                <span class="usb-tag">USB · 1000 Hz</span>
+              </div>
+              <div class="line">
+                <h3>按键模式</h3>
+                <span class="eyebrow">扫描率 · 按下消抖</span>
+              </div>
+              <div class="modes">
+                <button
+                  v-for="(profile, i) in profileNames"
+                  :aria-pressed="i === perf?.mode"
+                  :disabled="!perf || modeWaiting"
+                  @click="setMode(i)"
+                >
+                  <b>{{ profile }}</b>
+                  <small>{{ profileInfo[i] }}</small>
+                </button>
+              </div>
+              <p class="note statuscopy">{{ perfHint }}</p>
+              <div class="scanline">
+                <div>
+                  <span>实测扫描率</span>
+                  <b>
+                    {{ perf?.hz || '—' }}
+                    <small>Hz</small>
+                  </b>
+                </div>
+                <div>
+                  <span>最大周期偏差</span>
+                  <b>
+                    {{ perf?.hz ? perf.jitter : '—' }}
+                    <small>µs</small>
+                  </b>
+                </div>
+              </div>
+              <div v-if="perf && (perf.missed || perf.overflows)" class="note skew">
+                错过 {{ perf.missed }} 次扫描，队列溢出 {{ perf.overflows }} 次
+              </div>
+              <div class="sectionline">
+                <h3>按下延迟</h3>
+                <button class="link" :disabled="!perf || modeWaiting" @click="setMode(3)">
+                  <ico id="reset"></ico>
+                  清空本档
+                </button>
+              </div>
+              <div class="timingbox">
+                <div class="averages">
+                  <div v-for="(name, i) in ['平均', 'P95', '最大']">
+                    <span>{{ name }} / ms</span>
+                    <b>{{ msText(perf?.[['avg', 'p95', 'peak'][i]], perf?.count) }}</b>
+                  </div>
+                </div>
+                <div class="hist" role="img" aria-label="按下延迟分布，每格一毫秒">
+                  <i
+                    v-for="(n, i) in perf?.bins || Array(12).fill(0)"
+                    :style="{ height: n ? Math.max(4, (100 * n) / barMax) + '%' : '0' }"
+                    :title="(i === 11 ? '≥ 11' : i + ' – ' + (i + 1)) + ' ms · ' + n + ' 次'"
+                  ></i>
+                  <span v-if="!perf?.count">{{ perf ? '等待实体按键' : '暂无样本' }}</span>
+                </div>
+                <div class="histLabels">
+                  <span>0</span>
+                  <span>3</span>
+                  <span>6</span>
+                  <span>9</span>
+                  <span>≥11 ms</span>
+                </div>
+                <div class="phases">
+                  <div v-for="(label, i) in ['消抖', '排队', 'USB 传输']">
+                    <span>{{ label }}</span>
+                    <b>{{ msText(perf?.[['debounce', 'queue', 'usb'][i]], perf?.count) }} ms</b>
+                  </div>
+                </div>
+              </div>
+              <div class="sectionline">
+                <h3>模式对比</h3>
+                <span class="eyebrow">单位 · ms</span>
+              </div>
+              <table class="compare">
+                <thead>
+                  <tr>
+                    <th>模式</th>
+                    <th>样本</th>
+                    <th>平均</th>
+                    <th>P95</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(name, i) in profileNames" :class="{ current: perf?.mode === i }">
+                    <th>{{ name }}</th>
+                    <td>{{ perf?.modes[i].count ?? '—' }}</td>
+                    <td>{{ msText(perf?.modes[i].avg, perf?.modes[i].count) }}</td>
+                    <td>{{ msText(perf?.modes[i].p95, perf?.modes[i].count) }}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="note">
+                从矩阵首次检测到按下，计至键盘 USB
+                报文传输完成。不含电脑处理与屏幕显示时间。三档释放消抖均为 5 ms。
+              </p>
+            </template>
+            <template v-if="tab === 'settings'">
+              <div class="headline">
+                <h2>软件设置</h2>
+                <button class="sqr" @click="go('overview')" title="返回"><ico id="close"></ico></button>
+              </div>
+              <div class="prefs">
+                <div v-for="opt in options" class="detail">
+                  <b>{{ opt[1] }}</b>
+                  <button
+                    class="toggle"
+                    role="switch"
+                    :aria-label="opt[1]"
+                    :aria-checked="settings[opt[0]]"
+                    :disabled="opt[0] === 'silent' && !settings.startup"
+                    @click="send(opt[0] + (settings[opt[0]] ? ':off' : ':on'))"
+                  ></button>
+                </div>
+              </div>
+              <p class="note">托盘中仍可同步。双击图标或重新运行 EXE 打开窗口。</p>
+              <div class="trayBtns">
+                <button @click="send('tray')">收至托盘</button>
+                <button @click="send('quit')">退出程序</button>
+              </div>
+              <!-- MODULES -->
+              <div class="sectionline">
+                <h3>设备详情</h3>
+                <span class="code">
+                  {{
+                    d?.hasModules
+                      ? 'PANEL V3.4'
+                      : d?.hasMap
+                        ? 'PANEL V3.3'
+                        : d?.hasPet
+                          ? 'PANEL V3.2'
+                          : d?.nkro
+                            ? 'PANEL V3.1'
+                            : d?.hasPerf
+                              ? 'PANEL V3'
+                              : d?.modern
+                                ? 'PANEL V2'
+                                : d
+                                  ? 'PANEL V1'
+                                  : '—'
+                  }}
+                </span>
+              </div>
+              <div class="device">
+                <ico id="chip"></ico>
+                <div>
+                  <strong>STM32F411</strong>
+                  <div>NUMPAD R3 · USB HID</div>
+                </div>
+              </div>
+              <div class="detail" v-for="r in specs">
+                <span>{{ r[0] }}</span>
+                <b>{{ r[1] }}</b>
+              </div>
+              <button
+                class="primary"
+                @click="
+                  send('retry');
+                  notify('正在重新读取设备');
+                "
+              >
+                <ico id="reset"></ico>
+                刷新设备状态
+              </button>
+              <p class="note">NUMPAD Studio __VERSION__ · Windows x64</p>
+            </template>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <script src="vue.js"></script>
+    <script src="three.js"></script>
+    <script src="model.js?v=__VERSION__"></script>
+    <script src="studio.js?v=__VERSION__"></script>
+  </body>
+</html>

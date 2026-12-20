@@ -1,0 +1,13 @@
+<section class="module-editor" v-if="d?.hasModules">
+  <div class="sectionline"><h3>键盘模块</h3><button class="link" :disabled="moduleBusy" @click="moduleDraft=d.availableMask;moduleNote=''">全部启用</button></div>
+  <fieldset v-for="g in moduleGroups" :key="g.title" :disabled="moduleBusy">
+    <legend>{{g.title}}</legend>
+    <div class="module-grid">
+      <template v-for="(name,i) in g.names" :key="name">
+        <button v-if="d.availableMask & (1<<(g.offset+i))" :aria-pressed="!!(moduleDraft & (1<<(g.offset+i)))" @click="editModule(g.offset+i)"><span><ico v-if="moduleDraft & (1<<(g.offset+i))" id="check"></ico></span>{{name}}</button>
+      </template>
+    </div>
+  </fieldset>
+  <p class="note" role="status">{{moduleNote||'写入后更新键盘菜单和灯效轮播，断电保留。'}}</p>
+  <div class="module-actions"><button class="link" :disabled="moduleBusy||!moduleDirty" @click="moduleDraft=d.moduleMask;moduleNote=''">撤销</button><button class="primary" :disabled="moduleBusy||!moduleDirty||writing" @click="applyModules">写入模块配置</button></div>
+</section>

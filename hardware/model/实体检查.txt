@@ -1,0 +1,13 @@
+internal floor pockets: from 32.2797 to 29.2808 cm3; removed 2.999 cm3; 9.29 %
+desk contact: continuous plane at Z=0, same outline, four screw openings + one reset opening; actual area 9218.14 mm2
+desk bbox BoundBox (-41.1, -7.64805, -1.56677e-15, 41.1, 107.809, 18.5096) BoundBox (-41.1, -8.38978, 4.70561, 41.1, 106.92, 23.2337)
+solid verification
+tray shapeValid True solids 1 volume 29280.766929822574
+deck shapeValid True solids 1 volume 16537.76618337356
+groove and side rebate gauges: PASS
+90-degree sidewalls / front-rear bevel vertices verified; full width 82.2 front/rear run 4.6 5.25 drop 4.0 mm
+B-rep gauges PASS: axial stops 1.70; low side shelves 1.94; stationary seam & USB skirt 1.95; pocket floor 2.00 mm
+component checks 82
+overlap mm3 {'case parts': 0.0, 'board': 0.0, 'headers': 0.0, 'LED': 0.0, 'USB-C metal insertion': 0.0, 'cable shoulder insertion': 0.0, 'side sight line 31.0': 0.0, 'side sight line 48.0': 0.0, 'side sight line 68.0': 0.0, 'populated board insertion 0.2': 0.0, 'populated board insertion 1.0': 0.0, 'populated board insertion 2.0': 0.0, 'populated board insertion 4.0': 0.0, 'populated board insertion 8.0': 0.0, 'populated board insertion 12.0': 0.0, 'populated board insertion 20.0': 0.0, 'assembly path 0.2': 0.0, 'assembly path 0.45': 0.0, 'assembly path 0.9': 0.0, 'assembly path 1.5': 0.0, 'assembly path 2.8': 0.0, 'assembly path 4': 0.0, 'assembly path 5.2': 0.0, 'assembly path 6.5': 0.0, 'assembly path 8': 0.0, 'assembly path 10': 0.0, 'assembly path 12': 0.0, 'assembly path 17': 0.0, 'assembly path 25': 0.0, 'PCB edge full stroke': 0.0}
+01-内收底托 5550 True BoundBox (-41.1, -7.64805, -2.19269e-15, 41.1, 107.809, 18.5096)
+02-包围式上盖 4752 True BoundBox (-41.1, -2.85, 0, 41.1, 112.55, 13.23)

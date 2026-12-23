@@ -32,10 +32,11 @@ static void check_animation(void) {
     assert(!touch.dirty && !pet.subframe);
     pet_tick(40);
     assert(pet.phase == 0 && pet.subframe == 1 && pet.left == 11);
-    assert(Pad_NextRow() == 40);
+    assert(Pad_NextRow() == 40 && Pad_HasDirtyRows());
     pet_tick(120);
     assert(pet.subframe == 1 && Pad_NextRow() == 48);
     drain();
+    assert(!Pad_HasDirtyRows());
     pet_tick(120);
     assert(pet.phase == 0 && pet.subframe == 3 && pet.left == 11);
     assert(Studio_Chunk(0, 0, part) && part[8] == 2);

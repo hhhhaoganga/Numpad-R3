@@ -1,4 +1,4 @@
-﻿NUMPAD Studio 3.4.1  ·  Windows x64  ·  R3
+﻿NUMPAD Studio 3.4.2  ·  Windows x64  ·  R3
 
 安装版：双击 MSI，安装到当前用户后从开始菜单打开 NUMPAD Studio。卸载前请关闭开机自启并从托盘退出。
 免安装版：完整解压到固定目录，直接运行「NUMPAD Studio.exe」。DLL 和 ui 目录需要与它放在一起。需要 .NET Framework 4.8 和 WebView2 Runtime。不需要 CMD、Node.js 或 Python。启动前退出旧版 Studio 和单独的同步脚本，避免两个程序同时控制同一台键盘。

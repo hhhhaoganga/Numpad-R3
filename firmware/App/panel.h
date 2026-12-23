@@ -17,6 +17,7 @@ bool Pad_IsCalculator(void);
 void Pad_Refresh(void);
 void Pad_Keys(uint32_t presses);
 void Pad_RestoreLight(void);
+bool Pad_HasDirtyRows(void);
 int Pad_NextRow(void);
 bool Pad_Colors(RgbQ3 *grb);
 void Pad_Report(uint8_t *tx);

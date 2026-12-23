@@ -29,7 +29,7 @@ static void pet_decay(uint32_t until) {
 
 // 按经过的毫秒推进相位，错过的帧只补时间，不在主循环连续重绘。
 void pet_tick(uint32_t now) {
-    bool pending = panel.page == PET && touch.dirty;
+    bool pending = panel.page == PET && Pad_HasDirtyRows();
     uint32_t dt = now - pet.minuteStart;
     if (dt >= 60000u) {
         uint32_t minutes = dt / 60000u;
@@ -248,7 +248,7 @@ static void pal_sprite(bool sleep) {
         for (int dx = x0 + start - 10; dx < x0 + start + len + 10; dx++) {
             if (dx < 9 || dx >= 229)
                 continue; /* Clip the swaying portrait to the inner frame. */
-            int dist = norm(dx - 119);
+            int dist = dx > 119 ? dx - 119 : 119 - dx;
             int sway = dist > 33 ? side * (dist - 33) : 0;
             int x = dx - x0 - (shift * 40 + sway) / (40 * UNIT);
             if (x < start || x >= start + len)

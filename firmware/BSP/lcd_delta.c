@@ -19,7 +19,27 @@ void Delta_Reset(void) {
     memset(valid, 0, sizeof valid);
 }
 
+// 大块背景优先按 32 位比较。memcpy 不要求传入的字节缓冲满足对齐或别名条件。
+static bool uniform(const uint8_t *src) {
+    uint32_t pair;
+    memcpy(&pair, src, sizeof pair);
+    if ((uint16_t)pair != (pair >> 16))
+        return false;
+    for (unsigned j = 0; j < TILE; ++j) {
+        uint32_t words[4];
+        memcpy(words, src + 2 * LCD_WIDTH * j, sizeof words);
+        if (words[0] != pair || words[1] != pair || words[2] != pair || words[3] != pair)
+            return false;
+    }
+    return true;
+}
+
 static bool encode(Tile *t, const uint8_t *src) {
+    if (uniform(src)) {
+        // 与通用编码一致：调色板首项为原色，已清零的索引全指向它。
+        t->palette[0] = (uint16_t)((src[0] << 8) | src[1]);
+        return true;
+    }
     unsigned n = 0;
     for (unsigned j = 0; j < TILE; ++j) {
         unsigned line = 0;

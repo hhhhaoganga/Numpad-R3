@@ -93,4 +93,7 @@ set(R3_EFFECT_MASK 255 CACHE STRING "Enabled effect sources (nonzero 8 bits)")
 set(R3_APP_MASK 15 CACHE STRING "Optional panel app sources (4 bits)")
 include(cmake/panel.cmake)
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE ${PANEL_SOURCES})
+# 只对渲染热路径优先优化速度，保留键盘扫描、触控和灯光原有的编译时序。
+set_source_files_properties(BSP/lcd_delta.c App/panel/drawing.c App/panel/apps/pet.c
+    PROPERTIES COMPILE_OPTIONS "$<$<CONFIG:Release>:-O3>")
 target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE R3_EFFECT_MASK=${R3_EFFECT_MASK} R3_APP_MASK=${R3_APP_MASK})

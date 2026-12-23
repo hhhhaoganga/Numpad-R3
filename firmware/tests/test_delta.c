@@ -29,7 +29,29 @@ static unsigned update(const char *label) {
     return total;
 }
 
+static void check_uniform_tiles(void) {
+    Delta_Reset();
+    memset(strip, 0, sizeof strip);
+    assert(Delta_Compare(0, &strip[0][0]) == (1u << 30) - 1);
+    assert(!Delta_Compare(0, &strip[0][0]));
+    // 在最后一块逐像素翻转两个字节之一，每次都必须准确找出它。
+    for (int i = 0; i < 128; ++i) {
+        uint8_t *p = &strip[i / 16][464 + i % 16];
+        *p = 1;
+        assert(Delta_Compare(0, &strip[0][0]) == 1u << 29);
+        assert(!Delta_Compare(0, &strip[0][0]));
+        *p = 0;
+        assert(Delta_Compare(0, &strip[0][0]) == 1u << 29);
+    }
+    // 32 位字都相同，但两个相邻像素不同，不能判作纯色。
+    for (int y = 0; y < 8; y++)
+        for (int x = 2; x < 16; x += 4)
+            strip[y][x] = 1;
+    assert(Delta_Compare(0, &strip[0][0]) == 1);
+}
+
 int main(void) {
+    check_uniform_tiles();
     memset(mock, 255, sizeof mock);
     Pad_Init();
     touch.cal = 3;

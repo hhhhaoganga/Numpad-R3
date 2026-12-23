@@ -3,7 +3,7 @@
 #pragma once
 #include <stdint.h>
 #define R3_FW_MAJOR 0x03
-#define R3_FW_MINOR 0x41
+#define R3_FW_MINOR 0x42
 #define R3_USB_VID 1155u
 #define R3_USB_PID 22352u
 #define R3_USB_USAGE_PAGE 65329u

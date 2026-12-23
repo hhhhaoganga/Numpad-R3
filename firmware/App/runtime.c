@@ -18,7 +18,7 @@ extern USBD_HandleTypeDef hUsbDeviceFS;
 #include "usb/commands.h"
 static uint8_t strip[2 * LCD_WIDTH * LCD_ROWS];
 static Page page;
-static bool screen_ok, rgb_ok, drawing;
+static bool screen_ok, rgb_ok, last_strip;
 static uint32_t frames, faults, last_sample, spans;
 static unsigned strip_y;
 static uint8_t pattern = RGB_HOLD;
@@ -31,7 +31,7 @@ static void probe_lcd(void) {
         ++faults;
     Touch_Init();
     Pad_Refresh();
-    drawing = false;
+    last_strip = false;
     spans = 0;
 }
 
@@ -124,9 +124,14 @@ void Runtime_Poll(void) {
     uint32_t now = HAL_GetTick();
     if (screen_ok && !Display_Service()) {
         screen_ok = false;
-        drawing = false;
+        last_strip = false;
         spans = 0;
         ++faults;
+    }
+    // 最后一条已出队后，等待其全部窗口和 DMA 完成。新脏行属于下一批，不能吞掉本次计数。
+    if (last_strip && !spans && !Display_Busy()) {
+        last_strip = false;
+        ++frames;
     }
     if (!page.bars && screen_ok && !Display_Busy() && now - last_sample >= 7u) {
         last_sample = now;
@@ -163,10 +168,10 @@ void Runtime_Poll(void) {
                 pattern = 8;
     }
     /* DMA 发送时最多预绘下一条。期间到达的新变化重新标脏，不能丢失。 */
-    if (screen_ok && !spans) {
+    if (screen_ok && !spans && !last_strip) {
         int row = Pad_NextRow();
         if (row >= 0) {
-            drawing = true;
+            last_strip = !Pad_HasDirtyRows();
             strip_y = (unsigned)row;
             page.usb = configured;
             page.locks = Hid_Locks();
@@ -175,16 +180,13 @@ void Runtime_Poll(void) {
             spans = Delta_Compare(strip_y, strip);
             if (!spans)
                 return;
-        } else if (!Display_Busy() && drawing) {
-            drawing = false;
-            ++frames;
         }
     }
     if (spans && !Display_Busy()) {
         unsigned x = 0, width = Delta_Span(&spans, &x);
         if (!Display_Start(strip_y, x, width, strip)) {
             screen_ok = false;
-            drawing = false;
+            last_strip = false;
             spans = 0;
             ++faults;
         }

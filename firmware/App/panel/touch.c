@@ -15,6 +15,10 @@ void Pad_Refresh(void) {
     dirty(0, 319);
 }
 
+bool Pad_HasDirtyRows(void) {
+    return touch.dirty != 0;
+}
+
 int Pad_NextRow(void) {
     if (!touch.dirty)
         return -1;

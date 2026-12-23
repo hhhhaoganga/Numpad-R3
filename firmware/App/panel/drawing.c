@@ -17,12 +17,15 @@ void rect(int x, int y, int w, int h, uint16_t c) {
     }
     if (x + w > 240)
         w = 240 - x;
+    // 一次复制两个同色 RGB565 像素，保持屏幕线序，奇数宽度补最后一个像素。
+    const uint8_t pair[4] = {c >> 8, (uint8_t)c, c >> 8, (uint8_t)c};
     for (; y < end; ++y) {
         uint8_t *p = buf + 2 * ((y - top) * 240 + x);
-        for (int i = 0; i < w; ++i) {
-            *p++ = c >> 8;
-            *p++ = c;
-        }
+        int i = 0;
+        for (; i + 1 < w; i += 2)
+            memcpy(p + 2 * i, pair, sizeof pair);
+        if (i < w)
+            memcpy(p + 2 * i, pair, 2);
     }
 }
 
@@ -31,13 +34,20 @@ void label(unsigned id, int cx, int cy, uint16_t c) {
     int x = cx - g.w / 2, y = cy - g.h / 2;
     if (y >= top + 8 || y + g.h <= top)
         return;
-    for (int j = 0; j < g.h; ++j)
-        if (y + j >= top && y + j < top + 8)
-            for (int i = 0; i < g.w; ++i) {
-                int b = j * g.w + i;
-                if (g.p[b / 8] & (128 >> (b % 8)))
-                    rect(x + i, y + j, 1, 1, c);
+    // 每个字只裁剪一次，字模里的亮点不再逐点调用 rect。
+    int left = x < 0 ? -x : 0, right = x + g.w > 240 ? 240 - x : g.w;
+    if (right <= left)
+        return;
+    for (int j = y < top ? top - y : 0; j < g.h && y + j < top + 8; ++j) {
+        uint8_t *p = buf + 2 * ((y + j - top) * 240 + x + left);
+        for (int i = left; i < right; ++i, p += 2) {
+            int b = j * g.w + i;
+            if (g.p[b / 8] & (128 >> (b % 8))) {
+                p[0] = c >> 8;
+                p[1] = c;
             }
+        }
+    }
 }
 
 void box(int x, int y, int w, int h, uint16_t c) {

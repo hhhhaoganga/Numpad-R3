@@ -208,10 +208,10 @@ class Programmer:
                     "powershell.exe",
                     "-NoProfile",
                     "-Command",
-                    "Get-Process 'NUMPAD Studio' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Id; exit 0",
+                    "Get-Process 'NUMPAD Studio','NUMPAD Display' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Id; exit 0",
                 ],
             ).strip(),
-            "Exit Studio first",
+            "Exit Studio and Display first",
         )
         target = [dict(product="Numpad R3", serial=sn)]
         require(self.client("devices", "numpad", "--json", "list") == target, "Unexpected HID device")

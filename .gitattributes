@@ -1,1 +1,3 @@
 * -text
+# CubeMX preserves CRLF in generated USB sources.
+firmware/USB_DEVICE/** whitespace=cr-at-eol

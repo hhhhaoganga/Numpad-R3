@@ -204,6 +204,18 @@ bool Pad_IsCalculator(void) {
     return touch.cal == 3 && panel.page == CALCULATOR;
 }
 
+#ifdef R3_CAST_LAB
+bool Pad_CanCast(void) {
+    // 计算器会吞掉本地数字键，投屏前必须先退出。
+    return touch.cal == 3 && panel.page != CALCULATOR;
+}
+
+void Pad_EndCast(void) {
+    // 直到松开才重新接收点击，避免退出手势触发底下的喂食或校准按钮。
+    open_page(panel.page);
+}
+#endif
+
 void Pad_RestoreLight(void) {
     touch.changed = true;
 }

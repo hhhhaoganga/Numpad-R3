@@ -1,0 +1,35 @@
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)'==''">Release</Configuration>
+    <PlatformTarget>x64</PlatformTarget>
+    <ProjectGuid>{E79EBC96-40D7-4210-A2B4-79061514B9C8}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>NUMPAD Display</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <ApplicationIcon>..\studio.ico</ApplicationIcon>
+    <OutputPath>..\..\build\display\</OutputPath>
+    <BaseIntermediateOutputPath>..\..\build\obj\display\</BaseIntermediateOutputPath>
+    <CodePage>65001</CodePage>
+    <Deterministic>true</Deterministic>
+    <Optimize Condition="'$(Configuration)'=='Release'">true</Optimize>
+    <StartupObject>DisplayLab</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(CastTests)'=='true'">
+    <OutputType>Exe</OutputType><StartupObject>CastTests</StartupObject>
+    <OutputPath>..\..\build\tests\</OutputPath>
+    <IntermediateOutputPath>..\..\build\obj\cast-test\</IntermediateOutputPath>
+    <AssemblyName>CastTests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System"/><Reference Include="System.Core"/>
+    <Reference Include="System.Drawing"/><Reference Include="System.Windows.Forms"/>
+    <Compile Include="*.cs"/>
+    <Compile Include="..\..\shared\generated\CastWire.cs"><Link>Protocol\CastWire.cs</Link></Compile>
+    <Compile Include="..\..\shared\generated\R3Protocol.cs"><Link>Protocol\R3Protocol.cs</Link></Compile>
+    <Compile Include="..\tests\CastTests.cs" Condition="'$(CastTests)'=='true'"/>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+  <Target Name="CopyTestBridge" AfterTargets="Build" Condition="'$(CastTests)'=='true'">
+    <Copy SourceFiles="..\..\build\host\CastBridge.dll" DestinationFolder="$(OutputPath)"/>
+  </Target>
+</Project>

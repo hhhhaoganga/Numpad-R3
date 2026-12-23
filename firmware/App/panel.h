@@ -14,6 +14,10 @@ void Pad_Sample(bool pressed, bool valid, uint16_t u, uint16_t v, uint32_t now);
 void Pad_Tick(uint32_t now);
 void Pad_Recalibrate(void);
 bool Pad_IsCalculator(void);
+#ifdef R3_CAST_LAB
+bool Pad_CanCast(void);
+void Pad_EndCast(void);
+#endif
 void Pad_Refresh(void);
 void Pad_Keys(uint32_t presses);
 void Pad_RestoreLight(void);

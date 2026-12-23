@@ -1,0 +1,17 @@
+{
+  "guid": "{D6D55ABD-461B-4DF8-B739-E053487D635C}",
+  "bcdDevice": 848,
+  "interface": 1,
+  "endpoint": 2,
+  "getStatus": 81,
+  "setSession": 82,
+  "width": 240,
+  "height": 320,
+  "tile": 8,
+  "header": 12,
+  "record": 6,
+  "raw": 0,
+  "fill": 1,
+  "indexed": 2,
+  "rle": 3
+}

@@ -4,6 +4,8 @@
 
 独立数字键盘，带逐键 RGB 和触摸副屏。键位映射保存在键盘里。NUMPAD Studio 可配置灯效和按键、同步电脑状态，并用可旋转的 3D 模型显示按键与屏幕。副屏内置计算器、硬件监控、像素桌宠和院徽展示。
 
+[NUMPAD Display · USB 窗口投屏实验](docs/display-lab.md) 是独立的 Windows 程序和可选固件，支持本地预览，不是系统扩展桌面。默认构建不启用投屏接口。
+
 ## 下载与安装
 
 [GitHub Releases](https://github.com/hhhhaoganga/Numpad-R3/releases/latest) · [烧录与回退](docs/flash.md) · [外壳与 PCB](hardware/README.md) · [MIT 许可证](LICENSE)

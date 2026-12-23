@@ -29,6 +29,12 @@ try {
         (Get-FileHash $full).Hash -ne $digest) {throw 'Firmware pruning or output isolation failed'}
     Write-Host 'PASS: one effect, zero apps, assets removed, full image unchanged'
     if ($Development) {
+        & ./tools/build.ps1 -Target Display
+        Invoke-Display 'Release' $true
+        Invoke-Tool ./build/tests/CastTests.exe @()
+        & ./tools/build.ps1 -Target Firmware -DisplayLab
+        & ./tools/flash.ps1 -Hex firmware/build/Release-display/Numpad_R3.hex -FromHex $full
+        if ((Get-FileHash $full).Hash -ne $digest) {throw 'Display Lab replaced the default output'}
         & ./tools/format.ps1 -Check
         $py='./.local/venv/Scripts/python.exe'
         Invoke-Tool $py @('-X','utf8','-B','tools/check_assets.py')

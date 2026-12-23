@@ -129,6 +129,18 @@ export const definitions = protocol.keys.map((key) => [key.label, key.secondary,
     output["R3Protocol.cs"] = "\n".join(cs) + "\n"
     output["r3_protocol.py"] = "\n".join(py) + "\n"
     output["protocol.ts"] = ts
+    # 投屏走独立的 WinUSB 接口，不能改变原来的 HID 契约或旧版 Studio 的能力位。
+    lab = json.loads((SOURCE.parent / "display.json").read_text(encoding="utf8"))
+    guid = lab.pop("guid")
+    if not re.fullmatch(r"\{[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}\}", guid):
+        raise ValueError("Invalid display interface GUID")
+    c = ["#pragma once", f'#define CAST_GUID u"{guid}\\0"']
+    cs = ["internal static class Wire {", f'    public const string Guid = "{guid}";']
+    for k, v in lab.items():
+        c.append(f"#define CAST_{snake(k)} {v}u")
+        cs.append(f"    public const int {k[0].upper() + k[1:]} = {v};")
+    output["cast_wire.h"] = "// Generated from shared/protocol/display.json\n" + "\n".join(c) + "\n"
+    output["CastWire.cs"] = "// Generated from shared/protocol/display.json\n" + "\n".join(cs) + "\n}\n"
     return output
 
 

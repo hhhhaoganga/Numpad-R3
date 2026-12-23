@@ -1,4 +1,7 @@
 #include "runtime.h"
+#ifdef R3_CAST_LAB
+#include "cast/link.h"
+#endif
 #include "irq_guard.h"
 #include "matrix.h"
 #include "keyboard.h"
@@ -52,6 +55,22 @@ static void pack32(uint8_t *ptr, uint32_t n) {
 /* 委托可离线测试的协议核心；只有硬件命令才依赖 HAL。 */
 static void handle_command(const uint8_t *rx, uint8_t *tx) {
     ReplyKind kind = Commands_Run(rx, tx, HAL_GetTick());
+#ifdef R3_CAST_LAB
+    // 保留 HID 的设备管理能力，显式切页、校准、重探和升级的优先级高于投屏。
+    switch (rx[R3_FIELD_COMMAND]) {
+    case R3_CMD_SET:
+        if (rx[6] || tx[6])
+            break;
+        CastUsb_Stop(CAST_LOCAL_EXIT);
+        break;
+    case R3_CMD_SCREEN:
+    case R3_CMD_CALIBRATE:
+    case R3_CMD_REPROBE:
+    case R3_CMD_DFU:
+        CastUsb_Stop(CAST_LOCAL_EXIT);
+        break;
+    }
+#endif
     if (kind == REPLY_CUSTOM)
         return;
     if (kind == REPLY_BOARD) {
@@ -123,6 +142,9 @@ void Runtime_Poll(void) {
     Hid_ServiceCommands(handle_command);
     uint32_t now = HAL_GetTick();
     if (screen_ok && !Display_Service()) {
+#ifdef R3_CAST_LAB
+        CastUsb_Stop(CAST_LCD_ERROR);
+#endif
         screen_ok = false;
         last_strip = false;
         spans = 0;
@@ -137,8 +159,14 @@ void Runtime_Poll(void) {
         last_sample = now;
         uint16_t u = 0, v = 0;
         bool down = false;
-        if (Touch_Poll(&down, &u, &v))
-            Pad_Sample(down, down, u, v, now);
+        if (Touch_Poll(&down, &u, &v)) {
+#ifdef R3_CAST_LAB
+            if (Cast_Active())
+                Cast_Touch(down);
+            else
+#endif
+                Pad_Sample(down, down, u, v, now);
+        }
     }
     Pad_Tick(now);
     if (rgb_ok && !Rgb_Service()) {
@@ -167,6 +195,24 @@ void Runtime_Poll(void) {
             if (q3_sum(leds[k]))
                 pattern = 8;
     }
+#ifdef R3_CAST_LAB
+    bool owned, was_cast = Cast_Active();
+    if (!Cast_Service(now, configured && screen_ok && !page.bars && Pad_CanCast(), strip, &frames,
+                      &owned)) {
+        screen_ok = false;
+        ++faults;
+    }
+    if (owned) {
+        // Display_Start 已经拷贝上一个 DMA 窗口，丢弃尚未发送的本地条带。
+        spans = 0;
+        last_strip = false;
+        return;
+    }
+    if (was_cast) {
+        Delta_Reset();
+        Pad_EndCast();
+    }
+#endif
     /* DMA 发送时最多预绘下一条。期间到达的新变化重新标脏，不能丢失。 */
     if (screen_ok && !spans && !last_strip) {
         int row = Pad_NextRow();

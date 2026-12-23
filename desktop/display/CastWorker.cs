@@ -1,0 +1,127 @@
+using System;
+using System.Diagnostics;
+using System.Drawing;
+using System.Threading;
+
+// 采集和 USB 都在同一个后台线程：最多一帧在途，不堆积过时的画面。
+internal sealed class CastWorker
+{
+    readonly CancellationTokenSource stop = new CancellationTokenSource();
+    readonly object sync = new object();
+    readonly Thread thread;
+    readonly bool transmit;
+    Bitmap latest;
+    string stats = "", result;
+
+    public CastWorker(WindowCapture.Source source, bool crop, bool rotate, bool send, int hz)
+    {
+        transmit = send;
+        thread = new Thread(new ThreadStart(delegate() { Run(source, crop, rotate, hz); }));
+        thread.IsBackground = true;
+        thread.Name = "R3 LCD sender";
+        thread.Start();
+    }
+
+    public void Stop()
+    {
+        lock (sync)
+        {
+            if (result == null)
+                stop.Cancel();
+            if (latest != null)
+                latest.Dispose();
+            latest = null;
+        }
+    }
+
+    // UI 定时取最新一帧；如果 PrintWindow 卡在目标程序，UI 仍然可以关闭。
+    public Bitmap Read(out string metrics, out string message)
+    {
+        lock (sync)
+        {
+            var next = latest;
+            latest = null;
+            metrics = stats;
+            message = result;
+            return next;
+        }
+    }
+
+    void Run(WindowCapture.Source source, bool crop, bool rotate, int hz)
+    {
+        string message = transmit ? "投屏已停止" : "预览已停止";
+        try
+        {
+            var token = stop.Token;
+            using (var cap = new WindowCapture(source, crop, rotate))
+            {
+                var clock = Stopwatch.StartNew();
+                cap.Render(0); // 先确认来源可用，再占用键盘屏幕
+                token.ThrowIfCancellationRequested();
+                using (var link = transmit ? new CastLink() : null)
+                {
+                    var encoder = new Encoder565(transmit ? link.Session : (ushort)1);
+                    long last = clock.ElapsedMilliseconds;
+                    int frames = 0, bytes = 0, rects = 0;
+                    while (!token.IsCancellationRequested)
+                    {
+                        long begin = clock.ElapsedMilliseconds;
+                        encoder.Prepare(cap.Frame);
+                        if (transmit)
+                            link.Send(encoder, token);
+                        else if (encoder.Size > 0)
+                            encoder.Commit(encoder.Sequence);
+                        if (encoder.Size > 0)
+                        {
+                            ++frames;
+                            bytes += encoder.Size;
+                            rects += encoder.Regions;
+                        }
+                        long now = clock.ElapsedMilliseconds;
+                        lock (sync)
+                        {
+                            if (token.IsCancellationRequested)
+                                break;
+                            if (encoder.Size > 0)
+                            {
+                                if (latest != null)
+                                    latest.Dispose();
+                                latest = (Bitmap)cap.Frame.Clone();
+                            }
+                            if (now - last >= 1000)
+                            {
+                                double dt = (now - last) / 1000.0;
+                                stats = String.Format("{0:0.0} fps   /   {1:0.0} KiB/s   /   {2:0} 区/帧",
+                                                      frames / dt, bytes / 1024.0 / dt,
+                                                      frames == 0 ? 0 : (double)rects / frames);
+                                last = now;
+                                bytes = frames = rects = 0;
+                            }
+                        }
+                        int delay =
+                            (int)Math.Max(0, Math.Ceiling(1000.0 / hz) - (clock.ElapsedMilliseconds - begin));
+                        if (token.WaitHandle.WaitOne(delay))
+                            break;
+                        cap.Render(clock.ElapsedMilliseconds);
+                        token.ThrowIfCancellationRequested();
+                    }
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception ex)
+        {
+            message = ex.Message;
+        }
+        finally
+        {
+            lock (sync)
+            {
+                result = message;
+                stop.Dispose();
+            }
+        }
+    }
+}

@@ -6,7 +6,7 @@ try {
     Use-Node
     $bin=if(Test-Path .local/venv/Scripts/clang-format.exe){'.local/venv/Scripts'}else{'.local/tools/bin'}
     $clang=if($bin -like '*venv*'){"$bin/clang-format.exe"}else{'.local/tools/clang_format/data/bin/clang-format.exe'}
-    $src=Get-ChildItem firmware/App,firmware/Platform,firmware/BSP,firmware/tests,desktop/native,desktop/tests -File -Recurse -Include *.c,*.h,*.cs -Exclude crest.h,pet_art.h,pad_font.h | ForEach-Object {Resolve-Path -Relative $_.FullName}
+    $src=Get-ChildItem firmware/App,firmware/Platform,firmware/BSP,firmware/tests,desktop/native,desktop/tests,desktop/display -File -Recurse -Include *.c,*.h,*.cs -Exclude crest.h,pet_art.h,pad_font.h | ForEach-Object {Resolve-Path -Relative $_.FullName}
     $flags=if($Check){'--dry-run','--Werror'}else{'-i'}
     Invoke-Tool $clang (@($flags)+$src)
     $py=@('tools','firmware/tools','hardware/model')

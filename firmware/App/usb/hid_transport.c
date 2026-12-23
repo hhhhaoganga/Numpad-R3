@@ -1,6 +1,9 @@
 #include "runtime.h"
 #include "irq_guard.h"
 #include "matrix.h"
+#ifdef R3_CAST_LAB
+#include "cast/link.h"
+#endif
 #include "keyboard.h"
 #include "keymap.h"
 #include "performance.h"
@@ -44,6 +47,10 @@ bool Hid_SampleMatrixIsr(void) {
     if (!scan_enabled)
         return false;
     uint32_t raw = Matrix_Read();
+#ifdef R3_CAST_LAB
+    if (CastUsb_WaitRelease(raw))
+        raw = 0;
+#endif
     if (!scan_enabled)
         return false;
     Keys_SampleAt(raw, TIM2->CNT);

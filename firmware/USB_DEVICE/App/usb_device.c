@@ -27,6 +27,9 @@
 #include "usbd_custom_hid_if.h"
 
 /* USER CODE BEGIN Includes */
+#ifdef R3_CAST_LAB
+#include "cast/link.h"
+#endif
 
 /* USER CODE END Includes */
 
@@ -64,6 +67,9 @@ USBD_HandleTypeDef hUsbDeviceFS;
 void MX_USB_DEVICE_Init(void)
 {
   /* USER CODE BEGIN USB_DEVICE_Init_PreTreatment */
+#ifdef R3_CAST_LAB
+  CastUsb_Attach();
+#endif
 
   /* USER CODE END USB_DEVICE_Init_PreTreatment */
 

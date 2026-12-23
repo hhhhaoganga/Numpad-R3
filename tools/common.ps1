@@ -20,8 +20,14 @@ function Use-Arm {
     if ((arm-none-eabi-gcc -dumpfullversion) -ne '14.3.1'){throw 'Use ARM GCC 14.3.1 (STM32Cube bundle 14.3.1+st.2)'}
 }
 function Invoke-Studio([string]$Config,[bool]$TestMode) {
-    $ms=Get-Command MSBuild.exe -ErrorAction SilentlyContinue
     $params=@('desktop/Studio.csproj','/nologo','/verbosity:minimal','/t:Rebuild',"/p:Configuration=$Config",'/p:SkipResources=true',"/p:ProtocolTest=$TestMode")
+    Invoke-DotNet $params
+}
+function Invoke-Display([string]$Config,[bool]$TestMode) {
+    Invoke-DotNet @('desktop/display/Display.csproj','/nologo','/verbosity:minimal','/t:Rebuild',"/p:Configuration=$Config","/p:CastTests=$TestMode")
+}
+function Invoke-DotNet([string[]]$params) {
+    $ms=Get-Command MSBuild.exe -ErrorAction SilentlyContinue
     if($ms){Invoke-Tool $ms.Source $params;return}
     # 只有 .NET Framework 运行库的同学也可以运行传统 C# 编译器。
     $net="$env:windir/Microsoft.NET/Framework64/v4.0.30319"

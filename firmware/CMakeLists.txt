@@ -88,6 +88,13 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
 
     # Add user defined libraries
 )
+# 实验目标独立构建，默认版保留原有 USB 枚举和分区。
+option(R3_CAST_LAB "Enable the experimental R3 WinUSB LCD interface" OFF)
+if(R3_CAST_LAB)
+    target_compile_definitions(stm32cubemx INTERFACE USBD_CLASS_BOS_ENABLED=1 R3_CAST_LAB=1)
+    target_sources(${CMAKE_PROJECT_NAME} PRIVATE App/cast/stream.c App/cast/service.c App/usb/cast_usb.c)
+endif()
+
 # R3 modules
 set(R3_EFFECT_MASK 255 CACHE STRING "Enabled effect sources (nonzero 8 bits)")
 set(R3_APP_MASK 15 CACHE STRING "Optional panel app sources (4 bits)")

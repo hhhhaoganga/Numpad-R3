@@ -108,6 +108,12 @@ internal sealed class CastLink : IDisposable
     IntPtr port;
     readonly byte[] status = new byte[16];
     public ushort Session { get; private set; }
+    internal bool TimedOut
+    {
+        get {
+            return status[6] == 3;
+        }
+    }
     readonly Stopwatch keepAlive = Stopwatch.StartNew();
 
     void Control(bool read, ushort id)
@@ -180,7 +186,7 @@ internal sealed class CastLink : IDisposable
         if (n != frame.Size)
             throw new IOException("图像未完整发送");
         var timer = Stopwatch.StartNew();
-        while (true)
+        for (int poll = 0;; ++poll)
         {
             cancel.ThrowIfCancellationRequested();
             uint ack = CheckStatus();
@@ -191,7 +197,12 @@ internal sealed class CastLink : IDisposable
             }
             if (ack + 1 != frame.Sequence || timer.ElapsedMilliseconds > 800)
                 throw new IOException("屏幕没有确认这一帧，请重新开始");
-            Thread.Sleep(1);
+            // CheckStatus 是同步 USB 往返。短帧无需再等一整个 Windows 调度周期；
+            // 连续 12 次仍未完成或超过 80 ms 时降频，保留总超时和取消检查。
+            if (poll < 11 && timer.ElapsedMilliseconds < 80)
+                Thread.Yield();
+            else
+                Thread.Sleep(1);
         }
     }
 

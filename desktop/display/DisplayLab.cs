@@ -17,12 +17,13 @@ internal sealed class DisplayLab : Form
     bool stopping, live;
 
     [STAThread]
-    static void Main()
+    static void Main(string[] args)
     {
         WindowCapture.SetProcessDPIAware();
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
-        Application.Run(new DisplayLab());
+        // 只有显式的 --clock 才投送内置时钟，不允许通过命令行指定用户窗口。
+        Application.Run(new DisplayLab(args.Length == 1 && args[0] == "--clock"));
     }
 
     static Font Face(int size, bool bold = true, string family = "Microsoft YaHei UI")
@@ -73,7 +74,7 @@ internal sealed class DisplayLab : Form
         };
     }
 
-    internal DisplayLab()
+    internal DisplayLab(bool clock = false)
     {
         AutoScaleMode = AutoScaleMode.None;
         BackColor = Paper;
@@ -116,7 +117,7 @@ internal sealed class DisplayLab : Form
         };
         Shown += delegate
         {
-            Start(false);
+            Start(clock && source.SelectedItem == demo);
             timer.Start();
         };
         FormClosed += delegate

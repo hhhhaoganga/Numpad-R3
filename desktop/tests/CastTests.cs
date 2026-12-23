@@ -286,7 +286,20 @@ internal static class CastTests
             WindowTest();
             return;
         }
-        Check(args.Length == 0, "Usage: CastTests [--window]");
+        if (args.Length == 1 && args[0] == "--hardware")
+        {
+            try
+            {
+                CastHardware.RunDevice();
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine("USB test stopped: " + ex.Message);
+                Environment.ExitCode = 1;
+            }
+            return;
+        }
+        Check(args.Length == 0, "Usage: CastTests [--window | --hardware]");
         Diff();
         Modes();
         Invalid();

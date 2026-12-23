@@ -13,6 +13,11 @@ internal sealed class CastWorker
     Bitmap latest;
     string stats = "", result;
 
+    void Progress(string text)
+    {
+        lock (sync) stats = text;
+    }
+
     public CastWorker(WindowCapture.Source source, bool crop, bool rotate, bool send, int hz)
     {
         transmit = send;
@@ -53,8 +58,17 @@ internal sealed class CastWorker
         try
         {
             var token = stop.Token;
-            using (var cap = new WindowCapture(source, crop, rotate))
+            if (source.Extend)
             {
+                if (!transmit)
+                    throw new InvalidOperationException("扩展屏需要连接 R3。");
+                CastLink.UniqueDevice(); // 没有 R3 不下载驱动、不申请管理员权限
+            }
+            using (var desktop = source.Extend ? new ExtendedDesktop(rotate, token, Progress) : null) using (
+                var cap = new WindowCapture(source, crop, rotate, desktop))
+            {
+                if (source.Extend)
+                    Progress("等待首帧确认…");
                 var clock = Stopwatch.StartNew();
                 cap.Render(0); // 先确认来源可用，再占用键盘屏幕
                 token.ThrowIfCancellationRequested();
@@ -68,7 +82,11 @@ internal sealed class CastWorker
                         long begin = clock.ElapsedMilliseconds;
                         encoder.Prepare(cap.Frame);
                         if (transmit)
+                        {
                             link.Send(encoder, token);
+                            if (source.Extend && encoder.Sequence == 1 && encoder.Size > 0)
+                                ExtendedDesktop.Log("First LCD frame acknowledged: " + encoder.Size + " bytes");
+                        }
                         else if (encoder.Size > 0)
                             encoder.Commit(encoder.Sequence);
                         if (encoder.Size > 0)
@@ -114,6 +132,8 @@ internal sealed class CastWorker
         catch (Exception ex)
         {
             message = ex.Message;
+            if (source.Extend)
+                ExtendedDesktop.Log(ex.GetType().Name + ": " + message);
         }
         finally
         {

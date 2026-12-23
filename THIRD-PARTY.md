@@ -9,6 +9,10 @@
 - Vue：MIT，见 `ui/vue-license.txt`。Three.js 与 OrbitControls：MIT，完整声明在 `ui/three.js` 文件开头。
 - 上述文件在源码中分别位于 `desktop/vendor/` 与 `desktop/frontend/public/`。兼容旧固件画面的 `R3Legacy.dll` 为冻结的二进制文件。3.4 屏幕渲染库的入口为 `desktop/native/Screen.c`。
 
+## 可选虚拟显示驱动
+
+仅 NUMPAD Display 的扩展屏模式使用 [VirtualDrivers/Virtual-Display-Driver 26.12.3](https://github.com/VirtualDrivers/Virtual-Display-Driver/releases/tag/26.12.3) x64 Driver Only（[上游许可](https://github.com/VirtualDrivers/Virtual-Display-Driver/blob/26.12.3/LICENSE)）。驱动由用户启用功能时从上游下载，不在仓库或程序包内分发。`R3SoftwareDevice.dll` 是本项目编译的 Win32 设备生命周期辅助库，不是第三方显示驱动。
+
 ## STM32 固件
 
 - STMicroelectronics 的 HAL 采用其原许可，见 `firmware/Drivers/STM32F4xx_HAL_Driver/LICENSE.txt` 与 `licenses/ST-HAL-BSD-3-Clause.txt`。

@@ -1,0 +1,139 @@
+using System;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Windows.Forms;
+using Target = DisplayTopology.Target;
+
+internal static class ExtensionTests
+{
+    static void Check(bool condition, string reason)
+    {
+        if (!condition)
+            throw new InvalidOperationException(reason);
+    }
+
+    // 仅以合成拓扑做默认回归，不枚举硬件、不联网、不弹 UAC。
+    internal static void Offline()
+    {
+        var primary = new Target { Device = @"\\.\DISPLAY2", Adapter = "GPU", Id = 1,
+                                   Bounds = new Rectangle(0, 0, 2880, 1800) };
+        var left = new Target { Device = @"\\.\DISPLAY1", Adapter = "GPU", Id = 2,
+                                Bounds = new Rectangle(-1920, 720, 1920, 1080) };
+        var before = new[] { primary, left };
+        var r3 = new Target { Device = @"\\.\DISPLAY27", Adapter = @"\\?\SWD#NUMPADR3#LCD#{guid}",
+                              Bounds = new Rectangle(2880, 0, 720, 960) };
+        var after = new[] { left, r3, primary };
+        Check(DisplayTopology.Added(before, after) == r3, "new R3 path");
+        Check(DisplayTopology.Placement(before, false) == r3.Bounds &&
+                  DisplayTopology.Placement(before, true) == new Rectangle(2880, 0, 800, 600),
+              "right edge");
+        Check(DisplayTopology.Added(before, before) == null && DisplayTopology.Added(after, after) == null,
+              "no new monitor");
+        r3.Adapter = @"\\?\ROOT#DISPLAY#0000#{guid}";
+        Check(DisplayTopology.Added(before, after) == null, "unrelated virtual adapter");
+        r3.Adapter = @"\\?\swd#numpadr3#lcd#{guid}";
+        r3.Device = left.Device;
+        Check(DisplayTopology.Added(before, after) == null, "cloned source");
+        r3.Device = @"\\.\DISPLAY16";
+        r3.Bounds = primary.Bounds;
+        Check(DisplayTopology.Added(before, after) == null, "copied primary");
+        r3.Bounds = new Rectangle(2879, 0, 720, 960);
+        Check(DisplayTopology.Added(before, after) == null, "partial overlap");
+        r3.Bounds = new Rectangle(2880, 0, 720, 960);
+        after[0] = new Target { Device = left.Device, Adapter = left.Adapter, Id = left.Id,
+                                Bounds = new Rectangle(-1920, 0, 1920, 1080) };
+        Check(DisplayTopology.Added(before, after) == null, "changed desktop");
+        bool bad = false;
+        try
+        {
+            DriverPackage.Verify(new byte[189381]);
+        }
+        catch (InvalidDataException)
+        {
+            bad = true;
+        }
+        Check(bad, "untrusted driver");
+        Console.WriteLine("PASS: R3 target identity, new/clone/overlap/rearranged screens, package rejection");
+    }
+
+    sealed class Pattern : Form
+    {
+        internal int Step;
+        protected override bool ShowWithoutActivation
+        {
+            get {
+                return true;
+            }
+        }
+
+        internal Pattern(Rectangle bounds)
+        {
+            FormBorderStyle = FormBorderStyle.None;
+            StartPosition = FormStartPosition.Manual;
+            AutoScaleMode = AutoScaleMode.None;
+            ShowInTaskbar = false;
+            DoubleBuffered = true;
+            Bounds = bounds;
+            Text = "NUMPAD R3 / Monitor Test";
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var g = e.Graphics;
+            g.Clear(Color.FromArgb(18, 31, 57));
+            g.FillRectangle(Brushes.Gold, 0, 0, Width, 100);
+            using (var h = new Font("Consolas", 64, FontStyle.Bold, GraphicsUnit.Pixel)) using (
+                var k = new Font("Consolas", 36, FontStyle.Bold, GraphicsUnit.Pixel))
+            {
+                g.DrawString("NUMPAD  /  R3", h, Brushes.Black, 30, 14);
+                g.DrawString("EXTENDED DESKTOP", h, Brushes.Ivory, 30, Height / 3);
+                g.DrawString(Width + " x " + Height + "   /   WINDOWS", k, Brushes.DeepSkyBlue, 34,
+                             Height / 3 + 92);
+            }
+            g.FillRectangle(Brushes.CornflowerBlue, 0, Height - 110, Width, 110);
+            g.FillRectangle(Brushes.Gold, 30 + (Step % 40) * (Width - 112) / 40, Height - 88, 52, 66);
+            g.FillRectangle(Step % 2 == 0 ? Brushes.Red : Brushes.Lime, Width - 96, 150, 64, 64);
+        }
+    }
+
+    // 必须先从 Display 启动 R3 扩展屏。仅检查本测试窗口的色块，不写入屏幕截图。
+    internal static void Running()
+    {
+        DisplayTopology.SetThreadDpiAwarenessContext(new IntPtr(-4));
+        var paths = DisplayTopology.Active();
+        var baseline = paths.Where(t => !t.Ours).ToArray();
+        var screen = DisplayTopology.Added(baseline, paths);
+        Check(screen != null, "start the R3 extended desktop first");
+        var b = screen.Bounds;
+        using (var pattern =
+                   new Pattern(b)) using (var image = new Bitmap(b.Width, b.Height, PixelFormat.Format32bppRgb))
+        {
+            pattern.Show();
+            var watch = Stopwatch.StartNew();
+            int matches = 0;
+            for (int i = 0; i < 60; i++)
+            {
+                pattern.Step = i;
+                pattern.Refresh();
+                Application.DoEvents();
+                Thread.Sleep(100);
+                Check(pattern.Bounds == b &&
+                          screen.Same(DisplayTopology.Added(baseline, DisplayTopology.Active())),
+                      "display moved");
+                MonitorCapture.ReadDevice(screen, image);
+                Check(screen.Same(DisplayTopology.Added(baseline, DisplayTopology.Active())), "display lost");
+                Color c = image.GetPixel(b.Width - 64, 182);
+                if (i % 2 == 0 ? c.R > 220 && c.G < 30 : c.G > 220 && c.R < 30)
+                    ++matches;
+            }
+            pattern.Close();
+            Console.WriteLine("{0}: {1}x{2}, {3}/60 expected color samples in {4:0.00}s", screen.Device,
+                              b.Width, b.Height, matches, watch.Elapsed.TotalSeconds);
+            Check(matches >= 50, "monitor capture did not follow the test window");
+        }
+    }
+}

@@ -8,11 +8,12 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 
-// 只采集用户指定的窗口。窗口身份变化、最小化或拒绝绘制时不回退到桌面截图。
+// 画面只能来自内置绘制、用户指定的窗口或本次创建的 R3 显示器。
 internal sealed class WindowCapture : IDisposable
 {
     internal sealed class Source
     {
+        public bool Extend;
         public IntPtr Window;
         public uint Pid;
         public string Name;
@@ -65,16 +66,20 @@ internal sealed class WindowCapture : IDisposable
     }
 
     readonly Source source;
+    readonly ExtendedDesktop desktop;
     readonly bool crop, landscape;
     Bitmap input;
     readonly Bitmap canvas;
     public readonly Bitmap Frame = new Bitmap(Wire.Width, Wire.Height, PixelFormat.Format32bppArgb);
 
-    public WindowCapture(Source selected, bool fill, bool rotate)
+    public WindowCapture(Source selected, bool fill, bool rotate, ExtendedDesktop extension = null)
     {
+        if (selected.Extend != (extension != null))
+            throw new IOException("未绑定 R3 扩展屏。");
+        desktop = extension;
         source = selected;
         crop = fill;
-        landscape = rotate && selected.Window != IntPtr.Zero;
+        landscape = rotate && (selected.Extend || selected.Window != IntPtr.Zero);
         canvas = landscape ? new Bitmap(Wire.Height, Wire.Width) : Frame;
     }
 
@@ -87,6 +92,15 @@ internal sealed class WindowCapture : IDisposable
 
     public void Render(long elapsed)
     {
+        if (desktop != null)
+        {
+            var size = desktop.Screen.Bounds.Size;
+            if (input == null)
+                input = new Bitmap(size.Width, size.Height, PixelFormat.Format32bppRgb);
+            MonitorCapture.Read(desktop, input);
+            Compose(size.Width, size.Height);
+            return;
+        }
         if (source.Window == IntPtr.Zero)
         {
             Demo.Draw(Frame, DateTime.Now, elapsed);
@@ -120,6 +134,11 @@ internal sealed class WindowCapture : IDisposable
             if (!ok || !Valid())
                 throw new IOException("无法获取此窗口的画面，请换一个窗口。");
         }
+        Compose(w, h);
+    }
+
+    void Compose(int w, int h)
+    {
         using (var g = Graphics.FromImage(canvas))
         {
             g.Clear(Color.Black);

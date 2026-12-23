@@ -51,7 +51,7 @@ internal sealed class CastLink : IDisposable
     [DllImport("winusb.dll", SetLastError = true)]
     static extern bool WinUsb_SetPipePolicy(IntPtr h, byte endpoint, uint type, int length, ref uint timeout);
 
-    static string UniqueDevice()
+    internal static string UniqueDevice()
     {
         var guid = new Guid(Wire.Guid);
         var list = SetupDiGetClassDevs(ref guid, null, IntPtr.Zero, 0x12);

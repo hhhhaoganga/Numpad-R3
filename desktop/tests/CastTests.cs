@@ -235,6 +235,20 @@ internal static class CastTests
                 form.DrawToBitmap(bmp, new Rectangle(Point.Empty, form.Size));
                 bmp.Save("build/tests/display-preview.png", System.Drawing.Imaging.ImageFormat.Png);
             }
+            var picker = form.Controls.OfType<ComboBox>().Single(c => c.Items[0] is WindowCapture.Source);
+            picker.SelectedIndex = 1;
+            var start = form.Controls.OfType<Button>().Single(c => c.Text.Contains("启动扩展屏"));
+            clock.Restart();
+            while (!start.Enabled && clock.ElapsedMilliseconds < 2000)
+            {
+                Application.DoEvents();
+                Thread.Sleep(10);
+            }
+            Check(start.Enabled && form.Controls.OfType<Label>().Any(c => c.Visible && c.Text == "720 × 960"),
+                  "extension selection");
+            form.Controls.OfType<CheckBox>().Single().Checked = true;
+            Check(form.Controls.OfType<Label>().Any(c => c.Visible && c.Text == "800 × 600"),
+                  "landscape selection");
             form.Close();
         }
         using (var f = new Form())
@@ -299,7 +313,21 @@ internal static class CastTests
             }
             return;
         }
-        Check(args.Length == 0, "Usage: CastTests [--window | --hardware]");
+        if (args.Length == 1 && args[0] == "--extension")
+        {
+            try
+            {
+                ExtensionTests.Running();
+            }
+            catch (Exception e)
+            {
+                Console.Error.WriteLine(e.Message);
+                Environment.ExitCode = 1;
+            }
+            return;
+        }
+        Check(args.Length == 0, "Usage: CastTests [--window | --hardware | --extension]");
+        ExtensionTests.Offline();
         Diff();
         Modes();
         Invalid();

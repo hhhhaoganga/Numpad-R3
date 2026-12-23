@@ -22,13 +22,17 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System"/><Reference Include="System.Core"/>
-    <Reference Include="System.Drawing"/><Reference Include="System.Windows.Forms"/>
+    <Reference Include="System.IO.Compression"/><Reference Include="System.Drawing"/><Reference Include="System.Windows.Forms"/>
     <Compile Include="*.cs"/>
     <Compile Include="..\..\shared\generated\CastWire.cs"><Link>Protocol\CastWire.cs</Link></Compile>
     <Compile Include="..\..\shared\generated\R3Protocol.cs"><Link>Protocol\R3Protocol.cs</Link></Compile>
-    <Compile Include="..\tests\CastTests.cs;..\tests\CastHardware.cs" Condition="'$(CastTests)'=='true'"/>
+    <Compile Include="..\tests\CastTests.cs;..\tests\CastHardware.cs;..\tests\ExtensionTests.cs" Condition="'$(CastTests)'=='true'"/>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+  <ItemGroup><None Include="SoftwareDevice.c"/></ItemGroup>
+  <Target Name="BuildSoftwareDevice" AfterTargets="Build" Inputs="SoftwareDevice.c;$(MSBuildProjectFullPath)" Outputs="$(OutputPath)R3SoftwareDevice.dll">
+    <Exec Command="gcc -m64 -std=c11 -Wall -Wextra -Werror -Os -shared -static-libgcc -Wl,--no-insert-timestamp -o &quot;$(OutputPath)R3SoftwareDevice.dll&quot; SoftwareDevice.c -lcfgmgr32"/>
+  </Target>
   <Target Name="CopyTestBridge" AfterTargets="Build" Condition="'$(CastTests)'=='true'">
     <Copy SourceFiles="..\..\build\host\CastBridge.dll" DestinationFolder="$(OutputPath)"/>
   </Target>

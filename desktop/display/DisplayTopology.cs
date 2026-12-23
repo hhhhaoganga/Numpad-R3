@@ -166,39 +166,34 @@ internal static class DisplayTopology
         throw new IOException("显示设备正在重新枚举，请稍后重试。");
     }
 
-    // 必须仅多出一条独立路径。拒绝主屏、镜像、重复设备及与原桌面相交的区域。
+    // 依据设备而非坐标匹配。Windows 可能恢复另一套三屏布局；只按当前矩形检查重叠和镜像。
     internal static Target Added(Target[] before, Target[] after)
     {
         if (before.Length == 0 || before.Any(t => t.Ours) || after.Length != before.Length + 1 ||
-            !before.All(b => after.Count(b.Same) == 1))
+            after.Count(t => t.Ours) != 1 ||
+            !before.All(b => after.Count(t => b.Adapter == t.Adapter && b.Id == t.Id) == 1))
             return null;
         Target added = after.FirstOrDefault(t => t.Ours);
         if (added == null || !added.Device.StartsWith(@"\\.\DISPLAY", StringComparison.OrdinalIgnoreCase) ||
             added.Bounds.Contains(0, 0) ||
-            before.Any(b => b.Device == added.Device || b.Bounds.IntersectsWith(added.Bounds)))
+            after.Any(b => !b.Ours &&
+                           (String.Equals(b.Device, added.Device, StringComparison.OrdinalIgnoreCase) ||
+                            b.Bounds.IntersectsWith(added.Bounds))))
             return null;
         return added;
     }
 
-    internal static Rectangle Placement(Target[] before, bool landscape)
-    {
-        var edge = before.OrderByDescending(t => t.Bounds.Right).First().Bounds;
-        return new Rectangle(edge.Right, edge.Top, landscape ? 800 : 720, landscape ? 600 : 960);
-    }
-
-    internal static void Arrange(Target[] before, Target expected, bool landscape)
+    // 保留 Windows 恢复的三屏位置。调整宽高时，系统可能为了让边缘相邻自动移动 R3。
+    internal static void Arrange(Target[] before, Target expected, Size wanted)
     {
         if (!expected.Ours || !expected.Same(Added(before, Active())))
             throw new IOException("扩展屏身份已变化。");
-        var wanted = Placement(before, landscape);
-        if (expected.Bounds == wanted)
+        if (expected.Bounds.Size == wanted)
             return;
         var mode = new DevMode { Size = 220 };
         if (!EnumDisplaySettings(expected.Device, -1, ref mode))
             throw new IOException("无法读取扩展屏模式。");
-        mode.Fields = 0x20 | 0x80 | 0x80000 | 0x100000 | 0x400000; // 位置、旋转、宽高、刷新率
-        mode.X = wanted.X;
-        mode.Y = wanted.Y;
+        mode.Fields = 0x80 | 0x80000 | 0x100000 | 0x400000; // 仅旋转、宽高、刷新率
         mode.Orientation = 0;
         mode.Width = wanted.Width;
         mode.Height = wanted.Height;
@@ -210,6 +205,6 @@ internal static class DisplayTopology
         if (code == 0)
             code = ChangeDisplaySettingsEx(expected.Device, ref mode, IntPtr.Zero, 0, IntPtr.Zero);
         if (code != 0)
-            throw new IOException("Windows 拒绝此扩展屏模式 (" + code + ")。可尝试横屏 90°。");
+            throw new IOException("Windows 拒绝此扩展屏模式 (" + code + ")。可尝试其他分辨率。");
     }
 }

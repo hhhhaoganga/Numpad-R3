@@ -42,17 +42,17 @@ internal sealed class ExtendedDesktop : IDisposable
         }
     }
 
-    internal ExtendedDesktop(bool landscape, CancellationToken cancel, Action<string> progress)
+    internal ExtendedDesktop(Size requested, CancellationToken cancel, Action<string> progress)
     {
         if (DisplayTopology.SetThreadDpiAwarenessContext(new IntPtr(-4)) == IntPtr.Zero)
             throw new IOException("无法启用逐屏 DPI 模式。");
         if (!File.Exists(Path.Combine(Application.StartupPath, "R3SoftwareDevice.dll")))
             throw new IOException("缺少 R3SoftwareDevice.dll，请使用完整程序目录。");
-        DriverPackage.CheckHost();
+        AwaitHost(cancel, progress);
         progress("正在核验虚拟显示驱动…");
         DriverPackage.Prepare(cancel);
         baseline = DisplayTopology.Active();
-        Log("Start: " + baseline.Length + " active, " + (landscape ? "landscape" : "portrait"));
+        Log("Start: " + baseline.Length + " active, " + requested.ToString());
         string key = Guid.NewGuid().ToString("N");
         stop = new EventWaitHandle(false, EventResetMode.ManualReset, DisplayOwner.Prefix + key);
         try
@@ -68,11 +68,11 @@ internal sealed class ExtendedDesktop : IDisposable
             if (owner == null)
                 throw new IOException("无法启动显示设备助手。");
             progress("正在等待 Windows 添加扩展屏…");
-            var next = Await(null, 30000, cancel);
+            var next = Await(null, 12000, cancel);
             progress("正在配置扩展桌面…");
             Log("New target: " + next);
-            DisplayTopology.Arrange(baseline, next, landscape);
-            target = Await(DisplayTopology.Placement(baseline, landscape), 6000, cancel);
+            DisplayTopology.Arrange(baseline, next, requested);
+            target = Await(requested, 6000, cancel);
             Log("Bound: " + target);
         }
         catch (Win32Exception e)
@@ -89,6 +89,34 @@ internal sealed class ExtendedDesktop : IDisposable
         }
     }
 
+    // 关闭窗口后，助手释放设备、Windows 撤销路径和配置目录清理并不同步。
+    // 只等旧会话自行结束，不接管已有设备，也不强制清理任何配置。
+    static void AwaitHost(CancellationToken cancel, Action<string> progress)
+    {
+        for (int attempt = 0;; attempt++)
+        {
+            cancel.ThrowIfCancellationRequested();
+            try
+            {
+                DriverPackage.CheckHost();
+                return;
+            }
+            catch (IOException)
+            {
+                if (attempt >= 15)
+                    throw;
+            }
+            catch (Win32Exception)
+            {
+                if (attempt >= 15)
+                    throw;
+            }
+            if (attempt == 0)
+                progress("正在等待 Windows 更新显示设备…");
+            cancel.WaitHandle.WaitOne(200);
+        }
+    }
+
     void CheckOwner()
     {
         if (owner.HasExited)
@@ -96,7 +124,7 @@ internal sealed class ExtendedDesktop : IDisposable
                                   ")。请检查驱动安装提示。");
     }
 
-    Target Await(Rectangle? desired, int timeout, CancellationToken cancel)
+    Target Await(Size? desired, int timeout, CancellationToken cancel)
     {
         var clock = Stopwatch.StartNew();
         Target last = null;
@@ -115,21 +143,30 @@ internal sealed class ExtendedDesktop : IDisposable
             catch (IOException)
             {
             }
-            if (added != null && added.Same(last) && (!desired.HasValue || added.Bounds == desired.Value))
+            if (added != null && added.Same(last) && (!desired.HasValue || added.Bounds.Size == desired.Value))
                 return added;
             last = added;
             cancel.WaitHandle.WaitOne(200);
         }
         Log("Timeout: " + String.Join("; ", DisplayTopology.Active().Select(t => t.Device + " " + t.Bounds +
                                                                                  (t.Ours ? " R3" : ""))));
-        throw new IOException("Windows 未建立独立的 R3 屏幕。请检查设备管理器和显示设置中的扩展模式。");
+        throw new IOException(desired.HasValue ? "Windows 没有应用所选分辨率，请尝试其他尺寸。"
+                                               : "未找到独立的 R3 屏幕，请确认没有复制屏幕或将 R3 设为主屏。");
     }
 
-    internal void Check()
+    internal bool Check()
     {
         CheckOwner();
-        if (!target.Same(DisplayTopology.Added(baseline, DisplayTopology.Active())))
-            throw new IOException("显示器布局已变化，为避免误采集已停止。请重新启动扩展屏。");
+        var next = DisplayTopology.Added(baseline, DisplayTopology.Active());
+        if (target.Same(next))
+            return true;
+        if (next == null || next.Adapter != target.Adapter || next.Id != target.Id ||
+            next.Device != target.Device || next.Bounds.Size != target.Bounds.Size ||
+            next.Rotation != target.Rotation)
+            throw new IOException("扩展屏已断开、被复制或改变分辨率。请重新启动扩展屏。");
+        target = next;
+        Log("Moved: " + target);
+        return false;
     }
 
     public void Dispose()

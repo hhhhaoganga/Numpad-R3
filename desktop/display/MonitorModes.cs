@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel;
 using System.IO;
+using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -9,7 +10,23 @@ internal sealed class MonitorModes : IDisposable
 {
     internal const string Folder = @"C:\VirtualDisplayDriver";
     const string FileName = Folder + @"\option.txt";
-    const string Modes = "1\r\n720,960,60\r\n960,1280,60\r\n800,600,60\r\n";
+    const string Modes = "1\r\n720,960,60\r\n960,1280,60\r\n800,600,60\r\n240,320,60\r\n480,640,60\r\n600," +
+                         "800,60\r\n320,240,60\r\n640,480,60\r\n";
+
+    internal static Size SizeAt(bool landscape, int slot)
+    {
+        switch (slot)
+        {
+        case 0:
+            return landscape ? new Size(320, 240) : new Size(240, 320);
+        case 1:
+            return landscape ? new Size(640, 480) : new Size(480, 640);
+        case 2:
+            return landscape ? new Size(800, 600) : new Size(720, 960);
+        default:
+            throw new ArgumentOutOfRangeException("slot");
+        }
+    }
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     static extern bool CreateDirectory(string path, IntPtr security);

@@ -6,7 +6,7 @@ using System.Windows.Forms;
 using System.Collections.Generic;
 using System.Threading;
 
-// 仅显式 --hardware 才启用。使用内置图和自建曲线窗口，不读取其他窗口或用户文档。
+// 仅显式 --hardware 或 --motion-usb 才启用。使用内置图和自建曲线窗口，不读取其他窗口或用户文档。
 // 这是测试程序，不进入正式发送端；所有速率均按最后一条 DMA 完成后的设备 ACK 统计。
 internal static class CastHardware
 {
@@ -91,6 +91,45 @@ internal static class CastHardware
             if (d)
                 titleFont.Dispose();
             base.Dispose(d);
+        }
+    }
+
+    // 用相同的全屏滚动渐变比较三种模式。没有屏幕采集，不等同于实际游戏帧率。
+    internal static void Gradient(ushort[] p, int n)
+    {
+        for (int y = 0; y < Wire.Height; y++)
+            for (int x = 0; x < Wire.Width; x++)
+            {
+                int u = x + n * 17 + ((x * y * 77 + x * x + 127 * y + n * 17) % 23);
+                p[y * Wire.Width + x] = (ushort)(((u + y) / 3 % 32 << 11) | (((y * 3 + u) / 3 % 64) << 5) |
+                                                 ((u + 2 * y + n * 2) / 3 % 32));
+            }
+    }
+
+    internal static void RunMotion()
+    {
+        var p = new ushort[Wire.Width * Wire.Height];
+        using (var link = new CastLink())
+        {
+            var enc = new Encoder565(link.Session);
+            enc.PreparePixels(p);
+            Push(link, enc);
+            foreach (var quality in new[] { ImageQuality.Exact, ImageQuality.Balanced, ImageQuality.Game })
+            {
+                Run(quality.ToString(), 3200, 0, link, enc, delegate(int n, long ms) {
+                    Gradient(p, n);
+                    enc.PreparePixels(p, quality, all.ElapsedMilliseconds);
+                });
+            }
+            Thread.Sleep(450);
+            enc.PreparePixels(p, ImageQuality.Game, all.ElapsedMilliseconds);
+            Push(link, enc);
+            if (enc.Size == 0)
+                throw new Exception("no idle refresh");
+            enc.PreparePixels(p, ImageQuality.Game, all.ElapsedMilliseconds);
+            if (enc.Size != 0)
+                throw new Exception("duplicate idle refresh");
+            Console.WriteLine("PASS: refined and acknowledged; next frame 0 bytes");
         }
     }
 

@@ -10,6 +10,8 @@ internal sealed class CastWorker
     readonly object sync = new object();
     readonly Thread thread;
     readonly bool transmit;
+    internal volatile ImageQuality Quality;
+    internal volatile string Location;
     Bitmap latest;
     string stats = "", result;
 
@@ -18,10 +20,12 @@ internal sealed class CastWorker
         lock (sync) stats = text;
     }
 
-    public CastWorker(WindowCapture.Source source, bool crop, bool rotate, bool send, int hz)
+    public CastWorker(WindowCapture.Source source, bool crop, bool rotate, bool send, int hz, Size requested,
+                      ImageQuality quality)
     {
         transmit = send;
-        thread = new Thread(new ThreadStart(delegate() { Run(source, crop, rotate, hz); }));
+        Quality = quality;
+        thread = new Thread(new ThreadStart(delegate() { Run(source, crop, rotate, hz, requested); }));
         thread.IsBackground = true;
         thread.Name = "R3 LCD sender";
         thread.Start();
@@ -52,7 +56,7 @@ internal sealed class CastWorker
         }
     }
 
-    void Run(WindowCapture.Source source, bool crop, bool rotate, int hz)
+    void Run(WindowCapture.Source source, bool crop, bool rotate, int hz, Size requested)
     {
         string message = transmit ? "投屏已停止" : "预览已停止";
         try
@@ -64,7 +68,7 @@ internal sealed class CastWorker
                     throw new InvalidOperationException("扩展屏需要连接 R3。");
                 CastLink.UniqueDevice(); // 没有 R3 不下载驱动、不申请管理员权限
             }
-            using (var desktop = source.Extend ? new ExtendedDesktop(rotate, token, Progress) : null) using (
+            using (var desktop = source.Extend ? new ExtendedDesktop(requested, token, Progress) : null) using (
                 var cap = new WindowCapture(source, crop, rotate, desktop))
             {
                 if (source.Extend)
@@ -77,10 +81,13 @@ internal sealed class CastWorker
                     var encoder = new Encoder565(transmit ? link.Session : (ushort)1);
                     long last = clock.ElapsedMilliseconds;
                     int frames = 0, bytes = 0, rects = 0;
+                    long logAt = 0;
+                    Rectangle lastBounds = Rectangle.Empty;
                     while (!token.IsCancellationRequested)
                     {
                         long begin = clock.ElapsedMilliseconds;
-                        encoder.Prepare(cap.Frame);
+                        var quality = Quality;
+                        encoder.Prepare(cap.Frame, quality, begin);
                         if (transmit)
                         {
                             link.Send(encoder, token);
@@ -89,6 +96,12 @@ internal sealed class CastWorker
                         }
                         else if (encoder.Size > 0)
                             encoder.Commit(encoder.Sequence);
+                        if (desktop != null && lastBounds != desktop.Screen.Bounds)
+                        {
+                            lastBounds = desktop.Screen.Bounds;
+                            Location = String.Format("{0} × {1}   /   桌面位置 ({2}, {3})", lastBounds.Width,
+                                                     lastBounds.Height, lastBounds.X, lastBounds.Y);
+                        }
                         if (encoder.Size > 0)
                         {
                             ++frames;
@@ -96,6 +109,7 @@ internal sealed class CastWorker
                             rects += encoder.Regions;
                         }
                         long now = clock.ElapsedMilliseconds;
+                        string logEntry = null;
                         lock (sync)
                         {
                             if (token.IsCancellationRequested)
@@ -104,7 +118,7 @@ internal sealed class CastWorker
                             {
                                 if (latest != null)
                                     latest.Dispose();
-                                latest = (Bitmap)cap.Frame.Clone();
+                                latest = encoder.Preview();
                             }
                             if (now - last >= 1000)
                             {
@@ -112,10 +126,17 @@ internal sealed class CastWorker
                                 stats = String.Format("{0:0.0} fps   /   {1:0.0} KiB/s   /   {2:0} 区/帧",
                                                       frames / dt, bytes / 1024.0 / dt,
                                                       frames == 0 ? 0 : (double)rects / frames);
+                                if (desktop != null && now >= logAt && frames > 0)
+                                {
+                                    logEntry = quality + " " + stats;
+                                    logAt = now + 10000;
+                                }
                                 last = now;
                                 bytes = frames = rects = 0;
                             }
                         }
+                        if (logEntry != null)
+                            ExtendedDesktop.Log(logEntry);
                         int delay =
                             (int)Math.Max(0, Math.Ceiling(1000.0 / hz) - (clock.ElapsedMilliseconds - begin));
                         if (token.WaitHandle.WaitOne(delay))

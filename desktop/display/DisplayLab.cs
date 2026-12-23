@@ -9,7 +9,8 @@ internal sealed class DisplayLab : Form
     readonly ComboBox source = new ComboBox(), scale = new ComboBox(), rate = new ComboBox();
     readonly PictureBox image = new PictureBox();
     readonly CheckBox rotate = new CheckBox();
-    readonly Label resolution = new Label();
+    readonly ComboBox resolution = new ComboBox(), quality = new ComboBox();
+    readonly Label hint = new Label();
     readonly Label status = new Label(), metrics = new Label(), mode = new Label();
     readonly Button refresh = new Button(), preview = new Button(), send = new Button(), stop = new Button();
     readonly Timer timer = new Timer();
@@ -79,7 +80,10 @@ internal sealed class DisplayLab : Form
         c.SelectedIndex = 0;
         c.SelectedIndexChanged += delegate
         {
-            Changed();
+            if (c == quality)
+                State(); // 只改编码参数，不中断预览或正在发送的画面。
+            else
+                Changed();
         };
     }
 
@@ -88,7 +92,7 @@ internal sealed class DisplayLab : Form
         AutoScaleMode = AutoScaleMode.None;
         BackColor = Paper;
         DoubleBuffered = true;
-        ClientSize = new Size(758, 536);
+        ClientSize = new Size(758, 586);
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
@@ -105,21 +109,31 @@ internal sealed class DisplayLab : Form
         ActionButton(refresh, 638, 126, 94, "刷新窗口", Paper, Ink, RefreshSources);
         LabelAt(new Label(), 334, 187, 200, 26, "02   显示方式", Paper, Ink, Face(16));
         Options(scale, 336, 222, 158, "等比完整显示", "居中裁切");
-        LabelAt(resolution, 336, 222, 158, 28, "", Yellow, Ink, Face(15, true, "Consolas"), true);
+        Options(resolution, 336, 222, 158, "240 × 320 原生", "480 × 640", "720 × 960");
         resolution.Visible = false;
-        Options(rate, 505, 222, 107, "15 fps", "5 fps", "10 fps", "20 fps", "30 fps");
+        Options(rate, 505, 222, 107, "30 fps", "20 fps", "15 fps", "10 fps", "5 fps");
+        Options(quality, 336, 266, 158, "游戏流畅", "画质均衡", "原色保真");
+        LabelAt(hint, 505, 261, 227, 39, "", Paper, Blue, Face(14, false));
         Add(rotate, 628, 219, 104, 34, "横屏 90°", Paper, Ink, Face(15, false));
         rotate.CheckedChanged += delegate
         {
+            int selected = resolution.SelectedIndex;
+            resolution.BeginUpdate();
+            resolution.Items.Clear();
+            resolution.Items.AddRange(rotate.Checked
+                                          ? new object[] { "320 × 240 原生", "640 × 480", "800 × 600" }
+                                          : new object[] { "240 × 320 原生", "480 × 640", "720 × 960" });
+            resolution.SelectedIndex = selected;
+            resolution.EndUpdate();
             Changed();
         };
-        ActionButton(preview, 336, 281, 122, "本地预览", Paper, Ink, delegate { Start(false); });
-        ActionButton(send, 470, 281, 160, "开始投屏  →", Blue, Color.White, delegate { Start(true); });
-        ActionButton(stop, 642, 281, 90, "停止", Yellow, Ink, Stop);
-        LabelAt(mode, 336, 355, 396, 26, "待机", Paper, Blue, Face(15));
-        LabelAt(metrics, 336, 387, 396, 30, "", Paper, Ink, Face(16, true, "Consolas"));
-        LabelAt(status, 336, 422, 390, 60, "", Paper, Ink, Face(14, false));
-        ActionButton(new Button(), 26, 485, 160, "系统显示设置 ↗", Paper, Ink, delegate {
+        ActionButton(preview, 336, 326, 122, "本地预览", Paper, Ink, delegate { Start(false); });
+        ActionButton(send, 470, 326, 160, "开始投屏  →", Blue, Color.White, delegate { Start(true); });
+        ActionButton(stop, 642, 326, 90, "停止", Yellow, Ink, Stop);
+        LabelAt(mode, 336, 398, 396, 26, "待机", Paper, Blue, Face(15));
+        LabelAt(metrics, 336, 430, 396, 30, "", Paper, Ink, Face(16, true, "Consolas"));
+        LabelAt(status, 336, 465, 390, 60, "", Paper, Ink, Face(14, false));
+        ActionButton(new Button(), 26, 532, 160, "系统显示设置 ↗", Paper, Ink, delegate {
             try
             {
                 System.Diagnostics.Process.Start("ms-settings:display");
@@ -129,8 +143,9 @@ internal sealed class DisplayLab : Form
                 status.Text = e.Message;
             }
         });
-        LabelAt(new Label(), 204, 489, 530, 32, "在画面来源中选择 Windows 扩展屏。轻触键盘屏幕即可退出。",
+        LabelAt(new Label(), 204, 536, 530, 32, "在画面来源中选择 Windows 扩展屏。轻触键盘屏幕即可退出。",
                 Paper, Ink, Face(14, false));
+        State();
         timer.Interval = 40;
         timer.Tick += delegate
         {
@@ -164,7 +179,7 @@ internal sealed class DisplayLab : Form
             g.FillRectangle(blue, 26, 94, 272, 352);
             g.DrawRectangle(pen, 26, 94, 272, 352);
             g.DrawRectangle(pen, 41, 109, 242, 322);
-            g.DrawLine(pen, 336, 342, 730, 342);
+            g.DrawLine(pen, 336, 383, 730, 383);
         }
     }
 
@@ -203,13 +218,22 @@ internal sealed class DisplayLab : Form
         scale.Enabled = rotate.Enabled && !ext;
         scale.Visible = !ext;
         resolution.Visible = ext;
-        resolution.Text = rotate.Checked ? "800 × 600" : "720 × 960";
+        resolution.Enabled = !locked;
+        bool clock = source.SelectedItem == demo;
+        quality.Visible = !clock;
+        hint.Left = clock ? 336 : 505;
+        hint.Text = clock                        ? "内置时钟使用 RGB565 原色"
+                    : quality.SelectedIndex == 0 ? "动态每块 4 色，静止恢复原色"
+                    : quality.SelectedIndex == 1 ? "动态每块 16 色，静止恢复原色"
+                                                 : "RGB565 无额外损失";
+        if (worker != null && !stopping)
+            worker.Quality = SelectedQuality();
         preview.Enabled = !ext && !locked && !stopping;
         send.Enabled = !locked && !stopping;
         send.Text = ext ? "启动扩展屏  →" : "开始投屏  →";
         if (!running && ext)
         {
-            mode.Text = "扩展桌面  /  放在现有桌面右侧";
+            mode.Text = "扩展桌面  /  沿用系统显示器布局";
             status.Text = "将请求管理员确认并临时添加一块屏幕。首次使用会下载并安装 Virtual Display Driver。";
         }
         stop.Enabled = running && !stopping;
@@ -229,6 +253,11 @@ internal sealed class DisplayLab : Form
         State();
     }
 
+    ImageQuality SelectedQuality()
+    {
+        return source.SelectedItem == demo ? ImageQuality.Exact : (ImageQuality)quality.SelectedIndex;
+    }
+
     void Start(bool transmit)
     {
         if (source.SelectedItem == null || stopping || (worker != null && live))
@@ -245,8 +274,10 @@ internal sealed class DisplayLab : Form
             mode.Text = "正在启动  /  Windows 扩展屏";
             status.Text = "仅为本次会话创建扩展桌面。首次安装时请核对驱动发布者 SignPath Foundation。";
         }
-        worker = new CastWorker((WindowCapture.Source)source.SelectedItem, scale.SelectedIndex == 1,
-                                rotate.Checked, live, int.Parse(rate.Text.Split(' ')[0]));
+        worker =
+            new CastWorker((WindowCapture.Source)source.SelectedItem, scale.SelectedIndex == 1, rotate.Checked,
+                           live, int.Parse(rate.Text.Split(' ')[0]),
+                           MonitorModes.SizeAt(rotate.Checked, resolution.SelectedIndex), SelectedQuality());
         State();
     }
 
@@ -275,13 +306,16 @@ internal sealed class DisplayLab : Form
                 status.Text = "仅统计屏幕已确认的更新帧。画面静止时不发送像素。";
                 if (source.SelectedItem == extension)
                 {
-                    mode.Text = "正在扩展  /  Windows 桌面";
-                    status.Text = "向桌面最右侧拖动窗口，或按 Win + Shift + → 移到扩展屏。停止时将移除该屏。";
+                    status.Text =
+                        "用「系统显示设置」查看屏幕位置，或用 Win + Shift + 方向键移动窗口。停止时移除扩展屏。";
                 }
             }
             else
                 status.Text = "预览显示编码估算值。画面不变时，图像数据量为零。";
         }
+        if (live && !stopping && source.SelectedItem == extension && worker.Location != null &&
+            image.Image != null && mode.Text != worker.Location)
+            mode.Text = worker.Location;
         if (stats.Length > 0)
             metrics.Text = stats;
         if (result != null)

@@ -65,8 +65,13 @@ internal static class MonitorCapture
     internal static void Read(ExtendedDesktop desktop, Bitmap image)
     {
         desktop.Check();
-        ReadDevice(desktop.Screen, image);
-        desktop.Check(); // 拔出、显示路径复用等情况下丢弃本帧
+        for (int attempt = 0; attempt < 3; attempt++)
+        {
+            ReadDevice(desktop.Screen, image);
+            if (desktop.Check())
+                return; // 移动时丢弃本帧并重采，目标丢失或镜像时直接停止。
+        }
+        throw new IOException("扩展屏位置持续变化，请稍后重试。");
     }
 
     internal static void ReadDevice(DisplayTopology.Target screen, Bitmap image)

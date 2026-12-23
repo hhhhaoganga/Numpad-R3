@@ -14,6 +14,37 @@ internal sealed class Encoder565
     readonly ushort[] palette = new ushort[16];
     readonly byte[] index = new byte[W * T];
     readonly ushort session;
+    MotionPalette motion;
+    internal ushort[] PreparedPixels
+    {
+        get {
+            return current;
+        }
+    }
+
+    // 预览使用实际量化结果，避免电脑上的画面比键盘清晰。
+    internal Bitmap Preview()
+    {
+        var image = new Bitmap(W, H, PixelFormat.Format32bppArgb);
+        for (int i = 0; i < current.Length; i++)
+        {
+            int c = current[i];
+            argb[i] = unchecked((int)0xff000000) | ((c >> 11) * 255 / 31 << 16) |
+                      (((c >> 5) & 63) * 255 / 63 << 8) | (c & 31) * 255 / 31;
+        }
+        var data =
+            image.LockBits(new Rectangle(0, 0, W, H), ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
+        try
+        {
+            Marshal.Copy(argb, 0, data.Scan0, argb.Length);
+        }
+        finally
+        {
+            image.UnlockBits(data);
+        }
+        return image;
+    }
+
     bool pending;
     public readonly byte[] Bytes = new byte[Wire.Header + W * H * 2 + (W / T) * (H / T) * Wire.Record];
     public int Size { get; private set; }
@@ -130,7 +161,7 @@ internal sealed class Encoder565
         ++Regions;
     }
 
-    public void Prepare(Bitmap source)
+    public void Prepare(Bitmap source, ImageQuality quality = ImageQuality.Exact, long ms = 0)
     {
         if (pending || source.Width != W || source.Height != H)
             throw new InvalidOperationException("Invalid frame");
@@ -150,19 +181,26 @@ internal sealed class Encoder565
             int c = argb[i];
             current[i] = (ushort)(((c >> 8) & 0xf800) | ((c >> 5) & 0x7e0) | ((c >> 3) & 31));
         }
-        Encode();
+        Encode(quality, ms);
     }
 
-    internal void PreparePixels(ushort[] input)
+    internal void PreparePixels(ushort[] input, ImageQuality quality = ImageQuality.Exact, long ms = 0)
     {
         if (pending || input.Length != current.Length)
             throw new InvalidOperationException("Invalid frame");
         Array.Copy(input, current, current.Length);
-        Encode();
+        Encode(quality, ms);
     }
 
-    void Encode()
+    void Encode(ImageQuality quality, long ms)
     {
+        int band = W;
+        if (quality != ImageQuality.Exact || motion != null)
+        {
+            if (motion == null)
+                motion = new MotionPalette();
+            band = motion.Apply(current, committed, quality, ms, Sequence == 0);
+        }
         Size = Wire.Header;
         Regions = 0;
         for (int y = 0; y < H; y += T)
@@ -178,7 +216,7 @@ internal sealed class Encoder565
                 do
                 {
                     x += T;
-                } while (x < W && Changed(x, y));
+                } while (x < W && x % band != 0 && Changed(x, y));
                 Region(start, y, x - start);
             }
         }

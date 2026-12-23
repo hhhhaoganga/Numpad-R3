@@ -113,6 +113,53 @@ internal static class CastTests
         }
     }
 
+    static void Motion()
+    {
+        foreach (var quality in new[] { ImageQuality.Game, ImageQuality.Balanced })
+        {
+            var e = Fresh();
+            var p = new ushort[N];
+            CastHardware.Gradient(p, 0);
+            e.PreparePixels(p, ImageQuality.Exact, 0);
+            Verify(e, p, 64);
+            e.PreparePixels(p, quality, 25);
+            Check(e.Size == 0, "quality change needlessly quantized a stationary frame");
+            Verify(e, p, 64);
+            e = Fresh();
+            e.PreparePixels(p, quality, 0);
+            Check(e.Regions == 40, "full-width first frame");
+            Verify(e, p, 64);
+            for (int k = 1; k <= 8; k++)
+            {
+                CastHardware.Gradient(p, k);
+                e.PreparePixels(p, quality, k * 50);
+                Check(e.Size > 0 && e.Size < (quality == ImageQuality.Game ? 24000 : 44000),
+                      "compression budget");
+                Check(!e.PreparedPixels.SequenceEqual(p), "motion not quantized");
+                Refused(delegate { e.Commit(e.Sequence + 1); });
+                Verify(e, e.PreparedPixels, 7);
+            }
+            e.PreparePixels(p, quality, 490);
+            Check(e.Size == 0, "compressed static frame repeated");
+            Verify(e, e.PreparedPixels, 63);
+            p[0] ^= 0xffff;
+            e.PreparePixels(p, quality, 510);
+            Check(e.Size > 0 && e.Size < 2000, "small edit should not force full refresh");
+            Verify(e, e.PreparedPixels, 64);
+            e.PreparePixels(p, quality, 850);
+            Check(e.Size != 0, "missing refinement");
+            Verify(e, p, 64);
+            e.PreparePixels(p, quality, 950);
+            Check(e.Size == 0, "refinement repeated");
+            CastHardware.Gradient(p, 11);
+            e.PreparePixels(p, quality, 1050);
+            Verify(e, e.PreparedPixels, 64);
+            e.PreparePixels(p, ImageQuality.Exact, 1060);
+            Verify(e, p, 7);
+        }
+        Console.WriteLine("PASS: motion palette, actual decoded pixels, idle refinement and quality switch");
+    }
+
     static void Reject(byte[] bad)
     {
         Begin(Id);
@@ -236,6 +283,8 @@ internal static class CastTests
                 bmp.Save("build/tests/display-preview.png", System.Drawing.Imaging.ImageFormat.Png);
             }
             var picker = form.Controls.OfType<ComboBox>().Single(c => c.Items[0] is WindowCapture.Source);
+            var quality = form.Controls.OfType<ComboBox>().Single(c => c.Items.Contains("游戏流畅"));
+            Check(!quality.Visible, "clock has no lossy quality option");
             picker.SelectedIndex = 1;
             var start = form.Controls.OfType<Button>().Single(c => c.Text.Contains("启动扩展屏"));
             clock.Restart();
@@ -244,10 +293,15 @@ internal static class CastTests
                 Application.DoEvents();
                 Thread.Sleep(10);
             }
-            Check(start.Enabled && form.Controls.OfType<Label>().Any(c => c.Visible && c.Text == "720 × 960"),
+            Check(start.Enabled &&
+                      form.Controls.OfType<ComboBox>().Any(c => c.Visible && c.Text == "240 × 320 原生"),
                   "extension selection");
+            Check(quality.Visible && quality.Text == "游戏流畅", "default motion quality");
+            quality.SelectedIndex = 1;
+            Check(form.Controls.OfType<Label>().Any(c => c.Visible && c.Text.Contains("16 色")),
+                  "balanced quality hint");
             form.Controls.OfType<CheckBox>().Single().Checked = true;
-            Check(form.Controls.OfType<Label>().Any(c => c.Visible && c.Text == "800 × 600"),
+            Check(form.Controls.OfType<ComboBox>().Any(c => c.Visible && c.Text == "320 × 240 原生"),
                   "landscape selection");
             form.Close();
         }
@@ -300,11 +354,14 @@ internal static class CastTests
             WindowTest();
             return;
         }
-        if (args.Length == 1 && args[0] == "--hardware")
+        if (args.Length == 1 && (args[0] == "--hardware" || args[0] == "--motion-usb"))
         {
             try
             {
-                CastHardware.RunDevice();
+                if (args[0] == "--motion-usb")
+                    CastHardware.RunMotion();
+                else
+                    CastHardware.RunDevice();
             }
             catch (Exception ex)
             {
@@ -326,10 +383,11 @@ internal static class CastTests
             }
             return;
         }
-        Check(args.Length == 0, "Usage: CastTests [--window | --hardware | --extension]");
+        Check(args.Length == 0, "Usage: CastTests [--window | --hardware | --motion-usb | --extension]");
         ExtensionTests.Offline();
         Diff();
         Modes();
+        Motion();
         Invalid();
         Screens();
         Clock();

@@ -141,10 +141,15 @@ internal sealed class WindowCapture : IDisposable
     {
         using (var g = Graphics.FromImage(canvas))
         {
-            g.Clear(Color.Black);
-            g.InterpolationMode = InterpolationMode.HighQualityBilinear;
-            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
-            g.DrawImage(input, Fit(w, h, canvas.Width, canvas.Height, crop));
+            if (input.Size == canvas.Size)
+                g.DrawImageUnscaled(input, 0, 0);
+            else
+            {
+                g.Clear(Color.Black);
+                g.InterpolationMode = InterpolationMode.HighQualityBilinear;
+                g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                g.DrawImage(input, Fit(w, h, canvas.Width, canvas.Height, crop));
+            }
         }
         if (landscape)
             using (var g = Graphics.FromImage(Frame))

@@ -28,9 +28,9 @@ internal static class ExtensionTests
                               Bounds = new Rectangle(2880, 0, 720, 960) };
         var after = new[] { left, r3, primary };
         Check(DisplayTopology.Added(before, after) == r3, "new R3 path");
-        Check(DisplayTopology.Placement(before, false) == r3.Bounds &&
-                  DisplayTopology.Placement(before, true) == new Rectangle(2880, 0, 800, 600),
-              "right edge");
+        Check(MonitorModes.SizeAt(false, 0) == new Size(240, 320) &&
+                  MonitorModes.SizeAt(true, 0) == new Size(320, 240),
+              "native modes");
         Check(DisplayTopology.Added(before, before) == null && DisplayTopology.Added(after, after) == null,
               "no new monitor");
         r3.Adapter = @"\\?\ROOT#DISPLAY#0000#{guid}";
@@ -46,7 +46,13 @@ internal static class ExtensionTests
         r3.Bounds = new Rectangle(2880, 0, 720, 960);
         after[0] = new Target { Device = left.Device, Adapter = left.Adapter, Id = left.Id,
                                 Bounds = new Rectangle(-1920, 0, 1920, 1080) };
-        Check(DisplayTopology.Added(before, after) == null, "changed desktop");
+        r3.Bounds = new Rectangle(-720, 1080, 720, 960);
+        Check(DisplayTopology.Added(before, after) == r3, "restored 3-screen layout");
+        r3.Bounds = new Rectangle(-720, 1079, 720, 960);
+        Check(DisplayTopology.Added(before, after) == null, "overlap after layout restore");
+        r3.Bounds = new Rectangle(-720, 1080, 720, 960);
+        after[0].Id = 999;
+        Check(DisplayTopology.Added(before, after) == null, "replaced adapter path");
         bool bad = false;
         try
         {
@@ -84,19 +90,19 @@ internal static class ExtensionTests
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
+            g.ScaleTransform(Width / 720f, Height / 960f);
             g.Clear(Color.FromArgb(18, 31, 57));
-            g.FillRectangle(Brushes.Gold, 0, 0, Width, 100);
+            g.FillRectangle(Brushes.Gold, 0, 0, 720, 100);
             using (var h = new Font("Consolas", 64, FontStyle.Bold, GraphicsUnit.Pixel)) using (
                 var k = new Font("Consolas", 36, FontStyle.Bold, GraphicsUnit.Pixel))
             {
                 g.DrawString("NUMPAD  /  R3", h, Brushes.Black, 30, 14);
-                g.DrawString("EXTENDED DESKTOP", h, Brushes.Ivory, 30, Height / 3);
-                g.DrawString(Width + " x " + Height + "   /   WINDOWS", k, Brushes.DeepSkyBlue, 34,
-                             Height / 3 + 92);
+                g.DrawString("EXTENDED DESKTOP", h, Brushes.Ivory, 30, 320);
+                g.DrawString(Width + " x " + Height + "   /   WINDOWS", k, Brushes.DeepSkyBlue, 34, 320 + 92);
             }
-            g.FillRectangle(Brushes.CornflowerBlue, 0, Height - 110, Width, 110);
-            g.FillRectangle(Brushes.Gold, 30 + (Step % 40) * (Width - 112) / 40, Height - 88, 52, 66);
-            g.FillRectangle(Step % 2 == 0 ? Brushes.Red : Brushes.Lime, Width - 96, 150, 64, 64);
+            g.FillRectangle(Brushes.CornflowerBlue, 0, 850, 720, 110);
+            g.FillRectangle(Brushes.Gold, 30 + (Step % 40) * 15, 872, 52, 66);
+            g.FillRectangle(Step % 2 == 0 ? Brushes.Red : Brushes.Lime, 608, 16, 64, 64);
         }
     }
 
@@ -126,7 +132,7 @@ internal static class ExtensionTests
                       "display moved");
                 MonitorCapture.ReadDevice(screen, image);
                 Check(screen.Same(DisplayTopology.Added(baseline, DisplayTopology.Active())), "display lost");
-                Color c = image.GetPixel(b.Width - 64, 182);
+                Color c = image.GetPixel(b.Width * 640 / 720, b.Height * 48 / 960);
                 if (i % 2 == 0 ? c.R > 220 && c.G < 30 : c.G > 220 && c.R < 30)
                     ++matches;
             }

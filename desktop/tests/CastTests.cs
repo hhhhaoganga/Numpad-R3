@@ -370,11 +370,11 @@ internal static class CastTests
             }
             return;
         }
-        if (args.Length == 1 && args[0] == "--extension")
+        if (args.Length == 1 && (args[0] == "--extension" || args[0] == "--extension-motion"))
         {
             try
             {
-                ExtensionTests.Running();
+                ExtensionTests.Running(args[0] == "--extension-motion");
             }
             catch (Exception e)
             {
@@ -383,7 +383,8 @@ internal static class CastTests
             }
             return;
         }
-        Check(args.Length == 0, "Usage: CastTests [--window | --hardware | --motion-usb | --extension]");
+        Check(args.Length == 0,
+              "Usage: CastTests [--window | --hardware | --motion-usb | --extension | --extension-motion]");
         ExtensionTests.Offline();
         Diff();
         Modes();

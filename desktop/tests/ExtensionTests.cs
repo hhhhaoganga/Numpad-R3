@@ -69,6 +69,7 @@ internal static class ExtensionTests
     sealed class Pattern : Form
     {
         internal int Step;
+        internal Bitmap Texture;
         protected override bool ShowWithoutActivation
         {
             get {
@@ -90,6 +91,13 @@ internal static class ExtensionTests
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
+            if (Texture != null)
+            {
+                int shift = Step % Width;
+                g.DrawImageUnscaled(Texture, -shift, 0);
+                g.DrawImageUnscaled(Texture, Width - shift, 0);
+                return;
+            }
             g.ScaleTransform(Width / 720f, Height / 960f);
             g.Clear(Color.FromArgb(18, 31, 57));
             g.FillRectangle(Brushes.Gold, 0, 0, 720, 100);
@@ -107,7 +115,7 @@ internal static class ExtensionTests
     }
 
     // 必须先从 Display 启动 R3 扩展屏。仅检查本测试窗口的色块，不写入屏幕截图。
-    internal static void Running()
+    internal static void Running(bool motion)
     {
         DisplayTopology.SetThreadDpiAwarenessContext(new IntPtr(-4));
         var paths = DisplayTopology.Active();
@@ -118,6 +126,11 @@ internal static class ExtensionTests
         using (var pattern =
                    new Pattern(b)) using (var image = new Bitmap(b.Width, b.Height, PixelFormat.Format32bppRgb))
         {
+            if (motion)
+            {
+                Scroll(pattern, screen, baseline);
+                return;
+            }
             pattern.Show();
             var watch = Stopwatch.StartNew();
             int matches = 0;
@@ -140,6 +153,42 @@ internal static class ExtensionTests
             Console.WriteLine("{0}: {1}x{2}, {3}/60 expected color samples in {4:0.00}s", screen.Device,
                               b.Width, b.Height, matches, watch.Elapsed.TotalSeconds);
             Check(matches >= 50, "monitor capture did not follow the test window");
+        }
+    }
+
+    // 只在已有原生 R3 扩展屏上滚动一幅测试纹理，不占 USB。实际 ACK 速率看 Display 日志或 HID 计数，
+    // 不能用窗口重绘次数代替。限时 24 秒，屏幕被移走或会话退出时立即结束。
+    static void Scroll(Pattern pattern, Target screen, Target[] baseline)
+    {
+        int w = screen.Bounds.Width, h = screen.Bounds.Height;
+        Check(w == Wire.Width && h == Wire.Height, "select the native portrait mode");
+        using (var texture = new Bitmap(w, h))
+        {
+            for (int y = 0; y < h; ++y)
+                for (int x = 0; x < w; ++x)
+                {
+                    double u = 2 * Math.PI * x / w;
+                    int r = 124 + (int)(94 * Math.Sin(3 * u + y * .09));
+                    int g = 120 + (int)(78 * Math.Cos(2 * u - y * .11));
+                    int b = 144 + (int)(98 * Math.Sin(5 * u + y * .06));
+                    texture.SetPixel(x, y, Color.FromArgb(r, g, b));
+                }
+            pattern.Texture = texture;
+            pattern.Show();
+            var watch = Stopwatch.StartNew();
+            Console.WriteLine("R3 scroll started: {0}", screen.Device);
+            while (watch.ElapsedMilliseconds < 24000)
+            {
+                Check(!pattern.IsDisposed && pattern.Bounds == screen.Bounds &&
+                          screen.Same(DisplayTopology.Added(baseline, DisplayTopology.Active())),
+                      "test window closed or display changed");
+                pattern.Step = (int)(watch.ElapsedMilliseconds / 10);
+                pattern.Refresh();
+                Application.DoEvents();
+                Thread.Sleep(20);
+            }
+            pattern.Close();
+            Console.WriteLine("R3 scroll stopped; check the sender's acknowledged frame rate.");
         }
     }
 }

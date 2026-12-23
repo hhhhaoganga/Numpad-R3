@@ -3,7 +3,15 @@
 #include "lcd_delta.h"
 static bool active;
 static uint32_t started;
+#ifdef R3_CAST_LAB
+static LcdStrips pair;
+
+uint8_t *Display_BackBuffer(void) {
+    return pair.rows[pair.back];
+}
+#else
 static uint8_t dmaPixels[2 * LCD_WIDTH * LCD_ROWS];
+#endif
 
 /* J2 MSP3218 / MSP3217. Keep the touch controller deselected on shared SPI. */
 static void select_lcd(GPIO_PinState level) {
@@ -110,7 +118,11 @@ bool Display_Service(void) {
 bool Display_Start(unsigned y, unsigned x, unsigned width, const uint8_t *data) {
     if (active || !width || y > LCD_HEIGHT - LCD_ROWS || x >= LCD_WIDTH || width > LCD_WIDTH - x)
         return false;
+#ifdef R3_CAST_LAB
+    uint8_t *dmaPixels = Delta_Submit(&pair, data, x, width);
+#else
     Delta_Pack(dmaPixels, data, x, width);
+#endif
     unsigned right = x + width - 1, bottom = y + LCD_ROWS - 1;
     const uint8_t columns[] = {x >> 8, x, right >> 8, right};
     const uint8_t rows[] = {y >> 8, y, bottom >> 8, bottom};

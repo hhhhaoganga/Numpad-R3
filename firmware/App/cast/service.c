@@ -50,7 +50,7 @@ bool Cast_Service(uint32_t now, bool allowed, uint8_t *strip, uint32_t *frames, 
         ++*frames;
         waiting = false;
     }
-    // 每轮最多 4 包或一个矩形，始终让 HID、RGB 和触屏获得服务。
+    // 每轮最多 4 包或一个连续窗口，DMA 忙时也可以在另一块缓冲里预解码。
     for (int i = 0; i < 4 && pending == CAST_MORE; ++i) {
         if (offset == count) {
             offset = 0;
@@ -73,7 +73,8 @@ bool Cast_Service(uint32_t now, bool allowed, uint8_t *strip, uint32_t *frames, 
         }
     }
     if (pending != CAST_MORE && !Display_Busy()) {
-        if (!Display_Start(decoder.y * CAST_TILE, decoder.x, decoder.width, strip)) {
+        CastSpan span = decoder.span;
+        if (!Display_Start(span.y * CAST_TILE, span.x, span.width, strip)) {
             CastUsb_Stop(CAST_LCD_ERROR);
             return false;
         }

@@ -204,6 +204,27 @@ int main(void) {
     poll();
     status(7, CAST_ACTIVE, 1);
     assert(frames == 1);
+    // 第二帧的每行由三个独立窗口组成。故意跨 USB 包拆头；一行只启动一次 DMA。
+    uint8_t blocks[12 + 40 * 3 * 8] = {'R', '3', 'D', '1', 7, 0, 2, 0, 0, 0, 120, 0};
+    for (unsigned i = 0; i < 120; ++i) {
+        uint8_t part[] = {10 * (i % 3), i / 3, 10, CAST_FILL, 2, 0, 0x12, 0x34};
+        memcpy(blocks + 12 + i * 8, part, 8);
+    }
+    feed(blocks, 23);
+    poll();
+    assert(!busy && starts == 40);
+    feed(blocks + 23, sizeof blocks - 23);
+    for (unsigned i = 0; i < 40; ++i) {
+        busy = false;
+        poll();
+        poll();
+        assert(owned && busy && starts == 41 + i && frames == 1);
+    }
+    status(7, CAST_ACTIVE, 1);
+    busy = false;
+    poll();
+    status(7, CAST_ACTIVE, 2);
+    assert(frames == 2);
     Cast_Touch(true);
     Cast_Touch(false);
     Cast_Touch(true);

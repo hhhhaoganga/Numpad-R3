@@ -11,15 +11,21 @@ enum {
 };
 
 typedef struct {
+    uint8_t x, y, width; // x、width 以像素计，y 以 8 行条带计
+} CastSpan;
+
+typedef struct {
     uint32_t frame;
     uint16_t session, remaining, nextTile, used, need;
     uint8_t x, y, width, mode, stage;
+    CastSpan span; // 已解码的连续区域，与提前读到的下一条记录分开
+    bool joining;
     uint8_t bytes[CAST_STRIP];
 } CastStream;
 
 typedef enum { CAST_MORE, CAST_RECT, CAST_LAST, CAST_INVALID } CastResult;
 
 void Cast_Begin(CastStream *s, uint16_t session);
-// 到完整矩形即返回；调用方保留未消费的尾巴，完成最后一次 DMA 后才能确认该帧。
+// 返回 CAST_RECT / CAST_LAST 时只提交 span，保留未消费的包尾；末条 DMA 完成才确认帧。
 CastResult Cast_Feed(CastStream *s, const uint8_t *input, unsigned count, unsigned *consumed,
                      uint8_t *strip);

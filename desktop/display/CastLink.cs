@@ -172,6 +172,9 @@ internal sealed class CastLink : IDisposable
         }
     }
 
+    // 同步写入包含设备队列反压；返回后仍要等待最后一次 LCD DMA 的确认。
+    internal long LastWriteTicks { get; private set; }
+
     public void Send(Encoder565 frame, CancellationToken cancel)
     {
         if (frame.Size == 0)
@@ -181,8 +184,10 @@ internal sealed class CastLink : IDisposable
             return;
         }
         int n;
+        long begin = Stopwatch.GetTimestamp();
         if (!WinUsb_WritePipe(port, Wire.Endpoint, frame.Bytes, frame.Size, out n, IntPtr.Zero))
             throw new Win32Exception();
+        LastWriteTicks = Stopwatch.GetTimestamp() - begin;
         if (n != frame.Size)
             throw new IOException("图像未完整发送");
         var timer = Stopwatch.StartNew();

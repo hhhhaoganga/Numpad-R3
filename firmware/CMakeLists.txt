@@ -93,6 +93,8 @@ option(R3_CAST_LAB "Enable the experimental R3 WinUSB LCD interface" OFF)
 if(R3_CAST_LAB)
     target_compile_definitions(stm32cubemx INTERFACE USBD_CLASS_BOS_ENABLED=1 R3_CAST_LAB=1)
     target_sources(${CMAKE_PROJECT_NAME} PRIVATE App/cast/stream.c App/cast/service.c App/usb/cast_usb.c)
+    set_source_files_properties(App/cast/stream.c App/cast/service.c App/usb/cast_usb.c
+        PROPERTIES COMPILE_OPTIONS "$<$<CONFIG:Release>:-O3>")
 endif()
 
 # R3 modules

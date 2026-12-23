@@ -27,10 +27,11 @@ __declspec(dllexport) int Feed(const uint8_t *data, unsigned size, unsigned chun
         data += used;
         size -= used;
         if (r == CAST_RECT || r == CAST_LAST) {
-            assert(stream.y < CAST_ROWS && stream.x + stream.width <= CAST_WIDTH && stream.width);
+            CastSpan span = stream.span;
+            assert(span.y < CAST_ROWS && span.x + span.width <= CAST_WIDTH && span.width);
             for (int i = 0; i < (int)CAST_TILE; i++) {
-                unsigned offset = 2 * (i * CAST_WIDTH + stream.x);
-                memcpy(screen + CAST_STRIP * stream.y + offset, guarded + 1 + offset, 2 * stream.width);
+                unsigned offset = 2 * (i * CAST_WIDTH + span.x);
+                memcpy(screen + CAST_STRIP * span.y + offset, guarded + 1 + offset, 2 * span.width);
             }
         }
         if (r == CAST_LAST)

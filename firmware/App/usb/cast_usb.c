@@ -50,8 +50,9 @@ static uint8_t *get_config(uint16_t *len) {
     return config;
 }
 
-static _Alignas(4) uint8_t incoming[CAST_PACKET], reply[16];
-static uint8_t packets[SLOTS][CAST_PACKET], sizes[SLOTS];
+static _Alignas(4) uint8_t reply[16];
+static _Alignas(4) uint8_t packets[SLOTS][CAST_PACKET];
+static uint8_t sizes[SLOTS];
 static volatile unsigned head, tail;
 static volatile bool armed;
 static volatile uint16_t session;
@@ -61,7 +62,7 @@ static volatile uint32_t generation, acknowledged, activity;
 // 仅由 USB 中断或持有 irq_guard 的前台调用。投屏只增加 OUT，不挤占 TX FIFO。
 static void arm(void) {
     if (device && !armed && (head + 1) % SLOTS != tail) {
-        armed = USBD_LL_PrepareReceive(device, CAST_ENDPOINT, incoming, CAST_PACKET) == USBD_OK;
+        armed = USBD_LL_PrepareReceive(device, CAST_ENDPOINT, packets[head], CAST_PACKET) == USBD_OK;
     }
 }
 
@@ -69,7 +70,8 @@ static void reset(uint16_t id, uint8_t reason) {
     session = id;
     state = reason;
     acknowledged = 0;
-    head = tail = 0;
+    // OUT 已挂接时 ST 栈还持有 packets[head]。只丢弃待读数据，不能换掉正在接收的槽。
+    tail = head;
     ++generation;
     activity = HAL_GetTick();
     arm();
@@ -111,7 +113,6 @@ static uint8_t data_out(USBD_HandleTypeDef *d, uint8_t ep) {
             reset(0, CAST_INPUT_ERROR);
             return USBD_OK;
         }
-        memcpy(packets[head], incoming, len);
         sizes[head] = len;
         head = next;
         activity = HAL_GetTick();
@@ -227,7 +228,11 @@ unsigned CastUsb_Take(uint32_t gen, uint8_t *dest) {
     unsigned n = 0;
     if (gen == generation && tail != head) {
         n = sizes[tail];
-        memcpy(dest, packets[tail], n);
+        // 满包走固定长度拷贝，缩短保护区；短包绝不读取旧数据。
+        if (n == CAST_PACKET)
+            memcpy(dest, packets[tail], CAST_PACKET);
+        else
+            memcpy(dest, packets[tail], n);
         tail = (tail + 1) % SLOTS;
         arm();
     }

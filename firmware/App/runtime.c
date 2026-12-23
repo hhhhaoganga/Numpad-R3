@@ -19,7 +19,9 @@
 extern USBD_HandleTypeDef hUsbDeviceFS;
 #include "usb/hid_transport.h"
 #include "usb/commands.h"
+#ifndef R3_CAST_LAB
 static uint8_t strip[2 * LCD_WIDTH * LCD_ROWS];
+#endif
 static Page page;
 static bool screen_ok, rgb_ok, last_strip;
 static uint32_t frames, faults, last_sample, spans;
@@ -155,12 +157,20 @@ void Runtime_Poll(void) {
         last_strip = false;
         ++frames;
     }
-    if (!page.bars && screen_ok && !Display_Busy() && now - last_sample >= 7u) {
+    unsigned sample_ms = 7;
+#ifdef R3_CAST_LAB
+    // 投屏时只检测退出手势。空闲少占用共享时钟，检测到压力后仍以 7 ms 复核。
+    static bool casting_touch;
+    if (Cast_Active() && !casting_touch)
+        sample_ms = 16;
+#endif
+    if (!page.bars && screen_ok && !Display_Busy() && now - last_sample >= sample_ms) {
         last_sample = now;
         uint16_t u = 0, v = 0;
         bool down = false;
         if (Touch_Poll(&down, &u, &v)) {
 #ifdef R3_CAST_LAB
+            casting_touch = Cast_Active() && down;
             if (Cast_Active())
                 Cast_Touch(down);
             else
@@ -196,6 +206,7 @@ void Runtime_Poll(void) {
                 pattern = 8;
     }
 #ifdef R3_CAST_LAB
+    uint8_t *strip = Display_BackBuffer();
     bool owned, was_cast = Cast_Active();
     if (!Cast_Service(now, configured && screen_ok && !page.bars && Pad_CanCast(), strip, &frames,
                       &owned)) {
@@ -203,7 +214,7 @@ void Runtime_Poll(void) {
         ++faults;
     }
     if (owned) {
-        // Display_Start 已经拷贝上一个 DMA 窗口，丢弃尚未发送的本地条带。
+        // 已提交的 DMA 窗口有独立所有权，丢弃尚未发送的本地条带。
         spans = 0;
         last_strip = false;
         return;

@@ -50,7 +50,30 @@ static void check_uniform_tiles(void) {
     assert(Delta_Compare(0, &strip[0][0]) == 1);
 }
 
+static void check_buffers(void) {
+    static LcdStrips pair;
+    uint8_t *write = pair.rows[pair.back];
+    memset(write, 0x52, sizeof strip);
+    uint8_t *tx = Delta_Submit(&pair, write, 0, LCD_WIDTH);
+    assert(tx == write && tx != pair.rows[pair.back]);
+    write = pair.rows[pair.back];
+    for (unsigned i = 0; i < sizeof strip; i++) {
+        write[i] = (uint8_t)i;
+        assert(tx[i] == 0x52);
+    }
+    // 上一次 DMA 已完成。两个离散窗口均需保留当前解码条带。
+    for (unsigned x = 0; x <= 160; x += 160) {
+        tx = Delta_Submit(&pair, write, x, 80);
+        assert(tx != write && write == pair.rows[pair.back]);
+        for (unsigned row = 0; row < LCD_ROWS; ++row)
+            assert(!memcmp(tx + row * 160, write + 2 * (row * LCD_WIDTH + x), 160));
+    }
+    assert(Delta_Submit(&pair, write, 0, LCD_WIDTH) == write);
+    assert(pair.back == 0);
+}
+
 int main(void) {
+    check_buffers();
     check_uniform_tiles();
     memset(mock, 255, sizeof mock);
     Pad_Init();

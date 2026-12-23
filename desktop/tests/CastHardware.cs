@@ -21,7 +21,7 @@ internal static class CastHardware
                     Action<int, long> draw, bool expectChanges = true)
     {
         var samples = new List<double>();
-        long sent = 0;
+        long sent = 0, writeTicks = 0, totalTicks = 0;
         int regions = 0, n = 0;
         var watch = Stopwatch.StartNew();
         while (watch.ElapsedMilliseconds < duration)
@@ -32,6 +32,8 @@ internal static class CastHardware
             t.Stop();
             if (enc.Size > 0)
             {
+                writeTicks += link.LastWriteTicks;
+                totalTicks += t.ElapsedTicks;
                 sent += enc.Size;
                 regions += enc.Regions;
                 samples.Add(t.Elapsed.TotalMilliseconds);
@@ -54,6 +56,12 @@ internal static class CastHardware
                           sent / sec / 1024.0, (double)sent / Math.Max(1, samples.Count),
                           (double)regions / Math.Max(1, samples.Count),
                           samples.Count == 0 ? 0 : samples[samples.Count / 2]);
+        if (samples.Count > 0)
+        {
+            double factor = 1000.0 / Stopwatch.Frequency / samples.Count;
+            Console.WriteLine("  Mean Bulk incl. backpressure: {0:f2} ms, tail to ACK: {1:f2} ms",
+                              writeTicks * factor, (totalTicks - writeTicks) * factor);
+        }
     }
 
     class Chart : Control
@@ -130,6 +138,13 @@ internal static class CastHardware
             if (enc.Size != 0)
                 throw new Exception("duplicate idle refresh");
             Console.WriteLine("PASS: refined and acknowledged; next frame 0 bytes");
+            // 转换为低亮度纯色，测量相同的整屏 SPI 负载，几乎不占用 USB 带宽。
+            Run("full fill", 2100, 0, link, enc, delegate(int n, long ms) {
+                ushort c = (ushort)(0x1084 + (n % 8));
+                for (int i = 0; i < p.Length; ++i)
+                    p[i] = c;
+                enc.PreparePixels(p);
+            });
         }
     }
 

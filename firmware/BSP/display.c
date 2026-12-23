@@ -25,6 +25,14 @@ static bool command(uint8_t op, const uint8_t *p, uint16_t len) {
     return ok;
 }
 
+/* SPI1 只在两片 CS 都释放且传输结束后改分频。重探时也先恢复低速。 */
+static bool lcd_clock(uint32_t divider) {
+    if (HAL_SPI_GetState(&hspi1) != HAL_SPI_STATE_READY || (SPI1->SR & SPI_SR_BSY))
+        return false;
+    hspi1.Init.BaudRatePrescaler = divider;
+    return HAL_SPI_Init(&hspi1) == HAL_OK && (SPI1->CR1 & SPI_CR1_BR) == divider;
+}
+
 static bool read_id(uint16_t *id) {
     uint8_t op = 0xD3, tx[4] = {0}, rx[4] = {0};
     select_lcd(GPIO_PIN_RESET);
@@ -47,6 +55,8 @@ bool Display_Init(uint16_t *id) {
     select_lcd(GPIO_PIN_SET);
     Delta_Reset();
     HAL_GPIO_WritePin(T_CS_GPIO_Port, T_CS_Pin, GPIO_PIN_SET);
+    if (!lcd_clock(SPI_BAUDRATEPRESCALER_16)) // PCLK2 96 MHz / 16：复位、读 ID 和初始化用 6 MHz。
+        return false;
     HAL_GPIO_WritePin(TFT_RESET_GPIO_Port, TFT_RESET_Pin, GPIO_PIN_RESET);
     HAL_Delay(15);
     HAL_GPIO_WritePin(TFT_RESET_GPIO_Port, TFT_RESET_Pin, GPIO_PIN_SET);
@@ -71,7 +81,8 @@ bool Display_Init(uint16_t *id) {
         if (!command(setup[i].op, setup[i].bytes, setup[i].n))
             return false;
     HAL_Delay(130);
-    return command(0x29, NULL, 0);
+    // 进入显示后，写窗口和像素 DMA 均走 24 MHz。触摸仍由 GPIO 独立产生时钟。
+    return command(0x29, NULL, 0) && lcd_clock(SPI_BAUDRATEPRESCALER_4);
 }
 
 /* One span at a time. The application can render a strip and service

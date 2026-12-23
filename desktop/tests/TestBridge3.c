@@ -15,6 +15,9 @@ bool Cal_Append(const uint16_t p[6]) {
 #include "performance.h"
 #include "keymap.h"
 
+/* 首包同时锁存真实面板像素。后续 USB 分包仍然推进时间，不比较两个时刻的姿势。 */
+static uint8_t frozen[320 * 480];
+
 /* Host-only test transport, never bundled. */
 __declspec(dllexport) int Bridge(uint8_t *rx, uint8_t *tx) {
     static int first = 1;
@@ -29,6 +32,8 @@ __declspec(dllexport) int Bridge(uint8_t *rx, uint8_t *tx) {
         panel.saved = true;
         first = 0;
     }
+    while (Pad_NextRow() >= 0) {
+    }
     now += 20;
     Pad_Tick(now);
     memset(tx, 0, 32);
@@ -37,6 +42,11 @@ __declspec(dllexport) int Bridge(uint8_t *rx, uint8_t *tx) {
         return 0;
     if (Commands_Run(rx, tx, now) == REPLY_BOARD && rx[4] != R3_CMD_STATUS)
         return 0;
+    if (rx[4] == R3_CMD_SNAPSHOT && !rx[6] && !tx[6]) {
+        Page p = {.rgb = 1};
+        for (unsigned row = 0; row < 320; row += 8)
+            Page_Render(frozen + row * 480, row, &p);
+    }
     return 1;
 }
 
@@ -136,7 +146,5 @@ __declspec(dllexport) int CheckRgb(int expected) {
 }
 
 __declspec(dllexport) void Reference(uint8_t *frame) {
-    Page p = {.rgb = 1};
-    for (unsigned row = 0; row < 320; row += 8)
-        Page_Render(frame + row * 480, row, &p);
+    memcpy(frame, frozen, sizeof frozen);
 }

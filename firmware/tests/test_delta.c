@@ -98,10 +98,17 @@ int main(void) {
     pet_action(5);
     pet_action(3);
     update("Pet pat");
-    for (int i = 1; i <= 12; i++) {
-        Pad_Tick(73000u + i * 160u);
+    unsigned intermediate = 0;
+    static uint8_t previous[184][480];
+    for (int i = 1; i <= 48; i++) {
+        memcpy(previous, &simulatedLcd[40], sizeof previous);
+        Pad_Tick(73000u + i * 40u);
         update("Pet animation");
+        if (pet.subframe && memcmp(previous, &simulatedLcd[40], sizeof previous))
+            ++intermediate;
     }
+    assert(intermediate > 0);
+    printf("Pet: %u distinct intermediate updates out of 36\n", intermediate);
     pet_action(1);
     update("Pet feed");
     pet_action(2);

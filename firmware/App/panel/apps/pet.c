@@ -29,6 +29,7 @@ static void pet_decay(uint32_t until) {
 
 // 按经过的毫秒推进相位，错过的帧只补时间，不在主循环连续重绘。
 void pet_tick(uint32_t now) {
+    bool pending = panel.page == PET && touch.dirty;
     uint32_t dt = now - pet.minuteStart;
     if (dt >= 60000u) {
         uint32_t minutes = dt / 60000u;
@@ -39,12 +40,16 @@ void pet_tick(uint32_t now) {
             dirty(0, 263);
     }
     dt = now - pet.frameStart;
-    if (dt < 160u)
+    // 先画完上一姿势的所有条带，避免动画一直抢占下方区域。下一次按实际时间追赶。
+    if (dt < PET_STEP_MS || pending)
         return;
-    unsigned frames = dt / 160u;
-    pet.frameStart += 160u * frames;
-    pet.phase = (pet.phase + frames) % 48;
-    pet.left = frames >= pet.left ? 0 : pet.left - frames;
+    uint32_t steps = dt / PET_STEP_MS;
+    pet.frameStart += PET_STEP_MS * steps;
+    unsigned elapsed = pet.subframe + steps;
+    unsigned keys = elapsed / PET_SUBFRAMES;
+    pet.subframe = elapsed % PET_SUBFRAMES;
+    pet.phase = (pet.phase + keys) % PET_PHASES;
+    pet.left = keys >= pet.left ? 0 : pet.left - keys;
     if (panel.page == PET)
         dirty(40, 223);
 }
@@ -166,6 +171,7 @@ static void pet_snapshot(uint8_t *q) {
     q[9] = pet.local >> 8;
     q[10] = pet.clock;
     q[11] = pet.close;
+    q[12] = pet.subframe; // 使用第二个快照包已有的填充字节；旧版只读取前 12 字节。
 }
 
 #include "pet_art.h"
@@ -192,26 +198,42 @@ static void pal_sky(int hour) {
     }
 }
 
+// 用 1/64 像素定点插值，最后取样时才对齐整数像素，不模糊原图边缘。
+enum { UNIT = 64 };
+
+static int bob(unsigned t, unsigned stride, unsigned offset) {
+    static const int16_t curve[16] = {-5, 32, 69, 100, 121, 128, 121, 100,
+                                      69, 32, -5, -36, -57, -64, -57, -36};
+    unsigned i = (t / stride + offset) % 16;
+    int a = curve[i], b = curve[(i + 1) % 16];
+    return a + (b - a) * (int)(t % stride) / (int)stride;
+}
+
 static void pal_sprite(bool sleep) {
     // 逐行反查同一张立绘，脚部少动，发梢和衣角叠加横向偏移。闭眼只覆盖差分像素。
-    static const int8_t bob[] = {0, 0, 1, 1, 2, 2, 2, 2, 1, 1, 0, 0, 0, -1, -1, -1};
+    static const int8_t jump[] = {0, 1, 3, 5, 4, 2, 1, 2, 4, 3, 1, 0};
     int f = pet.phase;
     bool blink = sleep || f == 12 || f == 38 || (pet.left > 4 && pet.action == 3);
     const uint16_t *spec = pet_spec + 4 * (2 * pet.which + pet.close), *pal = pet_palette + spec[1];
     int x0 = 119 - spec[0] / 2, r0 = spec[2];
-    int rise = bob[f % 16] + ((pet.left > 0 && pet.action != 4 && pet.action != 5)
-                                  ? (int[]){0, 1, 3, 5, 4, 2, 1, 2, 4, 3, 1, 0}[pet.left]
-                                  : 0);
+    // 48 个动作相位内，呼吸 3 周、发梢摆动 2 周、重心平移 1 周，首尾连续。
+    unsigned t = f * PET_SUBFRAMES + pet.subframe;
+    int rise = bob(t, PET_SUBFRAMES, 0);
+    if (pet.left && pet.action != 4 && pet.action != 5) {
+        int a = jump[pet.left], b = jump[pet.left - 1];
+        rise += a * UNIT + (b - a) * pet.subframe * UNIT / PET_SUBFRAMES;
+    }
+    int shift = bob(t, 3 * PET_SUBFRAMES, 4);
     for (int y = top; y < top + 8; y++) {
         if (y < 42 || y >= 216)
             continue;
         int rel = y - 44;
-        int row = rel + rise * (172 - rel) / 172;
+        int row = rel + rise * (172 - rel) / (172 * UNIT);
         if (row < 0 || row >= 172)
             continue;
         int i = row + r0, start = pet_ranges[i * 2], len = pet_ranges[i * 2 + 1];
-        int wind = bob[((f / 2) + (row / 12)) % 16];
-        int side = wind * (row > 90 ? 2 : 1), shift = bob[((f / 3) + 4) % 16];
+        int wind = bob(t, 3 * PET_SUBFRAMES / 2, row / 12);
+        int side = wind * (row > 90 ? 2 : 1);
         uint8_t *p = buf + 480 * (y - top);
         const uint8_t *tex = pet_tex + pet_offset[i];
         int lid = -1;
@@ -223,12 +245,12 @@ static void pal_sprite(bool sleep) {
                 lid = pos;
         }
         /* Inverse mapping avoids white seams when the tips sway outward. */
-        for (int dx = x0 + shift + start - 6; dx < x0 + shift + start + len + 6; dx++) {
+        for (int dx = x0 + start - 10; dx < x0 + start + len + 10; dx++) {
             if (dx < 9 || dx >= 229)
                 continue; /* Clip the swaying portrait to the inner frame. */
-            int dist = norm(dx - 119), x = dx - x0 - shift;
-            if (dist > 33)
-                x -= side * (dist - 33) / 40;
+            int dist = norm(dx - 119);
+            int sway = dist > 33 ? side * (dist - 33) : 0;
+            int x = dx - x0 - (shift * 40 + sway) / (40 * UNIT);
             if (x < start || x >= start + len)
                 continue;
             unsigned id = tex[x - start];
@@ -248,7 +270,7 @@ static void pal_sprite(bool sleep) {
 }
 
 static void pal_feedback(int mood) {
-    int x = 177, y = 108 + 2 * pet.left;
+    int x = 177, y = 108 + 2 * pet.left - (2 * pet.subframe) / PET_SUBFRAMES;
     if (mood == 6) {
         x = 193;
         y = 95 - (pet.phase % 16) / 2;
@@ -365,7 +387,7 @@ static void pet_page(void) {
 
 static unsigned capture(uint8_t *p) {
     pet_snapshot(p);
-    return 12;
+    return 13;
 }
 
 const PanelApp petApp = {.id = PET,

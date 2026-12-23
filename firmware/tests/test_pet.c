@@ -17,6 +17,49 @@ static void check_values(unsigned food, unsigned water, unsigned xp) {
     assert(pet.pal.food == food && pet.pal.water == water && pet.pal.xp == xp);
 }
 
+// 模拟主循环消费全部脏行，另行覆盖前帧还在绘制的情形。
+static void drain(void) {
+    while (Pad_NextRow() >= 0) {
+    }
+}
+
+static void check_animation(void) {
+    uint8_t part[32] = {0};
+    pet_init();
+    pet_action(3);
+    drain();
+    pet_tick(39);
+    assert(!touch.dirty && !pet.subframe);
+    pet_tick(40);
+    assert(pet.phase == 0 && pet.subframe == 1 && pet.left == 11);
+    assert(Pad_NextRow() == 40);
+    pet_tick(120);
+    assert(pet.subframe == 1 && Pad_NextRow() == 48);
+    drain();
+    pet_tick(120);
+    assert(pet.phase == 0 && pet.subframe == 3 && pet.left == 11);
+    assert(Studio_Chunk(0, 0, part) && part[8] == 2);
+    drain();
+    pet_tick(160);
+    assert(pet.phase == 1 && !pet.subframe && pet.left == 10);
+    // 第二包必须仍是 120 ms 时刻的快照，即使活跃姿势已经改变。
+    assert(Studio_Chunk(1, part[7], part) && part[9] == 11 && part[14] == 3);
+    drain();
+    pet_tick(1759);
+    assert(pet.left == 1 && pet.subframe == 3);
+    drain();
+    pet_tick(1760);
+    assert(!pet.left && pet.phase == 11);
+    drain();
+    pet_tick(7680);
+    assert(!pet.phase && !pet.subframe);
+    drain();
+    pet.frameStart = UINT32_MAX - 19u;
+    pet_tick(20);
+    assert(pet.subframe == 1 && !pet.phase);
+    drain();
+}
+
 static void check_art(void) {
     Page page = {.rgb = 1};
     uint8_t strip[3840 + 32];
@@ -25,8 +68,10 @@ static void check_art(void) {
     for (unsigned look = 0; look < 8; ++look) {
         pet.which = look / 2;
         pet.close = look % 2;
-        for (unsigned frame = 0; frame < 48; ++frame) {
+        for (unsigned step = 0; step < PET_PHASES * PET_SUBFRAMES; ++step) {
+            unsigned frame = step / PET_SUBFRAMES;
             pet.phase = frame;
+            pet.subframe = step % PET_SUBFRAMES;
             pet.local = (frame < 24) ? 12 * 60 : 0;
             pet.action = frame % 4;
             pet.left = frame % 12;
@@ -68,8 +113,10 @@ int main(void) {
     assert(pet.close);
     request(q, base, 1439, 0, 0, NULL);
     assert(Studio_Pet(q, save, 0));
+    drain();
     pet_tick(60000);
     assert(pet.local == 0);
+    drain();
     pet_tick(36u * 60000);
     assert(pet.local == 35 && !pet.left);
     check_values(97, 89, 70);
@@ -146,9 +193,11 @@ int main(void) {
         check_values(62, 54, 0);
     }
     request(q, base, 840, 0, 0, NULL);
+    check_animation();
+    pet_init();
     assert(Studio_Pet(q, out, 0));
     check_art();
     puts("PASS: one pet, 4 skins, XP cap, UTC decay, simulated restart, pre-sync care, midnight, tick "
-         "wrap, invalid saves, 384 white-matte frames");
+         "wrap, invalid saves, 1536 white-matte frames");
     return 0;
 }

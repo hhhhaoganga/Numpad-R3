@@ -1,5 +1,5 @@
 {
-  "name":"numpad-studio-ui", "version":"3.4.0", "private":true,
+  "name":"numpad-studio-ui", "version":"3.4.1", "private":true,
   "scripts":{
     "typecheck":"tsc --noEmit",
     "build":"npm run typecheck && node build.cjs",

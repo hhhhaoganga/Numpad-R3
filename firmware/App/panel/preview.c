@@ -77,12 +77,15 @@ int Panel_RenderSnapshot(const uint8_t *b, int len, uint32_t *pixels) {
             calc.error = q[60];
         }
         if (panel.page == PET) {
-            if (len < 12 || q[0] > 3 || !pal_valid(pal_unpack(q + 1)) || q[5] >= 48 || q[6] > 9 ||
+            if (len < 12 || q[0] > 3 || !pal_valid(pal_unpack(q + 1)) || q[5] >= PET_PHASES || q[6] > 9 ||
                 q[7] > 11 || q[10] > 1 || q[11] > 1)
                 return 0;
             pet.which = q[0];
             pet.pal = pal_unpack(q + 1);
             pet.phase = q[5];
+            pet.subframe = len > 12 ? q[12] : 0;
+            if (pet.subframe >= PET_SUBFRAMES)
+                return 0;
             pet.action = q[6];
             pet.left = q[7];
             pet.local = q[8] + 256u * q[9];

@@ -1,0 +1,6 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup><MonitorSource>$(MSBuildThisFileDirectory)SoftwareDevice.c</MonitorSource></PropertyGroup>
+  <Target Name="BuildSoftwareDevice" AfterTargets="Build" Inputs="$(MonitorSource);$(MSBuildThisFileFullPath);$(MSBuildProjectFullPath)" Outputs="$(OutputPath)R3SoftwareDevice.dll">
+    <Exec Command="gcc -m64 -std=c11 -Wall -Wextra -Werror -Os -shared -static-libgcc -Wl,--no-insert-timestamp -o &quot;$(OutputPath)R3SoftwareDevice.dll&quot; &quot;$(MonitorSource)&quot; -lcfgmgr32"/>
+  </Target>
+</Project>

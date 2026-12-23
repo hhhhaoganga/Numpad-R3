@@ -27,13 +27,16 @@
     <OutputType>Exe</OutputType><StartupObject>ProtocolTest</StartupObject><AssemblyName>ProtocolTest</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Xaml"/>
+    <Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Xaml"/><Reference Include="System.IO.Compression"/>
     <Reference Include="System.Web.Extensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"/><Reference Include="System.Drawing"/><Reference Include="System.Windows.Forms"/>
     <Reference Include="WindowsBase"/><Reference Include="PresentationFramework"/><Reference Include="PresentationCore"/>
     <Reference Include="HidSharp"><HintPath>vendor\HidSharp.dll</HintPath></Reference>
     <Reference Include="Microsoft.Web.WebView2.Core"><HintPath>vendor\Microsoft.Web.WebView2.Core.dll</HintPath></Reference>
     <Reference Include="Microsoft.Web.WebView2.Wpf"><HintPath>vendor\Microsoft.Web.WebView2.Wpf.dll</HintPath></Reference>
     <Compile Include="native\**\*.cs"/>
+    <Compile Include="display\*.cs" Exclude="display\DisplayLab.cs"/>
+    <Compile Include="..\shared\generated\CastWire.cs"><Link>Protocol\CastWire.cs</Link></Compile>
+    <None Include="display\SoftwareDevice.c"/>
     <Compile Include="..\shared\generated\R3Protocol.cs"><Link>Protocol\R3Protocol.cs</Link></Compile>
     <Compile Include="tests\Protocol3.cs" Condition="'$(ProtocolTest)'=='true'"/>
     <None Include="App.config"/>
@@ -43,6 +46,7 @@
   <Target Name="BuildResources" BeforeTargets="BeforeBuild" Condition="'$(SkipResources)'!='true' and '$(DesignTimeBuild)'!='true'">
     <Exec Command="pwsh -NoProfile -File &quot;$(MSBuildProjectDirectory)\..\tools\build.ps1&quot; -Target Resources"/>
   </Target>
+  <Import Project="display\SoftwareDevice.targets"/>
   <Target Name="AfterBuild">
     <ItemGroup>
       <Assets Include="vendor\*.dll;vendor\*.txt;..\build\host\R3Screen.dll;使用说明.txt"/>

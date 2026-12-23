@@ -8,6 +8,7 @@ partial class R3 : IDisposable
     Stream port;
     byte seq = (byte)Environment.TickCount;
     public string Serial;
+    public bool CastFirmware, CanCast;
 
     static bool Matches(HidDevice d)
     {
@@ -44,6 +45,7 @@ partial class R3 : IDisposable
             throw new IOException("请仅连接一台 R3");
         var d = devices[0];
         Serial = d.GetSerialNumber();
+        CastFirmware = d.ReleaseNumberBcd == Wire.BcdDevice;
         port = d.Open();
         port.WriteTimeout = 400;
         port.ReadTimeout = 450;

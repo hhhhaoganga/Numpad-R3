@@ -1,0 +1,236 @@
+<template v-if="castTab">
+  <div class="cast-box">
+    <div class="cast-panel" :class="{ running: castActive }">
+      <template v-if="castActive">
+        <canvas
+          ref="castCanvas"
+          :width="castSetup.landscape ? 320 : 240"
+          :height="castSetup.landscape ? 240 : 320"
+          aria-label="编码画面"
+        ></canvas>
+        <div class="cast-readout">
+          <b>
+            <i></i>
+            {{ castStatus }}
+          </b>
+          <span>{{ castSources[castKind] }} · {{ transmitting ? 'USB' : '未发送' }}</span>
+          <div class="cast-stat">
+            {{ cast.rates?.fps.toFixed(1) ?? '—' }}
+            <small>FPS</small>
+          </div>
+          <div class="cast-stat">
+            {{ cast.rates?.kib.toFixed(1) ?? '—' }}
+            <small>KiB/s</small>
+          </div>
+        </div>
+      </template>
+      <template v-else>
+        <svg
+          viewBox="0 0 174 90"
+          width="154"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.8"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        >
+          <rect x="4" y="12" width="86" height="54" rx="5" fill="#244fd5" />
+          <path d="M37 66v10h20V66m-29 10h38M5 56h84" />
+          <path d="M17 45l17-14 14 9 10-7 19 12" stroke="#94bfff" />
+          <circle cx="65" cy="25" r="4" stroke="none" fill="#ffda35" />
+          <path d="M97 42h22m-7-7 7 7-7 7" stroke="#ffda35" />
+          <rect x="127" y="14" width="42" height="57" rx="4" fill="#fffefa" />
+          <path d="M133 37l8-7 7 6 6-3 9 6v5h-30z" fill="#2456e0" stroke="none" />
+          <path d="M134 52h19m-19 7h12" stroke="#14203d" />
+        </svg>
+        <div>
+          <strong>{{ castKind === 'extend' ? 'Windows 扩展屏' : castSources[castKind] }}</strong>
+          <span>
+            {{
+              castKind === 'clock'
+                ? '240 × 320'
+                : castKind === 'window'
+                  ? castForm.crop
+                    ? '居中裁切'
+                    : '等比完整显示'
+                  : castResolutions[castForm.slot]
+            }}
+          </span>
+        </div>
+      </template>
+    </div>
+    <div class="cast-info" v-if="cast.location">{{ cast.location }}</div>
+    <div class="line cast-caption">
+      <b>{{ castActive ? '当前设置' : '画面来源' }}</b>
+      <button
+        class="link"
+        v-if="castKind === 'extend'"
+        :disabled="castDisabled"
+        @click="send('cast:settings')"
+      >
+        系统显示设置
+        <ico id="right"></ico>
+      </button>
+      <button
+        class="link"
+        v-else-if="castKind === 'window' && !castLocked"
+        :disabled="castDisabled"
+        @click="listWindows"
+      >
+        <ico id="sync"></ico>
+        刷新窗口
+      </button>
+    </div>
+    <div class="cast-summary" v-if="castActive">
+      <div class="line">
+        <span>显示方向</span>
+        <b>{{ castSetup.landscape ? '横屏 90°' : '竖屏' }}</b>
+      </div>
+      <div class="line" v-if="castKind === 'window'">
+        <span>缩放方式</span>
+        <b>{{ castSetup.crop ? '居中裁切' : '等比完整显示' }}</b>
+      </div>
+      <div class="line">
+        <span>采样上限</span>
+        <b>{{ castSetup.hz }} FPS</b>
+      </div>
+    </div>
+    <template v-else>
+      <div class="cast-options">
+        <button
+          v-for="(name, kind) in castSources"
+          :aria-pressed="castKind === kind"
+          :disabled="castLocked"
+          @click="selectCast(kind)"
+        >
+          {{ name }}
+        </button>
+      </div>
+      <select
+        v-if="castKind === 'window'"
+        aria-label="窗口来源"
+        class="cast-window"
+        v-model="windowToken"
+        :disabled="castLocked || castDisabled"
+      >
+        <option disabled value="">
+          {{ castWindows.length ? '选择要投屏的窗口' : '点击刷新窗口获取列表' }}
+        </option>
+        <option v-for="w in castWindows" :key="w.token" :value="w.token">{{ w.title }}</option>
+      </select>
+      <div v-if="castKind !== 'clock'">
+        <div class="line cast-caption"><b>显示方向</b></div>
+        <div class="cast-options">
+          <button
+            v-for="(name, i) in ['竖屏', '横屏 90°']"
+            :disabled="castLocked"
+            :aria-pressed="castSetup.landscape === !!i"
+            @click="
+              castForm.landscape = !!i;
+              saveCast();
+            "
+          >
+            {{ name }}
+          </button>
+        </div>
+      </div>
+      <div class="cast-selects">
+        <label v-if="castKind === 'extend'">
+          桌面分辨率
+          <select
+            :value="castSetup.slot"
+            :disabled="castLocked"
+            @change="
+              castForm.slot = +$event.target.value;
+              saveCast();
+            "
+          >
+            <option v-for="(size, i) in castResolutions" :value="i">
+              {{ size }}{{ i === 0 ? ' 原生' : '' }}
+            </option>
+          </select>
+        </label>
+        <label v-else-if="castKind === 'window'">
+          缩放方式
+          <select
+            :value="+castSetup.crop"
+            :disabled="castLocked"
+            @change="
+              castForm.crop = $event.target.value === '1';
+              saveCast();
+            "
+          >
+            <option value="0">等比完整显示</option>
+            <option value="1">居中裁切</option>
+          </select>
+        </label>
+        <label>
+          采样上限
+          <select
+            :value="castSetup.hz"
+            :disabled="castLocked"
+            @change="
+              castForm.hz = +$event.target.value;
+              saveCast();
+            "
+          >
+            <option v-for="rate in castRates" :value="rate">{{ rate }} FPS</option>
+          </select>
+        </label>
+      </div>
+    </template>
+    <template v-if="castKind !== 'clock'">
+      <div class="line cast-caption">
+        <b>画质</b>
+        <span>{{ ['动态每块 4 色', '动态每块 16 色', 'RGB565 原色'][castSetup.quality] }}</span>
+      </div>
+      <div class="cast-options">
+        <button
+          v-for="(name, i) in qualities"
+          :aria-pressed="castSetup.quality === i"
+          :disabled="cast.phase === 'stopping' || castBusy"
+          @click="selectQuality(i)"
+        >
+          {{ name }}
+        </button>
+      </div>
+    </template>
+    <p class="note" aria-live="polite">{{ castHint }}</p>
+    <div v-if="castMessage || (!castActive && castBlock)" class="warning" role="status">
+      <span>{{ castMessage || castBlock }}</span>
+      <button v-if="!castLocked && d?.view === 2 && d?.castFirmware" @click="choose(0)">
+        返回主菜单
+      </button>
+    </div>
+    <div class="cast-actions">
+      <button
+        v-if="castActive"
+        class="primary"
+        :disabled="cast.phase === 'stopping'"
+        @click="send('cast:stop')"
+      >
+        <ico id="pause"></ico>
+        {{ cast.phase === 'stopping' ? '正在停止…' : transmitting ? '停止投屏' : '停止预览' }}
+      </button>
+      <template v-else>
+        <button
+          v-if="castKind !== 'extend'"
+          class="primary synced"
+          :disabled="castDisabled || castBusy || (castKind === 'window' && !windowToken)"
+          @click="startCast(false)"
+        >
+          本地预览
+        </button>
+        <button
+          class="primary"
+          :disabled="!!castBlock || castBusy || (castKind === 'window' && !windowToken)"
+          @click="startCast(true)"
+        >
+          {{ castKind === 'extend' ? '启动扩展屏' : '开始投屏' }}
+          <ico id="right"></ico>
+        </button>
+      </template>
+    </div>
+  </div>
+</template>

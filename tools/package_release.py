@@ -13,7 +13,13 @@ from installer import build_msi
 from flash import BASELINE_CODE, SIZE, code_hash, merged, program, Simulation
 
 BASELINE = "9bcabde5961944ed4fbeaa20a976130ee1fa0458"
-DESKTOP = ("NUMPAD Studio.exe", "NUMPAD Studio.exe.config", "R3Screen.dll", "使用说明.txt")
+DESKTOP = (
+    "NUMPAD Studio.exe",
+    "NUMPAD Studio.exe.config",
+    "R3Screen.dll",
+    "R3SoftwareDevice.dll",
+    "使用说明.txt",
+)
 UI = ("index.html", "studio.css", "studio.js", "model.js")
 NOTICES = ("LICENSE", "THIRD-PARTY.md")
 FLASH_KIT = (

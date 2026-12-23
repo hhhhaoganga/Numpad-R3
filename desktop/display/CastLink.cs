@@ -154,7 +154,14 @@ internal sealed class CastLink : IDisposable
         try
         {
             file = CreateFile(UniqueDevice(), 0xc0000000, 0, IntPtr.Zero, 3, 0x40000000, IntPtr.Zero);
-            if (file.IsInvalid || !WinUsb_Initialize(file, out port))
+            if (file.IsInvalid)
+            {
+                int code = Marshal.GetLastWin32Error();
+                if (code == 32)
+                    throw new IOException("投屏接口被占用，请先停止其他投屏程序。");
+                throw new Win32Exception(code);
+            }
+            if (!WinUsb_Initialize(file, out port))
                 throw new Win32Exception();
             CheckStatus();
             uint timeout = 900;

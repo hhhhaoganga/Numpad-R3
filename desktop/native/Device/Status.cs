@@ -37,6 +37,7 @@ partial class R3
         else if (tick || Timing == null)
             Timing = ReadTiming();
         View = s[7];
+        CanCast = CastFirmware && s[12] == 3 && View != 2;
         if (basic == null || tick)
             basic = Ask(R3Protocol.CmdStatus);
         byte[] b = basic;
@@ -90,6 +91,7 @@ partial class R3
             rings = null;
         }
         return new { serial = Serial,
+                     castFirmware = CastFirmware,
                      hasModules = HasModules,
                      availableMask = Available,
                      moduleMask = Enabled,

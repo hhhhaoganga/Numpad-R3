@@ -296,6 +296,7 @@ const ui = path.resolve(__dirname, '../../../build/desktop/ui');
     await slider.press('End');
     assert.equal(await page.evaluate(() => msgs.at(-1)), 'set:1:30');
     console.log('PASS: 50% to 100% quick action, slider End and readback');
+    await require('./check-cast.cjs')(page);
     assert.deepEqual(errors, []);
     console.log(
       'PASS: history reset, blur, native browser keyup, overlapping grid + keyboard, pointer hold on 3D +, orbit drag cancellation'

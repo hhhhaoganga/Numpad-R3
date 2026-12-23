@@ -1,0 +1,256 @@
+/* 投屏控制保留 Studio 的墨线、亮黄主操作与蓝色选中态。 */
+.display-tabs,
+.cast-options,
+.cast-selects,
+.cast-actions {
+  display: flex;
+  gap: 8px;
+}
+.display-tabs {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+  background: var(--paper);
+  margin-bottom: 15px;
+}
+.display-tabs button,
+.cast-options button,
+.cast-selects label {
+  flex: 1;
+  min-width: 0;
+  font-weight: 650;
+}
+.display-tabs button {
+  height: 34px;
+  border-radius: 6px;
+  gap: 6px;
+}
+.display-tabs svg {
+  width: 17px;
+  height: 17px;
+}
+.display-tabs button[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+.display-tabs i,
+.cast-readout i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #17c397;
+  display: inline-block;
+}
+.cast-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  color: white;
+  min-height: clamp(112px, 15vh, 155px);
+  padding: 14px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px var(--ink);
+  background:
+    radial-gradient(#ffffff26 0.8px, transparent 0.9px) 0 0/14px 14px,
+    #1f4bd0;
+}
+.cast-panel svg {
+  width: 45%;
+}
+.cast-panel strong {
+  font-size: clamp(14px, 1.12vw, 18px);
+  letter-spacing: -0.35px;
+}
+.cast-panel span {
+  display: block;
+  font:
+    600 13px/1.6 'Segoe UI',
+    sans-serif;
+  color: #e3eaff;
+  margin-top: 4px;
+}
+.cast-panel.running {
+  gap: 10%;
+  background-color: #163291;
+}
+.cast-panel canvas {
+  background: #0e1a38;
+  display: block;
+  width: clamp(85px, 12vh, 132px);
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+}
+.cast-panel canvas[width='320'] {
+  width: 50%;
+}
+.cast-summary {
+  border-top: 1px solid var(--line);
+}
+.cast-summary .line {
+  min-height: 37px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.cast-summary span {
+  color: var(--muted);
+}
+.cast-readout {
+  min-width: 116px;
+}
+.cast-readout b {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 2px 9px;
+  border-radius: 4px;
+}
+.cast-readout i {
+  background: var(--ink);
+}
+.cast-stat {
+  font:
+    bold 21px/1.18 Consolas,
+    monospace;
+  margin-top: 6px;
+}
+.cast-stat small {
+  font:
+    600 12px 'Segoe UI',
+    sans-serif;
+  color: #dce4ff;
+}
+.cast-info {
+  margin-top: 10px;
+  font:
+    600 12px/1.45 'Segoe UI',
+    sans-serif;
+  color: var(--blue);
+}
+.cast-caption,
+.cast-selects {
+  margin: clamp(14px, 2.3vh, 26px) 0 8px;
+}
+.cast-caption span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.cast-caption .link {
+  font-size: 13px;
+  gap: 4px;
+}
+.cast-options button,
+.cast-box select {
+  background: white;
+  border: 1.5px solid #b9c0cb;
+  border-radius: 7px;
+  height: 40px;
+  font-size: 13px;
+}
+.cast-options button[aria-pressed='true'] {
+  border: 2px solid var(--ink);
+  background: var(--blue);
+  color: white;
+  box-shadow: 2px 2px var(--ink);
+  opacity: 1;
+}
+.cast-options button:not(:disabled):hover,
+.cast-box select:not(:disabled):hover {
+  border-color: var(--blue);
+}
+.cast-selects label:first-child:not(:only-child) {
+  flex: 1.34;
+}
+.cast-box select {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  margin-top: 8px;
+  padding: 0 7px;
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.cast-box select:disabled {
+  cursor: default;
+  background: #f3f4f9;
+  opacity: 0.82;
+}
+.cast-box .cast-window {
+  margin-top: 12px;
+}
+.cast-box .warning {
+  margin: 10px 0 0;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+.cast-box .cast-actions .primary {
+  margin-top: 13px;
+}
+.cast-box .cast-actions .synced {
+  width: 75%;
+}
+.cast-box .note {
+  margin-top: 14px;
+  line-height: 1.55;
+}
+@media (max-height: 820px) {
+  .display-tabs {
+    margin-bottom: 11px;
+  }
+  .cast-panel {
+    padding: 9px;
+    min-height: 95px;
+  }
+  .cast-caption,
+  .cast-selects {
+    margin: 12px 0 6px;
+  }
+  .cast-options button,
+  .cast-box select {
+    height: 35px;
+  }
+  .cast-box .note {
+    margin-top: 10px;
+  }
+}
+
+/* 窄窗仍能看到停止控制，滚动时不盖住最后一项。 */
+.cast-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: #fffefa;
+  padding-bottom: 5px;
+}
+@media (max-height: 750px) {
+  .cast-panel:not(.running) {
+    min-height: 72px;
+    padding: 5px;
+  }
+  .cast-panel svg {
+    height: 60px;
+  }
+  .cast-panel.running {
+    padding: 6px;
+  }
+  .cast-panel canvas {
+    width: 75px;
+  }
+  .cast-stat {
+    font-size: 18px;
+    margin-top: 2px;
+  }
+  .cast-caption,
+  .cast-selects {
+    margin-top: 9px;
+  }
+  .cast-actions .primary {
+    height: 40px;
+  }
+}

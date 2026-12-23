@@ -1,3 +1,4 @@
+import { castState, castComputed, castMethods } from './cast';
 import { keyName, toHex } from './keycodes';
 import { bridge, post, pop, model, attachModel } from './bridge';
 import { codes, chain, names, protocol, defaults } from '../../../shared/generated/protocol';
@@ -71,10 +72,11 @@ lcd.height = 320;
 const ctx = lcd.getContext('2d')!;
 const plots = [0, 2, 1, 9, 10];
 const live = {
+  cast: { url: '', image: null as HTMLImageElement | null },
   panel: { url: '', image: null as HTMLImageElement | null },
   local: { url: '', image: null as HTMLImageElement | null },
 };
-function updateImage(slot: typeof live.panel, url: string | null, redraw: () => void) {
+async function updateImage(slot: typeof live.panel, url: string | null, redraw: () => void) {
   if (slot.url === (url || '')) return;
   slot.url = url || '';
   if (!url) {
@@ -83,21 +85,16 @@ function updateImage(slot: typeof live.panel, url: string | null, redraw: () => 
   }
   const img = new Image();
   img.src = url;
-  img
-    .decode()
-    .then(() => {
-      if (slot.url === url) {
-        slot.image = img;
-        redraw();
-      }
-    })
-    .catch(() => {
-      if (slot.url === url) {
-        slot.url = '';
-        slot.image = null;
-        redraw();
-      }
-    });
+  try {
+    await img.decode();
+    if (slot.url !== url) return;
+    slot.image = img;
+  } catch {
+    if (slot.url !== url) return;
+    slot.url = '';
+    slot.image = null;
+  }
+  redraw();
 }
 const imgs: any = {};
 const files = ['home', 'wave', 'calc_start', '', 'pet', 'badge', 'ripple'];
@@ -112,6 +109,7 @@ const load = Promise.all(
 );
 const app = Vue.createApp({
   data: () => ({
+    ...castState(),
     ...moduleState(),
     ...mapState(),
     ...profileState(),
@@ -184,6 +182,7 @@ const app = Vue.createApp({
     failure: '',
   }),
   computed: {
+    ...castComputed,
     ...moduleComputed,
     ...mapComputed,
     ...profileComputed,
@@ -312,6 +311,7 @@ const app = Vue.createApp({
     },
   },
   methods: {
+    ...castMethods,
     ...moduleMethods,
     ...mapMethods,
     ...profileMethods,
@@ -339,6 +339,7 @@ const app = Vue.createApp({
       if (t !== 'keys' && this.trialLive) this.finishTrial('已离开测试页');
       if (t === 'performance' || this.tab === 'performance')
         post(t === 'performance' ? 'watch:on' : 'watch:off');
+      if (t === 'display' && this.castActive) this.castTab = true;
       this.tab = t;
       this.wide = false;
       document.querySelector('aside')?.scrollTo(0, 0);
@@ -436,6 +437,7 @@ const app = Vue.createApp({
       post(cmd);
     },
     choose(i) {
+      if (this.transmitting) return;
       if (i >= 0 && this.d?.modern) {
         if (this.d.points < 3) {
           this.notify('请先在触屏上完成校准');
@@ -609,11 +611,14 @@ const app = Vue.createApp({
       const idx = this.page,
         d = this.d,
         remote = d?.modern && this.pageOverride < 0;
-      const source = remote
-        ? live.panel.image
-        : idx === 3
-          ? live.local.image
-          : imgs[idx === 1 && d?.fx === 5 ? 'ripple' : files[idx]];
+      const source =
+        this.transmitting && live.cast.image
+          ? live.cast.image
+          : remote
+            ? live.panel.image
+            : idx === 3
+              ? live.local.image
+              : imgs[idx === 1 && d?.fx === 5 ? 'ripple' : files[idx]];
       const rect = (x, y, w, h, c) => {
           ctx.fillStyle = c;
           ctx.fillRect(x, y, w, h);
@@ -633,7 +638,7 @@ const app = Vue.createApp({
         rect(0, 0, 240, 320, cream);
         text('等待屏幕数据', 120, 160, navy);
       }
-      if (!remote && idx === 1 && d) {
+      if (!this.transmitting && !remote && idx === 1 && d) {
         const palette = this.palette;
         rect(56, 45, 126, 44, cream);
         text(this.effects[d.fx], 119, 65, navy, 16);
@@ -686,6 +691,17 @@ const app = Vue.createApp({
           text('轮播', 196, 290, navy);
         }
       }
+      const castCtx = this.$refs.castCanvas?.getContext('2d');
+      if (castCtx && live.cast.image) {
+        // 面板和 3D 模型维持物理朝向；右侧预览转回桌面朝向，方便阅读。
+        castCtx.save();
+        if (this.castSetup.landscape) {
+          castCtx.translate(0, 240);
+          castCtx.rotate(-Math.PI / 2);
+        }
+        castCtx.drawImage(live.cast.image, 0, 0);
+        castCtx.restore();
+      }
       model?.paint(lcd);
       this.$refs.mini?.getContext('2d').drawImage(lcd, 0, 0);
     },
@@ -697,6 +713,7 @@ const app = Vue.createApp({
         'bookmark:' +
           JSON.stringify({
             tab: this.tab,
+            castTab: this.castTab,
             pose: this.pose,
             wide: this.wide,
             serial: this.d?.serial,
@@ -710,6 +727,7 @@ const app = Vue.createApp({
     restoreView(bookmark) {
       const v = JSON.parse(bookmark.slice(9));
       if (!(v.tab in this.tabs) && v.tab !== 'settings') return;
+      this.castTab = !!v.castTab;
       this.go(v.tab);
       this.wide = !!v.wide;
       if (['top', 'angle', 'explode', 'lcd'].includes(v.pose)) this.view(v.pose);
@@ -717,6 +735,24 @@ const app = Vue.createApp({
       this.resumeTest = v;
     },
     receive({ data: a }) {
+      // 投屏事件与 HID 快照走不同通道；不能让某帧覆盖设备状态或清空按键。
+      if (a?.cast) {
+        this.castUpdate(a.cast);
+        if (!this.castActive) updateImage(live.cast, null, this.paint);
+        this.$nextTick(this.paint);
+        return;
+      }
+      if (a?.castWindows) {
+        this.castWindows = a.castWindows;
+        this.windowToken = '';
+        if (!a.castWindows.length) this.castMessage = '没有可用窗口，请打开应用后刷新。';
+        return;
+      }
+      if (typeof a === 'string' && a.startsWith('cast-frame:')) {
+        if (this.castActive)
+          updateImage(live.cast, a.slice(11), this.paint).finally(() => post('cast:next'));
+        return;
+      }
       if (a?.park) {
         this.rememberView();
         return;
@@ -847,7 +883,11 @@ const app = Vue.createApp({
       if (t === 'exploded') {
         this.go('overview');
         this.view('explode');
+      } else if (t === 'cast') {
+        this.go('display');
+        this.showCast(true);
       } else if (t === 'monitor') {
+        this.showCast(false);
         this.go('display');
         this.pageOverride = 3;
         this.view('lcd');

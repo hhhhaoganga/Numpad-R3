@@ -29,6 +29,8 @@ partial class Studio
                 Content = web;
                 Boot(web);
             }
+            else if (ready)
+                RestoreCast();
         }
         else if (web != null && !test)
         {
@@ -46,6 +48,7 @@ partial class Studio
         if (web == null)
             return;
         ready = false;
+        castSources.Clear();
         watchPerf = false;
         viewGeneration++;
         var old = web;
@@ -60,6 +63,7 @@ partial class Studio
         if (stop)
             return;
         exiting = true;
+        ShutdownCast(true);
         stop = true;
         wake.Set();
         if (tray != null)
@@ -118,6 +122,7 @@ partial class Studio
                     if (bookmark != null)
                         core.PostWebMessageAsString(bookmark);
                     ready = true;
+                    RestoreCast();
                     wake.Set();
                     if (test)
                         Capture();
@@ -165,7 +170,12 @@ partial class Studio
                     wake.Set();
                     return;
                 }
-                if (!connected)
+                if (cmd.StartsWith("cast:", StringComparison.Ordinal))
+                {
+                    HandleCast(cmd);
+                    return;
+                }
+                if (!connected || (Casting && (cmd.StartsWith("set:0:") || cmd.StartsWith("pet:"))))
                     return;
                 if (hasModules && R3.IsModuleCommand(cmd))
                 {
@@ -213,8 +223,8 @@ partial class Studio
 #if PERF_FIXTURE
             foreach (var tab in new[] { "performance" })
 #else
-            foreach (var tab in new[] { "overview", "lighting", "display", "monitor", "performance", "exploded",
-                                        "settings" })
+            foreach (var tab in new[] { "overview", "lighting", "display", "cast", "monitor", "performance",
+                                        "exploded", "settings" })
 #endif
             {
                 Report(await web.CoreWebView2.ExecuteScriptAsync("window.previewTab('" + tab + "')"));

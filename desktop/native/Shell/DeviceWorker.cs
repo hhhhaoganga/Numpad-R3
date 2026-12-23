@@ -123,6 +123,7 @@ partial class Studio
                             r.Confirmed = false;
                         r.WatchPerf = watchPerf;
                         device = r.Status(sent, show, tick);
+                        canCast = r.CanCast;
                         modern = r.Modern;
                         hasPerf = r.HasPerf;
                         hasPet = r.HasPet;
@@ -136,6 +137,7 @@ partial class Studio
                     {
                         StudioLog.Record("device-error", e.GetType().Name);
                         connected = false;
+                        canCast = false;
                         hasModules = false;
                         modern = false;
                         hasPerf = false;

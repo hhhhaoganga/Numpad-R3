@@ -127,7 +127,7 @@
                   <span class="eyebrow">
                     {{ d?.modern ? '当前屏幕' : d ? 'V1 页面预览' : '屏幕预览' }}
                   </span>
-                  <strong>{{ pages[d?.view ?? 0] }}</strong>
+                  <strong>{{ transmitting ? castSources[castKind] : pages[d?.view ?? 0] }}</strong>
                   <button class="link" @click="go('display')">
                     屏幕与同步
                     <ico id="right"></ico>
@@ -303,9 +303,27 @@
                 <h2>屏幕与同步</h2>
                 <span class="code">240 × 320</span>
               </div>
+              <div class="display-tabs" aria-label="屏幕功能">
+                <button :aria-pressed="!castTab" @click="showCast(false)">
+                  <ico id="keys"></ico>
+                  键盘应用
+                </button>
+                <button :aria-pressed="castTab" @click="showCast(true)">
+                  <ico id="display"></ico>
+                  电脑投屏
+                  <i v-if="castActive"></i>
+                </button>
+              </div>
+              <!-- CAST -->
+            </template>
+            <template v-if="tab === 'display' && !castTab">
+              <div v-if="transmitting" class="warning">
+                <span>投屏期间暂停键盘应用切换。</span>
+                <button @click="showCast(true)">投屏控制</button>
+              </div>
               <div class="lcdstage"><canvas ref="mini" width="240" height="320"></canvas></div>
               <div class="line pagecap">
-                <b>{{ pages[page] }}</b>
+                <b>{{ transmitting ? castSources[castKind] : pages[page] }}</b>
                 <button class="link" @click="choose(-1)" v-if="pageOverride >= 0">
                   返回跟随
                   <ico id="reset"></ico>
@@ -319,20 +337,20 @@
                   v-for="(label, i) in pages"
                   v-show="i < 2 || moduleOn(i + 6)"
                   :class="{ on: i === page }"
-                  :disabled="d?.modern && d.points < 3"
+                  :disabled="transmitting || (d?.modern && d.points < 3)"
                   @click="choose(i)"
                 >
                   {{ label }}
                 </button>
               </div>
-              <p class="note">
+              <p class="note" v-if="!transmitting">
                 {{
                   d?.modern
                     ? '点击切换实机页面。触屏操作与屏幕内容会同步到模型。'
                     : '点击按钮预览页面。双向切页和内容回读需要 V2 固件。'
                 }}
               </p>
-              <div class="petbar" v-if="d?.hasPet && page === 4">
+              <div class="petbar" v-if="!transmitting && d?.hasPet && page === 4">
                 <div class="line">
                   <b>桌宠外观</b>
                   <button class="link" @click="care(8)">

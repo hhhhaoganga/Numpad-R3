@@ -84,7 +84,11 @@ partial class Studio
         quietItem.Enabled = autoStart;
         traySync.Checked = sync;
         traySync.Enabled = connected || sync;
-        tray.Text = "NUMPAD Studio · " + (!connected                 ? "未连接"
+        trayCast.Visible = castWorker != null;
+        trayCast.Enabled = !castStopping;
+        trayCast.Text = castOptions != null && !castOptions.send ? "停止本地预览" : "停止投屏";
+        tray.Text = "NUMPAD Studio · " + (castWorker != null         ? CastLabel
+                                          : !connected               ? "未连接"
                                           : sync && paired == serial ? "电脑状态同步中"
                                                                      : "R3 已连接");
     }
@@ -97,6 +101,8 @@ partial class Studio
         menu.Items.Add(new Forms.ToolStripSeparator());
         traySync = new Forms.ToolStripMenuItem("同步电脑状态", null, (o, e) => Save("sync", !sync));
         menu.Items.Add(traySync);
+        trayCast = new Forms.ToolStripMenuItem("停止投屏", null, (o, e) => StopCast());
+        menu.Items.Add(trayCast);
         autoItem =
             new Forms.ToolStripMenuItem("登录 Windows 时启动", null, (o, e) => Save("startup", !autoStart));
         menu.Items.Add(autoItem);

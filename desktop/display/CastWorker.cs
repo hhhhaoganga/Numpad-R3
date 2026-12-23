@@ -12,6 +12,15 @@ internal sealed class CastWorker
     readonly bool transmit;
     internal volatile ImageQuality Quality;
     internal volatile string Location;
+
+    // 结构化统计供 Studio 使用，避免从独立工具本地化后的文案反向解析数字。
+    internal sealed class Metrics
+    {
+        public double fps, kib;
+        public int regions;
+    }
+
+    internal volatile Metrics Rates;
     Bitmap latest;
     string stats = "", result;
 
@@ -41,6 +50,12 @@ internal sealed class CastWorker
                 latest.Dispose();
             latest = null;
         }
+    }
+
+    // 只用于退出进程，给 USB 释放会话留出时间；不无限等待卡住的来源或 UAC。
+    internal void WaitForClose()
+    {
+        thread.Join(600);
     }
 
     // UI 定时取最新一帧；如果 PrintWindow 卡在目标程序，UI 仍然可以关闭。
@@ -123,6 +138,10 @@ internal sealed class CastWorker
                             if (now - last >= 1000)
                             {
                                 double dt = (now - last) / 1000.0;
+                                Rates = new Metrics {
+                                    fps = Math.Round(frames / dt, 1), kib = Math.Round(bytes / 1024.0 / dt, 1),
+                                    regions = frames == 0 ? 0 : (int)Math.Round((double)rects / frames)
+                                };
                                 stats = String.Format("{0:0.0} fps   /   {1:0.0} KiB/s   /   {2:0} 区/帧",
                                                       frames / dt, bytes / 1024.0 / dt,
                                                       frames == 0 ? 0 : (double)rects / frames);

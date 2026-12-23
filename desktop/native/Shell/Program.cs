@@ -31,6 +31,7 @@ partial class Studio
                 Dispatcher.BeginInvoke(new Action(Quit));
             }
         };
+        castTimer.Tick += PollCast;
         unloadView.Tick += (o, e) =>
         {
             unloadView.Stop();
@@ -49,8 +50,14 @@ partial class Studio
     }
 
     [STAThread]
-    static void Main()
+    static void Main(string[] args)
     {
+        // 提升权限的助手只持有临时显示器，不进入单例、WebView 或 HID 逻辑。
+        if (args.Length > 0 && args[0] == "--display-owner")
+        {
+            Environment.ExitCode = DisplayOwner.Run(args);
+            return;
+        }
         bool one;
         string suffix = Environment.GetCommandLineArgs().Any(x => x == "--offline" || x == "--preview" ||
                                                                   x == "--tray-test")

@@ -13,7 +13,7 @@ const layout = {
 fs.mkdirSync(out, { recursive: true });
 fs.cpSync(path.join(__dirname, 'public'), out, { recursive: true });
 let html = read('index.html').replaceAll('__VERSION__', version);
-for (const slot of ['KEYMAP', 'MODULES']) {
+for (const slot of ['KEYMAP', 'MODULES', 'CAST']) {
   const match = `<!-- ${slot} -->`;
   if (html.split(match).length !== 2) throw Error('Template slot: ' + slot);
   html = html.replace(match, () => read(slot.toLowerCase() + '.html'));
@@ -23,7 +23,10 @@ fs.writeFileSync(
   path.join(out, 'model.js'),
   'window.R3Layout=' + JSON.stringify(layout) + ';\n' + read('effects.js') + '\n' + read('model.js')
 );
-fs.writeFileSync(path.join(out, 'studio.css'), read('studio.css') + '\n' + read('modules.css'));
+fs.writeFileSync(
+  path.join(out, 'studio.css'),
+  read('studio.css') + '\n' + read('modules.css') + '\n' + read('cast.css')
+);
 esbuild.buildSync({
   entryPoints: [path.join(__dirname, 'src/studio.ts')],
   bundle: true,

@@ -108,8 +108,50 @@ class ProtocolTest : MemoryStream
         }
     }
 
+    // 不访问窗口、驱动或设备。只让像素时钟跑过真实的采集、编码和预览生命周期。
+    static void CheckStudioCast()
+    {
+        var windows = new Dictionary<string, WindowCapture.Source>();
+        string id = Guid.NewGuid().ToString("N");
+        windows[id] = new WindowCapture.Source { Window = new IntPtr(7), Pid = 3 };
+        WindowCapture.Source target;
+        string choose = "cast:start:window:1:2:1:30:0:" + id;
+        var request = CastOptions.Parse(choose, windows, out target);
+        Check(request.send && request.landscape && request.crop && target == windows[id]);
+        windows.Clear();
+        foreach (var bad in new[] { choose, "cast:start:window:0:0:0:20:1:7",
+                                    "cast:preview:extend:1:0:0:30:1:-", "cast:start:extend:0:3:0:20:1:-",
+                                    "cast:start:clock:0:0:0:31:2:-", "cast:start:extend:0:0:0:30:3:-",
+                                    "cast:start:extend:0:0:0:30:1:-\n" })
+            Check(CastOptions.Parse(bad, windows, out target) == null);
+        request = CastOptions.Parse("cast:start:extend:1:2:0:20:1:-", windows, out target);
+        Check(request.send && target.Extend &&
+              MonitorModes.SizeAt(request.landscape, request.slot).Width == 800);
+        request = CastOptions.Parse("cast:preview:clock:1:1:1:15:0:-", windows, out target);
+        Check(!request.send && !request.landscape && !request.crop && request.quality == 2 &&
+              target.Window == IntPtr.Zero);
+        var worker = request.Start(target);
+        string metrics, result = null;
+        bool seen = false;
+        for (int i = 0; i < 200 && result == null; ++i)
+        {
+            System.Threading.Thread.Sleep(20);
+            using (var image = worker.Read(out metrics, out result)) if (image != null)
+            {
+                Check(image.Width == 240 && image.Height == 320);
+                seen = true;
+                worker.Stop();
+            }
+        }
+        worker.Stop();
+        Check(seen && result == "预览已停止");
+        Console.WriteLine(
+            "PASS: Studio cast source tokens, strict mode validation and clock preview lifecycle");
+    }
+
     static void Main()
     {
+        CheckStudioCast();
         CheckPetFile();
         var sim = new ProtocolTest();
         var json = new JavaScriptSerializer();

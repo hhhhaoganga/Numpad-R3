@@ -37,13 +37,21 @@ npm.cmd --prefix desktop/frontend test
 
 | 需求 | 文件和边界 |
 |---|---|
-| 改按钮、弹窗和文案 | [index.html](frontend/src/index.html)、[studio.css](frontend/src/studio.css)；改键和模块各自独立模板。`build.cjs` 在两个 HTML 注释槽拼入模板，加载 `VERSION` 和共享布局，esbuild 打包 TS。用 Vue 解析器格式化，否则长插值可能被拆坏。不要手改 `build/desktop/ui`。 |
+| 改按钮、弹窗和文案 | [index.html](frontend/src/index.html)、[studio.css](frontend/src/studio.css)；改键、模块、投屏各自独立模板。`build.cjs` 在三个 HTML 注释槽拼入模板，加载 `VERSION` 和共享布局，esbuild 打包 TS。用 Vue 解析器格式化，否则长插值可能被拆坏。不要手改 `build/desktop/ui`。 |
 | 改键、按下保持、预设 | `keycodes.ts` 是可选输出；`keymap.ts` 处理编辑与读回；`profiles.ts` 用 WebView localStorage 的 `numpad.r3.keymaps.v1` 及 `.backup`。本机模板可多份，板上只有一份生效键位；“保存配置”和“写入键盘”是两件事。不要将键码当物理键索引。 |
 | 三维键盘与背光 | `model.js` 处理网格、材质、拾取、旋转、爆炸和屏幕贴图；`effects.js` 计算本地灯效预览。WebGL 灯效是近似动画，LCD 才是共享渲染逻辑。详见[建模手册](../hardware/README.md)。 |
 | 屏幕回读 | `Device/Display.cs` 分包，`Status.cs` 判定变化，`Services/Screen.cs` 调 [Screen.c](native/Screen.c) → `panel/preview.c`。每次恢复完整状态，不是视频。静态画面不重复发 PNG，窗口重建补首帧。`R3Legacy.dll` 是旧页面兼容的冻结二进制，不参与新页面开发。 |
+| 电脑投屏 | [cast.ts](frontend/src/cast.ts) 与 `cast.html` / `cast.css` 管控件，[Casting.cs](native/Shell/Casting.cs) 持有会话，[CastOptions.cs](native/Services/CastOptions.cs) 校验选项与窗口令牌。发送端复用 [display/](display/) 下除 `DisplayLab.cs` 外的代码。详见[投屏手册](../docs/display-lab.md)。 |
 | 电脑状态 | [Meter.cs](native/Services/Meter.cs) 用系统 CPU 时间差、最忙 GPU 引擎、内存与已连接无线网卡字节增量。Wi-Fi 是实时收发速率，不是协商带宽。首帧、网卡切换、计数器不可用时检查负值分支；CPU/GPU/内存不全时不下发。`DeviceWorker` 保留 60 点，约每秒推送，`Screen.Packet` 编码 13 字节，键盘约 6 秒失联后清图。 |
 | 桌宠 | [PetSync.cs](native/Device/PetSync.cs) 校时、存档校验和替换；动作与成长在 [pet.c](../firmware/App/panel/apps/pet.c)。[逐帧说明](../docs/pet.md)。 |
 | 托盘与自启 | `Shell/Program.cs` 管互斥量与启动；`Window.cs` 持窗口状态；`Tray.cs` 管 HKCU 设置，`WebView.cs` 管可见性、卸载和书签。`--tray` 可不创建浏览器，仍维护已开启的同步。仅 UI 线程访问控件；后台通过 Dispatcher 投递并复查 `viewGeneration`。 |
+
+## 跟一次“启动扩展屏”
+
+1. `cast:start:extend:0:0:0:30:1:-` 依次指定发送、扩展屏、竖屏、原生尺寸、等比、30 FPS 上限、均衡和无窗口令牌。`WebView.cs` 只接收本地页面；`--offline`、`--preview`、`--tray-test` 不进入真实投屏分支。键盘固件的 `bcdDevice` 必须匹配 `Wire.BcdDevice`，实际打开时还会检查唯一 WinUSB 接口与 R3D1 应答。
+2. `CastWorker` 在独立线程采集、量化和发送。`ExtendedDesktop` 仅在扩展模式请求提升；`Program.Main` 必须在单实例检查之前识别 `--display-owner`。此助手不运行 WPF、HID 或采集线程。`SoftwareDevice.targets` 为 Studio 和独立调试器编译相同的 `R3SoftwareDevice.dll`。
+3. `PollCast` 每 100 ms 取最新帧，状态变化才发 `{cast:…}`。USB 模式仅在设备确认后更新，`cast-frame:` 是独立的图片消息，前端解码后发 `cast:next`，不影响 USB 应答。`studio.ts` 先分流投屏事件，再处理 HID 快照；仅本地预览时不覆盖模型。托盘保留会话但不继续做 PNG 编码。恢复 WebView 重发状态及画面，不重启会话。结束时先请求停止，等线程释放设备后才允许再启动。
+4. `ProtocolTest` 测白名单、令牌失效与真实的时钟预览线程；`test-twin.cjs` 调用 `check-cast.cjs` 测交互、画质热切、托盘书签与贴图。两者均不需要真机。真机检查请使用[投屏手册](../docs/display-lab.md)中的独立测试步骤，避免同时占用 WinUSB。
 
 ## 两个练习
 
